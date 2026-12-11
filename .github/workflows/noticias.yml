@@ -1,0 +1,34 @@
+name: Robot de noticias
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # una vez por día: 00:00 de Argentina (03:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: noticias
+  cancel-in-progress: false
+
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install feedparser
+      - run: python robot/noticias.py
+      - name: Guardar
+        run: |
+          git config user.name "robot-gamevs"
+          git config user.email "robot@users.noreply.github.com"
+          git add data/noticias.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Noticias $(date -u +%Y-%m-%dT%H:%M)"
+          git pull --rebase -X ours || true
+          git push

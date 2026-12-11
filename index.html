@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d17">
+<title>Gamevs</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<style>
+:root{
+  --bg:#0b0d17; --bg2:#121527; --card:#171b31; --card2:#1f2442; --borde:#2a3058;
+  --txt:#eef0ff; --sub:#9aa1c8; --flojo:#6b7299;
+  --neon:#7c5cff; --neon2:#00e5a0; --rojo:#ff4d6d; --oro:#ffc83d;
+  --r:14px; --nav:64px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px)}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--txt);background:var(--bg2);border:1px solid var(--borde);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:80px;resize:vertical}
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,23,.92);backdrop-filter:blur(10px);padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #1a1e38}
+.logo{font-weight:900;font-size:22px;letter-spacing:1px;background:linear-gradient(90deg,var(--neon),var(--neon2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{font-size:11px;color:var(--flojo);-webkit-text-fill-color:var(--flojo);font-weight:600;letter-spacing:0;margin-left:6px}
+header .der{margin-left:auto;font-size:12px;color:var(--flojo);text-align:right}
+main{max-width:900px;margin:0 auto;padding:12px}
+nav.abajo{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(14,16,30,.97);border-top:1px solid #20254a;display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.abajo button{flex:1;height:var(--nav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--flojo)}
+nav.abajo button b{font-size:21px;line-height:1;filter:grayscale(.6)}
+nav.abajo button.on{color:var(--txt)}
+nav.abajo button.on b{filter:none;transform:scale(1.12)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--borde);font-size:13px;white-space:nowrap}
+.chip.on{background:var(--neon);border-color:var(--neon);color:#fff}
+.buscar{margin-bottom:10px}
+.tarj{background:var(--card);border:1px solid var(--borde);border-radius:var(--r);overflow:hidden}
+.nota{display:flex;gap:12px;padding:10px;margin-bottom:10px;cursor:pointer}
+.nota .img{flex:none;width:112px;height:80px;border-radius:10px;background:var(--card2) center/cover no-repeat}
+.nota .cuerpo{min-width:0;flex:1}
+.nota h3{margin:2px 0 4px;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nota.leida h3{color:var(--sub);font-weight:500}
+.meta{font-size:12px;color:var(--flojo);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fuente{font-weight:700}
+.badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:var(--card2);color:var(--sub);border:1px solid var(--borde)}
+.badge.ev{background:rgba(124,92,255,.18);color:#c9bcff;border-color:rgba(124,92,255,.4)}
+.badge.ar{background:rgba(116,172,223,.18);color:#bfe0ff;border-color:rgba(116,172,223,.4)}
+.nota.grande{flex-direction:column;padding:0}
+.nota.grande .img{width:100%;height:190px;border-radius:0}
+.nota.grande .cuerpo{padding:10px 12px 12px}
+.nota.grande h3{font-size:18px}
+.nota .res{font-size:13px;color:var(--sub);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prox{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px;background:linear-gradient(110deg,#2a1f6b,#14304a);border:1px solid #3d3a8a;border-radius:var(--r);cursor:pointer}
+.prox .cuenta{font-size:26px;font-weight:900;line-height:1}
+.prox .cuenta small{display:block;font-size:11px;font-weight:600;color:#bcb6ff}
+.vacio{text-align:center;color:var(--flojo);padding:40px 16px}
+.tit{font-size:20px;font-weight:800;margin:6px 0 10px}
+.subt{font-size:13px;color:var(--flojo);text-transform:uppercase;letter-spacing:.8px;margin:18px 0 8px;font-weight:700}
+.ev{display:flex;gap:12px;padding:12px;margin-bottom:10px;align-items:center;cursor:pointer}
+.ev .ico{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--card2)}
+.ev .info{flex:1;min-width:0}
+.ev .info b{display:block;font-size:15px}
+.ev .falta{flex:none;text-align:right;font-weight:800;font-size:15px}
+.ev .falta small{display:block;font-weight:500;font-size:11px;color:var(--flojo)}
+.ev.pasado{opacity:.85}
+.ev.visto .ico{box-shadow:0 0 0 2px var(--neon2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--borde);font-weight:600;font-size:14px;text-decoration:none}
+.btn.pri{background:var(--neon);border-color:var(--neon);color:#fff}
+.btn.ok{background:var(--neon2);border-color:var(--neon2);color:#04261b}
+.btn.mal{color:var(--rojo)}
+.btn.chico{padding:6px 10px;font-size:13px}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pagina{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding-bottom:calc(var(--nav) + 20px + env(safe-area-inset-bottom));display:none}
+.pagina.abierta{display:block}
+.pagina .barra{position:sticky;top:0;z-index:2;background:rgba(11,13,23,.95);backdrop-filter:blur(8px);display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid #1a1e38}
+.pagina .barra .t{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pagina .cont{max-width:760px;margin:0 auto;padding:14px}
+.goty{padding:16px;border-radius:var(--r);background:radial-gradient(circle at 20% 0%,#5a4300,#1b1630 70%);border:1px solid #806000;margin:12px 0}
+.goty small{color:var(--oro);font-weight:800;letter-spacing:1px}
+.goty b{display:block;font-size:24px;margin-top:4px}
+table.gan{width:100%;border-collapse:collapse;font-size:14px}
+table.gan td{padding:8px 6px;border-bottom:1px solid #22274a;vertical-align:top}
+table.gan td:first-child{color:var(--sub);width:46%}
+.anun{padding:10px 12px;margin-bottom:8px}
+.anun b{display:block}
+.anun span{font-size:13px;color:var(--sub)}
+.lector{font-size:17px;line-height:1.65}
+.lector img{max-width:100%;border-radius:10px;margin:8px 0}
+.lector h1,.lector h2,.lector h3{line-height:1.25}
+.lector.chica{font-size:15px}.lector.grande{font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:11px;color:var(--flojo)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.juego{cursor:pointer;position:relative}
+.juego .tapa{aspect-ratio:3/4;background:var(--card2) center/cover no-repeat;display:flex;align-items:flex-end;padding:10px;font-weight:900;font-size:18px;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.juego .nota-j{position:absolute;top:8px;right:8px;min-width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:16px;background:rgba(0,0,0,.7);border:2px solid var(--oro);color:var(--oro)}
+.juego .fav{position:absolute;top:8px;left:8px;font-size:18px}
+.juego .pie{padding:8px 10px}
+.juego .pie b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.est{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:700}
+.est.jugando{background:#0e3d2f;color:#4dffbe}.est.terminado{background:#3a2d00;color:var(--oro)}.est.pendiente{background:#20254a;color:#aab3ff}
+.est.abandonado{background:#3d1220;color:#ff8aa0}.est.rejugar{background:#2e1b4d;color:#d2b6ff}.est.deseo{background:#123245;color:#8fd8ff}
+.form label{display:block;font-size:13px;color:var(--sub);margin:12px 0 5px;font-weight:600}
+.form .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.puntaje{display:flex;align-items:center;gap:10px}
+.puntaje input[type=range]{flex:1;padding:0;accent-color:var(--oro)}
+.puntaje output{min-width:54px;text-align:center;font-weight:900;font-size:22px;color:var(--oro)}
+.consola{display:flex;gap:12px;padding:14px;margin-bottom:10px;align-items:center;cursor:pointer}
+.consola .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#1d2a6b,#0f1430)}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:#2b2f55;color:#fff;padding:10px 16px;border-radius:12px;z-index:60;transition:.25s;pointer-events:none;max-width:90vw;text-align:center;font-size:14px}
+.toast.ver{opacity:1;transform:translateX(-50%)}
+.aviso{padding:12px;border-radius:12px;background:#2b2410;border:1px solid #6b5200;color:#ffe59a;font-size:13px;margin:10px 0}
+.top5 li{margin:6px 0}
+.lista-portal{padding:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.punto{width:10px;height:10px;border-radius:50%;flex:none}
+@media(min-width:700px){.nota .img{width:170px;height:110px}.stats{max-width:600px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">GAMEVS<small id="subLogo">noticias · eventos · biblioteca</small></div>
+  <div class="der" id="actualizado"></div>
+</header>
+<main id="vista"></main>
+
+<nav class="abajo" id="nav">
+  <button data-v="noticias" class="on"><b>📰</b>Noticias</button>
+  <button data-v="eventos"><b>🏆</b>Eventos</button>
+  <button data-v="biblioteca"><b>🎮</b>Biblioteca</button>
+  <button data-v="consolas"><b>🕹️</b>Consolas</button>
+  <button data-v="mas"><b>⚙️</b>Más</button>
+</nav>
+
+<section class="pagina" id="pag">
+  <div class="barra"><button class="btn chico" id="pagVolver">← Volver</button><div class="t" id="pagTit"></div><div id="pagExtra" class="fila"></div></div>
+  <div class="cont" id="pagCont"></div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const VER = '1.0';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('ver');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('ver'),2600)}
+
+/* ---------- Datos guardados en el celu ---------- */
+const CLAVE='gamevs_v1';
+const ESTADOS={jugando:'🎮 Jugando',terminado:'🏁 Terminado',pendiente:'⏳ Pendiente',rejugar:'🔁 Para rejugar',abandonado:'💤 Abandonado',deseo:'💭 Lo quiero'};
+const ESTADOS_CONSOLA={anda:'✅ Anda',arreglar:'🛠️ Para arreglar',guardada:'📦 Guardada',vendida:'💸 Ya no la tengo'};
+function uid(){return Math.random().toString(36).slice(2,10)}
+function inicial(){
+  const ps4=uid(), ps2=uid();
+  return {
+    v:1,
+    consolas:[
+      {id:ps4,nombre:'PlayStation 4',marca:'Sony',icono:'🎮',estado:'anda',anio:'',notas:'Con PS Plus'},
+      {id:ps2,nombre:'PlayStation 2',marca:'Sony',icono:'🕹️',estado:'anda',anio:'',notas:''}
+    ],
+    juegos:[
+      {id:uid(),titulo:'Red Dead Redemption 2',consola:ps4,estado:'pendiente',puntaje:null,horas:'',con:'',notas:'',tapa:'',fav:false,creado:Date.now()},
+      {id:uid(),titulo:'Grand Theft Auto V',consola:ps4,estado:'jugando',puntaje:null,horas:'',con:'Ulises',notas:'Ya lo terminé en PS3',tapa:'',fav:false,creado:Date.now()},
+      {id:uid(),titulo:'EA Sports FC 26',consola:ps4,estado:'jugando',puntaje:null,horas:'',con:'',notas:'',tapa:'',fav:false,creado:Date.now()},
+      {id:uid(),titulo:'MotoGP 25',consola:ps4,estado:'pendiente',puntaje:null,horas:'',con:'',notas:'',tapa:'',fav:false,creado:Date.now()},
+      {id:uid(),titulo:'Metal Gear Solid V: The Phantom Pain',consola:ps4,estado:'pendiente',puntaje:null,horas:'',con:'',notas:'',tapa:'',fav:false,creado:Date.now()}
+    ],
+    eventosMios:[],
+    vistos:{},      // idEvento -> {visto, con, notas}
+    guardadas:{},   // idNota -> nota
+    leidas:{},      // idNota -> 1
+    prefs:{letra:'',fuente:'todas'}
+  };
+}
+let D;
+try{D=JSON.parse(localStorage.getItem(CLAVE))}catch(e){}
+if(!D||!D.v) D=inicial();
+function guardar(){
+  try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}
+  respaldo.poner(D);
+}
+// respaldo en IndexedDB por si el navegador borra localStorage
+const respaldo={
+  db:null,
+  abrir(){return new Promise(ok=>{try{const r=indexedDB.open('gamevs',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;ok(this.db)};r.onerror=()=>ok(null)}catch(e){ok(null)}})},
+  async poner(v){try{const db=this.db||await this.abrir();if(!db)return;db.transaction('kv','readwrite').objectStore('kv').put(JSON.parse(JSON.stringify(v)),'datos')}catch(e){}},
+  async sacar(){try{const db=this.db||await this.abrir();if(!db)return null;return await new Promise(ok=>{const q=db.transaction('kv').objectStore('kv').get('datos');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
+};
+(async()=>{
+  if(!localStorage.getItem(CLAVE)){const r=await respaldo.sacar();if(r&&r.v){D=r;guardar();toast('Datos recuperados del respaldo');pintar()}else guardar()}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+})();
+
+/* ---------- Datos del repo ---------- */
+let NOT={items:[],fuentes:{}}, EV={eventos:[]}, FU={portales:[]}, GU={juegos:[]};
+async function traer(ruta){const r=await fetch(ruta+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function cargar(){
+  const [n,e,f,g]=await Promise.allSettled([traer('data/noticias.json'),traer('data/eventos.json'),traer('fuentes.json'),traer('data/guias.json')]);
+  if(g.status==='fulfilled')GU=g.value;
+  if(n.status==='fulfilled')NOT=n.value;
+  if(e.status==='fulfilled')EV=e.value;
+  if(f.status==='fulfilled')FU=f.value;
+  marcarEventosMios();
+  $('#actualizado').innerHTML=NOT.actualizado?('Noticias<br>'+hace(NOT.actualizado)):'';
+  pintar();
+}
+const portal=id=>(FU.portales||[]).find(p=>p.id===id)||{id,nombre:id,corto:id,color:'#888'};
+function todosEventos(){return [...(EV.eventos||[]),...D.eventosMios.map(e=>({...e,mio:true}))]}
+
+/* ---------- Fechas ---------- */
+function hace(iso){
+  const s=(Date.now()-new Date(iso))/1000;
+  if(s<60)return 'recién';if(s<3600)return 'hace '+Math.floor(s/60)+' min';
+  if(s<86400)return 'hace '+Math.floor(s/3600)+' h';if(s<172800)return 'ayer';
+  if(s<7*86400)return 'hace '+Math.floor(s/86400)+' días';
+  return new Date(iso).toLocaleDateString('es-AR',{day:'numeric',month:'short'});
+}
+const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function f(d){const [a,m,dd]=d.split('-').map(Number);return {a,m,d:dd}}
+function hoyStr(){const h=new Date();return h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0')+'-'+String(h.getDate()).padStart(2,'0')}
+function rango(ev){
+  if(!ev.confirmado&&ev.cuando)return ev.cuando;
+  const a=f(ev.inicio), b=ev.fin?f(ev.fin):a;
+  const anio=a.a!==new Date().getFullYear()?' '+a.a:'';
+  if(!ev.fin||ev.fin===ev.inicio)return a.d+' '+MESES[a.m-1]+anio;
+  if(a.m===b.m&&a.a===b.a)return a.d+'–'+b.d+' '+MESES[a.m-1]+anio;
+  return a.d+' '+MESES[a.m-1]+(a.a!==b.a?' '+a.a:'')+' – '+b.d+' '+MESES[b.m-1]+' '+b.a;
+}
+function dias(desde,hasta){return Math.round((new Date(hasta+'T12:00')-new Date(desde+'T12:00'))/864e5)}
+function situacion(ev){
+  const h=hoyStr(), fin=ev.fin||ev.inicio;
+  if(fin<h)return {cual:'pasado',txt:'',chico:hace(fin+'T12:00')};
+  if(ev.inicio<=h)return {cual:'ahora',txt:'¡HOY!',chico:ev.fin&&ev.fin!==ev.inicio?'en curso':'hoy'};
+  const n=dias(h,ev.inicio);
+  if(!ev.confirmado)return {cual:'futuro',txt:'¿?',chico:'a confirmar'};
+  return {cual:'futuro',txt:n===1?'mañana':n+' d',chico:n===1?'':'faltan'};
+}
+const ICONO={premios:'🏆',show:'📺',feria:'🎪',rebajas:'🏷️',lanzamiento:'🚀',esports:'⚔️',otro:'⭐'};
+
+/* ---------- Navegación ---------- */
+let VISTA='noticias';
+let estadoV={fuente:D.prefs.fuente||'todas',q:'',evTab:'proximos',bibEstado:'todos',bibConsola:'todas',bibOrden:'reciente',bibQ:''};
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;VISTA=b.dataset.v;irVista();scrollTo(0,0)});
+function irVista(){const n=PILA.length;PILA.length=0;ocultarPagina();if(n)history.go(-n);document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===VISTA));pintar()}
+function pintar(){({noticias:vNoticias,eventos:vEventos,biblioteca:vBiblioteca,consolas:vConsolas,mas:vMas})[VISTA]()}
+
+/* Páginas (detalle) con pila para el botón atrás */
+const PILA=[];let reabriendo=false;
+function abrirPagina(titulo,html,extra='',reabrir=null){
+  $('#pagTit').textContent=titulo;$('#pagCont').innerHTML=html;$('#pagExtra').innerHTML=extra;
+  const p=$('#pag');p.classList.add('abierta');document.body.style.overflow='hidden';
+  if(!reabriendo){p.scrollTop=0;PILA.push(reabrir||(()=>{}));history.pushState({pag:PILA.length},'')}
+}
+function ocultarPagina(){$('#pag').classList.remove('abierta');document.body.style.overflow=''}
+function cerrarPagina(sinHist){
+  if(!$('#pag').classList.contains('abierta'))return;
+  if(sinHist){PILA.length=0;ocultarPagina();return}
+  history.back();
+}
+$('#pagVolver').onclick=()=>cerrarPagina();
+addEventListener('popstate',()=>{
+  if(!PILA.length)return;
+  PILA.pop();
+  if(PILA.length){reabriendo=true;try{PILA[PILA.length-1]()}finally{reabriendo=false}}
+  else{ocultarPagina();pintar()}
+});
+
+/* ---------- 📰 Noticias ---------- */
+function proximoEvento(){
+  const h=hoyStr();
+  const L=todosEventos().filter(e=>e.confirmado!==false&&(e.fin||e.inicio)>=h&&e.tipo!=='rebajas'&&e.destacado!==false).sort((a,b)=>a.inicio.localeCompare(b.inicio));
+  return L.find(e=>e.inicio>=h)||L[0];
+}
+function tarjetaNota(n,grande){
+  const p=portal(n.fuente);
+  const evs=(n.eventos||[]).map(id=>todosEventos().find(e=>e.id===id)).filter(Boolean);
+  return `<div class="tarj nota ${grande?'grande':''} ${D.leidas[n.id]?'leida':''}" data-nota="${esc(n.id)}">
+    <div class="img" style="${n.imagen?`background-image:url('${esc(n.imagen)}')`:`background:linear-gradient(135deg,${p.color}55,#171b31)`}"></div>
+    <div class="cuerpo">
+      <div class="meta"><span class="fuente" style="color:${esc(p.color)}">${esc(p.corto||p.nombre)}</span>· ${hace(n.fecha)}${D.guardadas[n.id]?' · ⭐':''}</div>
+      <h3>${esc(n.titulo)}</h3>
+      ${grande&&n.resumen?`<div class="res">${esc(n.resumen)}</div>`:''}
+      ${evs.length?`<div class="meta" style="margin-top:4px">${evs.slice(0,2).map(e=>`<span class="badge ev">${ICONO[e.tipo]||'⭐'} ${esc(e.nombre)}</span>`).join('')}</div>`:''}
+    </div></div>`;
+}
+function vNoticias(){
+  const ps=FU.portales||[];
+  let items=NOT.items||[];
+  const fu=estadoV.fuente;
+  if(fu==='guardadas')items=Object.values(D.guardadas).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  else if(fu==='eventos')items=items.filter(n=>(n.eventos||[]).length);
+  else if(fu!=='todas')items=items.filter(n=>n.fuente===fu);
+  if(estadoV.q){const q=norm(estadoV.q);items=items.filter(n=>norm(n.titulo+' '+n.resumen+' '+(n.cats||[]).join(' ')).includes(q))}
+  const pe=proximoEvento();let prox='';
+  if(pe){const s=situacion(pe);prox=`<div class="prox" data-ev="${esc(pe.id)}"><div class="cuenta">${s.txt}<small>${s.chico}</small></div><div><div class="meta" style="color:#bcb6ff">PRÓXIMO EVENTO</div><b>${ICONO[pe.tipo]||'⭐'} ${esc(pe.nombre)}</b><div class="meta">${rango(pe)}${pe.lugar?' · '+esc(pe.lugar):''}</div></div></div>`}
+  const chips=[['todas','Todas'],...ps.map(p=>[p.id,p.corto||p.nombre]),['eventos','🏆 De eventos'],['guardadas','⭐ Guardadas']];
+  const lista=items.slice(0,estadoV.cuantas||40);
+  $('#vista').innerHTML=prox+
+    `<div class="chips">${chips.map(([id,t])=>`<button class="chip ${fu===id?'on':''}" data-fu="${id}">${esc(t)}</button>`).join('')}</div>
+    <input class="buscar" id="q" type="search" placeholder="Buscar en las noticias…" value="${esc(estadoV.q)}">
+    ${lista.length?lista.map((n,i)=>tarjetaNota(n,i===0&&!estadoV.q&&fu!=='guardadas')).join(''):
+      `<div class="vacio">${(NOT.items||[]).length?'No hay noticias con ese filtro.':'Todavía no hay noticias.<br><br>El robot las junta todos los días a las 00.'}</div>`}
+    ${items.length>lista.length?`<div style="text-align:center"><button class="btn" id="mas">Ver más (${items.length-lista.length})</button></div>`:''}`;
+  $('#vista').querySelectorAll('[data-fu]').forEach(b=>b.onclick=()=>{estadoV.fuente=b.dataset.fu;estadoV.cuantas=40;D.prefs.fuente=b.dataset.fu;guardar();vNoticias()});
+  const q=$('#q');q.oninput=()=>{estadoV.q=q.value;clearTimeout(q.t);q.t=setTimeout(()=>{vNoticias();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+  const m=$('#mas');if(m)m.onclick=()=>{estadoV.cuantas=(estadoV.cuantas||40)+40;vNoticias()};
+}
+document.addEventListener('click',e=>{
+  const n=e.target.closest('[data-nota]');if(n){abrirNota(n.dataset.nota);return}
+  const ev=e.target.closest('[data-ev]');if(ev){abrirEvento(ev.dataset.ev);return}
+});
+function buscarNota(id){return (NOT.items||[]).find(n=>n.id===id)||D.guardadas[id]}
+
+/* Lector: trae la nota limpia con r.jina.ai */
+const cacheLector={};
+function mdAHtml(md){
+  let t=md.replace(/^Title:.*$/m,'').replace(/^URL Source:.*$/m,'').replace(/^Published Time:.*$/m,'').replace(/^Markdown Content:\s*$/m,'');
+  t=t.replace(/\r/g,'');
+  const bloques=t.split(/\n{2,}/).map(b=>b.trim()).filter(Boolean);
+  const out=[];
+  for(let b of bloques){
+    if(/^(\* |- |\+ )/.test(b)&&b.split('\n').every(l=>/^\s*[-*+] /.test(l))){
+      const items=b.split('\n').map(l=>l.replace(/^\s*[-*+] /,'').trim());
+      if(items.every(x=>/^\[.*\]\(.*\)$/.test(x)))continue; // menús de links sueltos
+      out.push('<ul>'+items.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ul>');continue;
+    }
+    if(/^[=-]{3,}$/.test(b))continue;
+    const h=b.match(/^(#{1,4})\s+(.*)$/);
+    if(h){out.push(`<h${Math.min(h[1].length+1,4)}>${inline(h[2])}</h${Math.min(h[1].length+1,4)}>`);continue}
+    if(/^\[?!\[[^\]]*\]\([^)]+\)/.test(b)&&b.replace(/!\[[^\]]*\]\([^)]+\)/g,'').replace(/[\[\]()]/g,'').length<15){
+      const m=b.match(/!\[[^\]]*\]\(([^)\s]+)/);if(m)out.push(`<img loading="lazy" src="${esc(m[1])}">`);continue;
+    }
+    if(b.length<25&&/^\[.*\]\(.*\)$/.test(b))continue;
+    out.push('<p>'+inline(b).replace(/\n/g,'<br>')+'</p>');
+  }
+  return out.join('');
+  function inline(s){
+    s=esc(s);
+    s=s.replace(/!\[[^\]]*\]\(([^)\s]+)[^)]*\)/g,'<img loading="lazy" src="$1">');
+    s=s.replace(/\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g,'$1');
+    s=s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|\s)_([^_]+)_(?=\s|$)/g,'$1<i>$2</i>').replace(/(^|\s)\*([^*]+)\*(?=\s|$)/g,'$1<i>$2</i>');
+    return s;
+  }
+}
+async function abrirNota(id){
+  const n=buscarNota(id);if(!n)return;
+  D.leidas[id]=1;guardar();
+  const p=portal(n.fuente);
+  const letra=D.prefs.letra||'';
+  const extra=`<button class="btn chico" id="aMenos">A−</button><button class="btn chico" id="aMas">A+</button>`;
+  abrirPagina(p.corto||p.nombre,`
+    <div class="meta"><span class="fuente" style="color:${esc(p.color)}">${esc(p.nombre)}</span>· ${hace(n.fecha)}${n.autor?' · '+esc(n.autor):''}</div>
+    <h1 style="font-size:23px;line-height:1.25;margin:8px 0 12px">${esc(n.titulo)}</h1>
+    <div class="fila" style="margin-bottom:12px">
+      <a class="btn chico" href="${esc(n.link)}" target="_blank" rel="noopener">🌐 Ver en ${esc(p.corto||p.nombre)}</a>
+      <button class="btn chico" id="guardarNota">${D.guardadas[id]?'⭐ Guardada':'☆ Guardar'}</button>
+      ${navigator.share?'<button class="btn chico" id="compartir">↗ Compartir</button>':''}
+    </div>
+    ${n.imagen?`<img src="${esc(n.imagen)}" style="width:100%;border-radius:12px;margin-bottom:10px">`:''}
+    <div class="lector ${letra}" id="lector"><p style="color:var(--sub)">${esc(n.resumen||'')}</p><p class="meta">Cargando la nota completa…</p></div>`,extra,()=>abrirNota(id));
+  const ajustar=d=>{const orden=['chica','','grande'];let i=orden.indexOf(D.prefs.letra||'');i=Math.max(0,Math.min(2,i+d));D.prefs.letra=orden[i];guardar();$('#lector').className='lector '+orden[i]};
+  $('#aMenos').onclick=()=>ajustar(-1);$('#aMas').onclick=()=>ajustar(1);
+  $('#guardarNota').onclick=e=>{if(D.guardadas[id]){delete D.guardadas[id];e.target.textContent='☆ Guardar'}else{D.guardadas[id]=n;e.target.textContent='⭐ Guardada';toast('Guardada para después')}guardar()};
+  const c=$('#compartir');if(c)c.onclick=()=>navigator.share({title:n.titulo,url:n.link}).catch(()=>{});
+  try{
+    let md=cacheLector[n.link];
+    if(!md){const r=await fetch('https://r.jina.ai/'+n.link,{headers:{'Accept':'text/plain'}});if(!r.ok)throw new Error(r.status);md=await r.text();cacheLector[n.link]=md}
+    let h=mdAHtml(md);
+    // sacar la imagen de cabecera repetida
+    if(n.imagen)h=h.replace(new RegExp('<img loading="lazy" src="'+esc(n.imagen).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'">'),'');
+    if($('#lector')&&$('#pagTit').textContent===(p.corto||p.nombre))$('#lector').innerHTML=h||'<p>No se pudo leer el texto. Tocá "Ver en…" para abrirla en el sitio.</p>';
+  }catch(err){
+    if($('#lector'))$('#lector').innerHTML=`<p style="color:var(--sub)">${esc(n.resumen||'')}</p><div class="aviso">No pude traer la nota completa (${esc(err.message)}). Abrila en el sitio con el botón de arriba.</div>`;
+  }
+}
+
+/* ---------- 🏆 Eventos ---------- */
+function tarjetaEvento(ev){
+  const s=situacion(ev);const v=D.vistos[ev.id];
+  return `<div class="tarj ev ${s.cual==='pasado'?'pasado':''} ${v&&v.visto?'visto':''}" data-ev="${esc(ev.id)}">
+    <div class="ico">${ICONO[ev.tipo]||'⭐'}</div>
+    <div class="info"><b>${esc(ev.nombre)}</b><div class="meta">${rango(ev)}${ev.lugar?' · '+esc(ev.lugar):''}
+      ${ev.argentino?'<span class="badge ar">🇦🇷</span>':''}${ev.mio?'<span class="badge">mío</span>':''}${v&&v.visto?'<span class="badge" style="color:var(--neon2)">✓ lo vi</span>':''}</div></div>
+    ${s.cual!=='pasado'?`<div class="falta">${s.txt}<small>${s.chico}</small></div>`:''}
+  </div>`;
+}
+function vEventos(){
+  const h=hoyStr(), t=estadoV.evTab;
+  let evs=todosEventos();
+  if(t==='proximos')evs=evs.filter(e=>(e.fin||e.inicio)>=h).sort((a,b)=>a.inicio.localeCompare(b.inicio));
+  else if(t==='pasados')evs=evs.filter(e=>(e.fin||e.inicio)<h).sort((a,b)=>b.inicio.localeCompare(a.inicio));
+  else if(t==='vistos')evs=evs.filter(e=>D.vistos[e.id]&&D.vistos[e.id].visto).sort((a,b)=>b.inicio.localeCompare(a.inicio));
+  // agrupar por mes
+  let html='',mes='';
+  for(const e of evs){
+    const m=e.confirmado===false&&e.cuando?e.inicio.slice(0,7):e.inicio.slice(0,7);
+    if(m!==mes){mes=m;const [a,mm]=m.split('-');html+=`<div class="subt">${['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][mm-1]} ${a}</div>`}
+    html+=tarjetaEvento(e);
+  }
+  $('#vista').innerHTML=`<div class="tit">Eventos gamer</div>
+    <div class="chips">${[['proximos','Próximos'],['pasados','Pasados'],['vistos','✓ Los que vi']].map(([id,x])=>`<button class="chip ${t===id?'on':''}" data-t="${id}">${x}</button>`).join('')}
+    <button class="chip" id="nuevoEv">＋ Agregar evento</button></div>
+    ${html||'<div class="vacio">Nada por acá todavía.</div>'}
+    <p class="meta" style="margin-top:16px">Calendario cargado a mano el ${esc(EV.actualizado||'')}. Las fechas "a confirmar" se actualizan cuando las anuncien.</p>`;
+  $('#vista').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{estadoV.evTab=b.dataset.t;vEventos()});
+  $('#nuevoEv').onclick=()=>formEvento();
+}
+function linkCalendar(ev){
+  const ini=ev.inicio.replace(/-/g,''), finD=new Date((ev.fin||ev.inicio)+'T12:00');finD.setDate(finD.getDate()+1);
+  const fin=finD.toISOString().slice(0,10).replace(/-/g,'');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('🎮 '+ev.nombre)+'&dates='+ini+'/'+fin+'&details='+encodeURIComponent((ev.resumen||'')+'\n\nDesde Gamevs')+'&location='+encodeURIComponent(ev.lugar||'');
+}
+function abrirEvento(id){
+  const ev=todosEventos().find(e=>e.id===id);if(!ev)return;
+  const s=situacion(ev);const v=D.vistos[id]||{};
+  const rel=(NOT.items||[]).filter(n=>(n.eventos||[]).includes(id));
+  const goty=(ev.ganadores||[]).find(g=>/juego del a[ñn]o|game of the year/i.test(g.cat));
+  const html=`
+    <div class="meta">${ICONO[ev.tipo]||'⭐'} ${esc(ev.tipo||'')} · ${rango(ev)}${ev.lugar?' · '+esc(ev.lugar):''}</div>
+    <h1 style="font-size:25px;margin:6px 0 10px">${esc(ev.nombre)}</h1>
+    ${s.cual!=='pasado'?`<div class="prox" style="cursor:default"><div class="cuenta">${s.txt}<small>${s.chico}</small></div><div class="meta" style="color:#d8d4ff">${ev.confirmado===false?'Fecha todavía no anunciada.':'¡Agendalo!'}</div></div>`:''}
+    ${ev.resumen?`<p style="font-size:16px">${esc(ev.resumen)}</p>`:''}
+    ${goty?`<div class="goty"><small>🏆 JUEGO DEL AÑO</small><b>${esc(goty.gan)}</b></div>`:''}
+    <div class="fila" style="margin:12px 0">
+      ${(ev.donde_ver||[]).map(d=>`<a class="btn chico" href="${esc(d.url)}" target="_blank" rel="noopener">▶ ${esc(d.nombre)}</a>`).join('')}
+      ${ev.link?`<a class="btn chico" href="${esc(ev.link)}" target="_blank" rel="noopener">🔗 Link</a>`:''}
+      ${s.cual!=='pasado'&&ev.confirmado!==false?`<a class="btn chico" href="${linkCalendar(ev)}" target="_blank" rel="noopener">📅 A mi calendario</a>`:''}
+    </div>
+    <div class="tarj" style="padding:12px;margin:12px 0">
+      <div class="fila"><button class="btn ${v.visto?'ok':''}" id="evVisto">${v.visto?'✓ Lo vi':'👀 Marcar que lo vi'}</button></div>
+      <div class="form"><label>¿Con quién / dónde lo viste?</label><input id="evCon" placeholder="Ej: con los de New Game Plus" value="${esc(v.con||'')}">
+      <label>Mis notas</label><textarea id="evNotas" placeholder="Lo que más te gustó, qué querés jugar…">${esc(v.notas||'')}</textarea></div>
+    </div>
+    ${(ev.ganadores||[]).length?`<div class="subt">Ganadores</div><div class="tarj" style="padding:4px 10px"><table class="gan">${ev.ganadores.map(g=>`<tr><td>${esc(g.cat)}</td><td><b>${esc(g.gan)}</b></td></tr>`).join('')}</table></div>`:''}
+    ${(ev.anuncios||[]).length?`<div class="subt">Anuncios y tráilers</div>${ev.anuncios.map(a=>`<div class="tarj anun"><b>${esc(a.juego)}</b><span>${esc(a.detalle)}</span></div>`).join('')}`:''}
+    <div class="subt">Noticias de los portales (${rel.length})</div>
+    ${rel.length?rel.slice(0,30).map(n=>tarjetaNota(n,false)).join(''):'<p class="meta">Cuando los portales publiquen sobre este evento, aparecen acá solas.</p>'}
+    ${(ev.fuentes||[]).length?`<div class="subt">Fuentes</div>${ev.fuentes.map(x=>`<div><a href="${esc(x.url)}" target="_blank" rel="noopener" class="meta">${esc(x.nombre)} ↗</a></div>`).join('')}`:''}
+    ${ev.mio?`<div style="margin-top:20px" class="fila"><button class="btn" id="evEditar">✏️ Editar</button><button class="btn mal" id="evBorrar">🗑 Borrar</button></div>`:''}`;
+  abrirPagina(ev.nombre,html,'',()=>abrirEvento(id));
+  const guardarV=()=>{D.vistos[id]={visto:!!(D.vistos[id]||{}).visto,con:$('#evCon').value.trim(),notas:$('#evNotas').value};guardar()};
+  $('#evVisto').onclick=e=>{const x=D.vistos[id]||{};x.visto=!x.visto;D.vistos[id]=x;guardar();e.target.textContent=x.visto?'✓ Lo vi':'👀 Marcar que lo vi';e.target.classList.toggle('ok',x.visto);if(x.visto)toast('Anotado 🎮')};
+  $('#evCon').onchange=guardarV;$('#evNotas').onchange=guardarV;$('#evNotas').oninput=()=>{clearTimeout(guardarV.t);guardarV.t=setTimeout(guardarV,600)};
+  if(ev.mio){$('#evEditar').onclick=()=>formEvento(ev);$('#evBorrar').onclick=()=>{if(confirm('¿Borrar este evento?')){D.eventosMios=D.eventosMios.filter(x=>x.id!==id);delete D.vistos[id];guardar();irVista()}}}
+}
+function formEvento(ev){
+  ev=ev||{};
+  abrirPagina(ev.id?'Editar evento':'Nuevo evento',`<div class="form">
+    <label>Nombre</label><input id="feN" value="${esc(ev.nombre||'')}" placeholder="Ej: State of Play">
+    <div class="dos"><div><label>Desde</label><input type="date" id="feI" value="${esc(ev.inicio||hoyStr())}"></div><div><label>Hasta</label><input type="date" id="feF" value="${esc(ev.fin||'')}"></div></div>
+    <label>Tipo</label><select id="feT">${Object.entries({show:'📺 Show / presentación',premios:'🏆 Premios',feria:'🎪 Feria / expo',lanzamiento:'🚀 Lanzamiento',rebajas:'🏷️ Ofertas',esports:'⚔️ Esports',otro:'⭐ Otro'}).map(([k,t])=>`<option value="${k}" ${ev.tipo===k?'selected':''}>${t}</option>`).join('')}</select>
+    <label>Lugar</label><input id="feL" value="${esc(ev.lugar||'')}" placeholder="online, Buenos Aires…">
+    <label>Link (stream, web)</label><input id="feU" value="${esc(ev.link||'')}" placeholder="https://…">
+    <label>Palabras para encontrar noticias (separadas por coma)</label><input id="feP" value="${esc((ev.palabras||[]).join(', '))}" placeholder="state of play, playstation">
+    <label><input type="checkbox" id="feD" style="width:auto" ${ev.destacado!==false?'checked':''}> Mostrar en la cuenta regresiva de Noticias</label>
+    <div class="fila" style="margin-top:16px"><button class="btn pri" id="feOk">Guardar</button></div>
+    <p class="meta">Se guarda en este celu. Las noticias que coincidan con las palabras se marcan cuando el robot vuelva a correr si lo agregás al repo; acá se buscan al momento.</p></div>`);
+  $('#feOk').onclick=()=>{
+    const nombre=$('#feN').value.trim();if(!nombre){toast('Poné un nombre');return}
+    const nuevo={id:ev.id||'mio-'+uid(),nombre,inicio:$('#feI').value||hoyStr(),fin:$('#feF').value||'',tipo:$('#feT').value,lugar:$('#feL').value.trim(),link:$('#feU').value.trim(),
+      palabras:$('#feP').value.split(',').map(x=>x.trim()).filter(Boolean),destacado:$('#feD').checked,confirmado:true};
+    D.eventosMios=D.eventosMios.filter(x=>x.id!==nuevo.id);D.eventosMios.push(nuevo);marcarEventosMios();guardar();VISTA='eventos';irVista();toast('Evento guardado');
+  };
+}
+// los eventos propios se cruzan con las noticias en el celu
+function marcarEventosMios(){
+  for(const n of NOT.items||[]){
+    n.eventos=(n.eventos||[]).filter(id=>!id.startsWith('mio-'));
+    const txt=norm(n.titulo+' '+n.resumen+' '+(n.cats||[]).join(' '));
+    for(const e of D.eventosMios){if((e.palabras||[]).some(p=>p&&txt.includes(norm(p))))n.eventos.push(e.id)}
+  }
+}
+
+/* ---------- 🎮 Biblioteca ---------- */
+const consola=id=>D.consolas.find(c=>c.id===id);
+function colorDe(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;return `linear-gradient(150deg,hsl(${h} 70% 38%),hsl(${(h+50)%360} 60% 16%))`}
+function vBiblioteca(){
+  const J=D.juegos;
+  const conNota=J.filter(j=>j.puntaje!=null&&j.puntaje!=='');
+  const prom=conNota.length?(conNota.reduce((a,j)=>a+Number(j.puntaje),0)/conNota.length).toFixed(1):'–';
+  const horas=J.reduce((a,j)=>a+(Number(j.horas)||0),0);
+  let L=J.slice();
+  if(estadoV.bibEstado!=='todos')L=L.filter(j=>estadoV.bibEstado==='fav'?j.fav:j.estado===estadoV.bibEstado);
+  if(estadoV.bibConsola!=='todas')L=L.filter(j=>j.consola===estadoV.bibConsola);
+  if(estadoV.bibQ){const q=norm(estadoV.bibQ);L=L.filter(j=>norm(j.titulo+' '+j.notas+' '+j.con).includes(q))}
+  const o=estadoV.bibOrden;
+  L.sort((a,b)=>o==='nota'?(Number(b.puntaje??-1)-Number(a.puntaje??-1)):o==='nombre'?a.titulo.localeCompare(b.titulo):(b.creado||0)-(a.creado||0));
+  $('#vista').innerHTML=`<div class="fila" style="justify-content:space-between"><div class="tit">Mi biblioteca</div><button class="btn pri" id="nuevoJ">＋ Juego</button></div>
+    <div class="stats">
+      <div class="tarj stat"><b>${J.length}</b><span>juegos</span></div>
+      <div class="tarj stat"><b>${J.filter(j=>j.estado==='terminado').length}</b><span>terminados</span></div>
+      <div class="tarj stat"><b style="color:var(--oro)">${prom}</b><span>nota promedio</span></div>
+      <div class="tarj stat"><b>${horas||'–'}</b><span>horas</span></div>
+    </div>
+    <div class="chips">${[['todos','Todos'],['fav','❤️ Favoritos'],...Object.entries(ESTADOS)].map(([k,t])=>`<button class="chip ${estadoV.bibEstado===k?'on':''}" data-be="${k}">${t}</button>`).join('')}</div>
+    <div class="fila" style="margin-bottom:10px;flex-wrap:nowrap">
+      <select id="bibC" style="flex:1"><option value="todas">Todas las consolas</option>${D.consolas.map(c=>`<option value="${c.id}" ${estadoV.bibConsola===c.id?'selected':''}>${esc(c.nombre)}</option>`).join('')}</select>
+      <select id="bibO" style="flex:1"><option value="reciente">Últimos cargados</option><option value="nota" ${o==='nota'?'selected':''}>Mejor nota</option><option value="nombre" ${o==='nombre'?'selected':''}>A-Z</option></select>
+    </div>
+    <input class="buscar" id="bibQ" type="search" placeholder="Buscar juego…" value="${esc(estadoV.bibQ)}">
+    ${L.length?`<div class="grilla">${L.map(j=>{const c=consola(j.consola);return `<div class="tarj juego" data-j="${j.id}">
+      <div class="tapa" style="${j.tapa?`background-image:linear-gradient(transparent 55%,rgba(0,0,0,.85)),url('${esc(j.tapa)}')`:`background:${colorDe(j.titulo)}`}">${j.tapa?'':esc(j.titulo)}</div>
+      ${j.puntaje!=null&&j.puntaje!==''?`<div class="nota-j">${Number(j.puntaje)%1?Number(j.puntaje).toFixed(1):Number(j.puntaje)}</div>`:''}
+      ${j.fav?'<div class="fav">❤️</div>':''}
+      <div class="pie"><b>${esc(j.titulo)}</b><div class="meta"><span class="est ${j.estado}">${ESTADOS[j.estado]||''}</span></div><div class="meta" style="margin-top:3px">${esc(c?c.nombre:'')}</div></div></div>`}).join('')}</div>`
+    :'<div class="vacio">No hay juegos con ese filtro.</div>'}
+    ${conNota.length>=3?`<div class="subt">🏆 Mi top 5</div><ol class="top5">${conNota.slice().sort((a,b)=>b.puntaje-a.puntaje).slice(0,5).map(j=>`<li><b>${esc(j.titulo)}</b> <span style="color:var(--oro)">${j.puntaje}</span></li>`).join('')}</ol>`:''}`;
+  $('#vista').querySelectorAll('[data-be]').forEach(b=>b.onclick=()=>{estadoV.bibEstado=b.dataset.be;vBiblioteca()});
+  $('#bibC').onchange=e=>{estadoV.bibConsola=e.target.value;vBiblioteca()};
+  $('#bibO').onchange=e=>{estadoV.bibOrden=e.target.value;vBiblioteca()};
+  const q=$('#bibQ');q.oninput=()=>{estadoV.bibQ=q.value;clearTimeout(q.t);q.t=setTimeout(()=>{vBiblioteca();const n=$('#bibQ');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+  $('#nuevoJ').onclick=()=>formJuego();
+  $('#vista').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>abrirJuego(b.dataset.j));
+}
+
+/* Ficha del juego: historia sin spoilers + guía */
+function guiaDe(titulo){
+  const t=norm(titulo).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+  let mejor=null,largo=0;
+  for(const g of GU.juegos||[])for(const n of g.nombres){const nn=norm(n);if((t===nn||(' '+t+' ').includes(' '+nn+' '))&&nn.length>largo){mejor=g;largo=nn.length}}
+  return mejor;
+}
+function abrirJuego(id){
+  const j=D.juegos.find(x=>x.id===id);if(!j)return;
+  const c=consola(j.consola), g=guiaDe(j.titulo), q=encodeURIComponent(j.titulo);
+  const tieneNota=j.puntaje!=null&&j.puntaje!=='';
+  const html=`
+    <div class="fila" style="flex-wrap:nowrap;align-items:flex-start;gap:14px">
+      <div class="tarj" style="flex:none;width:96px;aspect-ratio:3/4;${j.tapa?`background:url('${esc(j.tapa)}') center/cover`:`background:${colorDe(j.titulo)}`}"></div>
+      <div style="min-width:0">
+        <h1 style="font-size:22px;line-height:1.2;margin:0 0 6px">${esc(j.titulo)}${j.fav?' ❤️':''}</h1>
+        <div class="meta"><span class="est ${j.estado}">${ESTADOS[j.estado]||''}</span>${c?' · '+esc(c.nombre):''}</div>
+        ${g?`<div class="meta" style="margin-top:4px">${esc(g.anio)}<br>${esc(g.duracion)}</div>`:''}
+        ${tieneNota?`<div style="margin-top:6px;font-size:22px;font-weight:900;color:var(--oro)">⭐ ${j.puntaje}<span style="font-size:13px;color:var(--flojo)"> /10</span></div>`:''}
+      </div>
+    </div>
+    <div class="fila" style="margin:12px 0"><button class="btn pri" id="jEditar">✏️ Mis datos y nota</button></div>
+    ${j.notas?`<div class="tarj anun"><b>Mis notas</b><span style="white-space:pre-wrap">${esc(j.notas)}</span></div>`:''}
+    ${g?`
+      <div class="subt">📖 Historia sin spoilers</div>
+      <div class="tarj" style="padding:14px">
+        <p style="margin-top:0;font-size:16px">${esc(g.historia.premisa)}</p>
+        <p><b>Quiénes:</b> ${esc(g.historia.protagonista)}</p>
+        <p><b>Cómo es:</b> ${esc(g.historia.tono)}</p>
+        <p style="margin-bottom:0"><b>Antes de jugar:</b> ${esc(g.historia.antes)}</p>
+        <p class="meta" style="margin-bottom:0">Solo cuenta lo que pasa en el arranque, nada de lo que viene después.</p>
+      </div>
+      <div class="subt">🗺️ Guía para arrancar</div>
+      ${g.guia.map((x,i)=>`<div class="tarj anun"><b>${i+1}. ${esc(x.t)}</b><span>${esc(x.x)}</span></div>`).join('')}`
+    :`<div class="aviso">Todavía no hay historia ni guía cargada para este juego. Pedísela a Claude con el nombre exacto y se agrega a la app.</div>`}
+    <div class="subt">Más guías</div>
+    <div class="fila">
+      <a class="btn chico" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}+gu%C3%ADa+espa%C3%B1ol">▶ Guías en YouTube</a>
+      <a class="btn chico" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}+gu%C3%ADa+completa">🔎 Guía completa</a>
+      <a class="btn chico" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}+trofeos+guia+powerpyx">🏆 Trofeos</a>
+      <a class="btn chico" target="_blank" rel="noopener" href="https://howlongtobeat.com/?q=${q}">⏱ Cuánto dura</a>
+    </div>
+    <p class="meta">Ojo: las guías completas y los videos pueden tener spoilers.</p>`;
+  abrirPagina(j.titulo,html,'',()=>abrirJuego(id));
+  $('#jEditar').onclick=()=>formJuego(j);
+}
+function formJuego(j){
+  const nuevo=!j;j=j||{titulo:'',consola:(D.consolas[0]||{}).id,estado:'pendiente',puntaje:null,horas:'',con:'',notas:'',tapa:'',fav:false};
+  const p=j.puntaje==null||j.puntaje===''?null:Number(j.puntaje);
+  abrirPagina(nuevo?'Agregar juego':j.titulo,`<div class="form">
+    <label>Juego</label><input id="fjT" value="${esc(j.titulo)}" placeholder="Ej: Red Dead Redemption 2">
+    <div class="dos"><div><label>Consola</label><select id="fjC">${D.consolas.map(c=>`<option value="${c.id}" ${j.consola===c.id?'selected':''}>${esc(c.nombre)}</option>`).join('')}<option value="">Otra / PC</option></select></div>
+    <div><label>Estado</label><select id="fjE">${Object.entries(ESTADOS).map(([k,t])=>`<option value="${k}" ${j.estado===k?'selected':''}>${t}</option>`).join('')}</select></div></div>
+    <label>Mi nota <span class="meta">(0 a 10)</span></label>
+    <div class="puntaje"><input type="range" id="fjP" min="0" max="10" step="0.5" value="${p??7}"><output id="fjPo">${p??'–'}</output><button class="btn chico" id="fjSin">Sin nota</button></div>
+    <div class="dos"><div><label>Horas jugadas</label><input id="fjH" type="number" inputmode="decimal" min="0" value="${esc(j.horas)}"></div>
+    <div><label>Lo juego con</label><input id="fjW" value="${esc(j.con)}" placeholder="Ulises…"></div></div>
+    <div class="dos"><div><label>Lo terminé el</label><input id="fjF" type="date" value="${esc(j.fin||'')}"></div>
+    <div><label>Formato</label><select id="fjFo">${['','Físico','Digital','PS Plus'].map(x=>`<option ${j.formato===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+    <label>Notas / reseña</label><textarea id="fjN" placeholder="Qué te pareció, en qué parte quedaste…">${esc(j.notas)}</textarea>
+    <label>Tapa (link a una imagen, opcional)</label><input id="fjI" value="${esc(j.tapa)}" placeholder="https://…jpg">
+    <label><input type="checkbox" id="fjFav" style="width:auto" ${j.fav?'checked':''}> ❤️ Favorito</label>
+    <div class="fila" style="margin-top:16px"><button class="btn pri" id="fjOk">Guardar</button>${nuevo?'':'<button class="btn mal" id="fjBorrar">🗑 Borrar</button>'}
+    ${nuevo?'':`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(j.titulo+' análisis')}">🔎 Reseñas</a>`}</div>
+  </div>`);
+  let sinNota=p==null;
+  const r=$('#fjP'),o=$('#fjPo');
+  r.oninput=()=>{sinNota=false;o.textContent=Number(r.value)};
+  $('#fjSin').onclick=()=>{sinNota=true;o.textContent='–'};
+  $('#fjOk').onclick=()=>{
+    const t=$('#fjT').value.trim();if(!t){toast('Poné el nombre del juego');return}
+    Object.assign(j,{titulo:t,consola:$('#fjC').value,estado:$('#fjE').value,puntaje:sinNota?null:Number(r.value),horas:$('#fjH').value,con:$('#fjW').value.trim(),
+      fin:$('#fjF').value,formato:$('#fjFo').value,notas:$('#fjN').value,tapa:$('#fjI').value.trim(),fav:$('#fjFav').checked});
+    if(nuevo){j.id=uid();j.creado=Date.now();D.juegos.push(j)}
+    guardar();VISTA='biblioteca';irVista();toast(nuevo?'Juego agregado 🎮':'Guardado');
+  };
+  const b=$('#fjBorrar');if(b)b.onclick=()=>{if(confirm('¿Borrar '+j.titulo+'?')){D.juegos=D.juegos.filter(x=>x.id!==j.id);guardar();irVista()}};
+}
+
+/* ---------- 🕹️ Consolas ---------- */
+function vConsolas(){
+  $('#vista').innerHTML=`<div class="fila" style="justify-content:space-between"><div class="tit">Mis consolas</div><button class="btn pri" id="nuevaC">＋ Consola</button></div>
+    ${D.consolas.map(c=>{const js=D.juegos.filter(j=>j.consola===c.id);const n=js.filter(j=>j.puntaje!=null&&j.puntaje!=='');
+      return `<div class="tarj consola" data-c="${c.id}"><div class="ico">${esc(c.icono||'🎮')}</div><div style="flex:1;min-width:0"><b style="font-size:17px">${esc(c.nombre)}</b>
+      <div class="meta">${ESTADOS_CONSOLA[c.estado]||''}${c.anio?' · desde '+esc(c.anio):''}</div>
+      <div class="meta">${js.length} juego${js.length===1?'':'s'} · ${js.filter(j=>j.estado==='terminado').length} terminados${n.length?' · nota prom. '+(n.reduce((a,j)=>a+Number(j.puntaje),0)/n.length).toFixed(1):''}</div>
+      ${c.notas?`<div class="meta" style="margin-top:3px">${esc(c.notas)}</div>`:''}</div><div style="font-size:20px;color:var(--flojo)">›</div></div>`}).join('')||'<div class="vacio">Agregá tu primera consola.</div>'}`;
+  $('#nuevaC').onclick=()=>formConsola();
+  $('#vista').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>formConsola(D.consolas.find(c=>c.id===b.dataset.c)));
+}
+function formConsola(c){
+  const nueva=!c;c=c||{nombre:'',marca:'',icono:'🎮',estado:'anda',anio:'',notas:''};
+  const js=nueva?[]:D.juegos.filter(j=>j.consola===c.id);
+  abrirPagina(nueva?'Agregar consola':c.nombre,`<div class="form">
+    <label>Consola</label><input id="fcN" value="${esc(c.nombre)}" placeholder="Ej: PlayStation 3" list="sugC">
+    <datalist id="sugC">${['PlayStation 5','PlayStation 4','PlayStation 3','PlayStation 2','PlayStation','PSP','PS Vita','Nintendo Switch 2','Nintendo Switch','Wii','Nintendo 64','Super Nintendo','Game Boy','Xbox Series X','Xbox 360','Xbox','Sega Genesis','Family Game','PC','Celular'].map(x=>`<option>${x}</option>`).join('')}</datalist>
+    <div class="dos"><div><label>Ícono</label><select id="fcI">${['🎮','🕹️','👾','💻','📱','🖥️','📺','💿'].map(x=>`<option ${c.icono===x?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div><label>Estado</label><select id="fcE">${Object.entries(ESTADOS_CONSOLA).map(([k,t])=>`<option value="${k}" ${c.estado===k?'selected':''}>${t}</option>`).join('')}</select></div></div>
+    <label>La tengo desde (año)</label><input id="fcA" inputmode="numeric" value="${esc(c.anio)}">
+    <label>Notas (joysticks, accesorios, modelo…)</label><textarea id="fcNo">${esc(c.notas)}</textarea>
+    <div class="fila" style="margin-top:16px"><button class="btn pri" id="fcOk">Guardar</button>${nueva?'':'<button class="btn mal" id="fcB">🗑 Borrar</button>'}</div>
+    ${js.length?`<div class="subt">Juegos en esta consola</div>${js.map(j=>`<div class="tarj anun"><b>${esc(j.titulo)}</b><span>${ESTADOS[j.estado]||''}${j.puntaje!=null&&j.puntaje!==''?' · ⭐ '+j.puntaje:''}</span></div>`).join('')}`:''}
+  </div>`);
+  $('#fcOk').onclick=()=>{
+    const n=$('#fcN').value.trim();if(!n){toast('Poné el nombre');return}
+    Object.assign(c,{nombre:n,icono:$('#fcI').value,estado:$('#fcE').value,anio:$('#fcA').value.trim(),notas:$('#fcNo').value});
+    if(nueva){c.id=uid();D.consolas.push(c)}
+    guardar();VISTA='consolas';irVista();toast('Guardada');
+  };
+  const b=$('#fcB');if(b)b.onclick=()=>{if(js.length&&!confirm(`Tiene ${js.length} juegos. Quedan en la biblioteca sin consola. ¿Borrar igual?`))return;if(!js.length&&!confirm('¿Borrar consola?'))return;D.consolas=D.consolas.filter(x=>x.id!==c.id);js.forEach(j=>j.consola='');guardar();irVista()};
+}
+
+/* ---------- ⚙️ Más ---------- */
+const GH={
+  repo(){const h=location.hostname;if(h.endsWith('.github.io')){const u=h.split('.')[0];const r=location.pathname.split('/').filter(Boolean)[0];if(r)return u+'/'+r}return localStorage.getItem('gamevs_repo')||'klasito7/Gamevs'},
+  token(){return localStorage.getItem('gamevs_token')||''},
+  async leer(ruta){const r=await fetch(`https://api.github.com/repos/${this.repo()}/contents/${ruta}?t=${Date.now()}`,{headers:{Authorization:'Bearer '+this.token(),Accept:'application/vnd.github+json'},cache:'no-store'});
+    if(r.status===404)return {sha:null,datos:null};if(!r.ok)throw new Error('GitHub respondió '+r.status);const j=await r.json();
+    return {sha:j.sha,datos:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))}},
+  async escribir(ruta,cambiar,mensaje){
+    for(let i=0;i<4;i++){
+      const {sha,datos}=await this.leer(ruta);const nuevo=cambiar(datos);
+      const body={message:mensaje,content:btoa(unescape(encodeURIComponent(JSON.stringify(nuevo,null,2)+'\n')))};if(sha)body.sha=sha;
+      const r=await fetch(`https://api.github.com/repos/${this.repo()}/contents/${ruta}`,{method:'PUT',headers:{Authorization:'Bearer '+this.token(),Accept:'application/vnd.github+json'},body:JSON.stringify(body)});
+      if(r.ok)return nuevo;if(r.status===409)continue;
+      const t=await r.text();throw new Error(r.status===403||r.status===404?'La clave no tiene permiso de escritura en '+this.repo()+' (Contents: Read and write). '+t.slice(0,120):'GitHub respondió '+r.status+': '+t.slice(0,120));
+    }
+    throw new Error('GitHub no aceptó el cambio después de 4 intentos');
+  }
+};
+function vMas(){
+  const ps=FU.portales||[], est=NOT.fuentes||{};
+  $('#vista').innerHTML=`<div class="tit">Portales</div>
+    ${ps.map(p=>{const e=est[p.id];return `<div class="tarj lista-portal"><span class="punto" style="background:${e?(e.ok?'var(--neon2)':'var(--rojo)'):'var(--flojo)'}"></span>
+      <div style="flex:1;min-width:0"><b style="color:${esc(p.color)}">${esc(p.nombre)}</b><div class="meta">${e?(e.ok?`${(NOT.items||[]).filter(n=>n.fuente===p.id).length} notas · revisado ${hace(e.revisado)}`:'⚠ '+esc(e.error)):'todavía no lo revisó el robot'}</div></div>
+      <a class="btn chico" href="${esc(p.web)}" target="_blank" rel="noopener">↗</a>${GH.token()?`<button class="btn chico mal" data-quitar="${esc(p.id)}">✕</button>`:''}</div>`}).join('')}
+    <div class="tarj" style="padding:12px;margin-top:10px"><div class="form" style="margin-top:-8px">
+      <label>Agregar portal (link de la web)</label><input id="nuevoP" placeholder="https://www.ejemplo.com/">
+      <div class="fila" style="margin-top:10px"><button class="btn pri" id="agregarP">＋ Agregar</button></div>
+      <p class="meta" id="msgP">${GH.token()?'Se guarda en el repo y el robot busca su feed solo.':'Para agregar desde acá conectá GitHub (abajo). Si no, pasáselo a Claude.'}</p></div></div>
+
+    <div class="subt">Mis datos</div>
+    <div class="tarj" style="padding:12px">
+      <p class="meta" style="margin-top:0">La biblioteca, consolas, eventos propios y notas se guardan en este celu (con respaldo interno).</p>
+      <div class="fila"><button class="btn" id="exp">⬇ Descargar copia</button><label class="btn" style="cursor:pointer">⬆ Cargar copia<input type="file" id="imp" accept=".json" style="display:none"></label>
+      ${GH.token()?'<button class="btn" id="subirRepo">☁ Guardar en el repo</button><button class="btn" id="bajarRepo">☁ Traer del repo</button>':''}</div>
+      ${GH.token()?'<div class="aviso">Ojo: el repo es público, lo que guardes ahí (biblioteca, notas) lo puede ver cualquiera que entre al repo.</div>':''}
+    </div>
+
+    <div class="subt">Conectar GitHub (opcional)</div>
+    <div class="tarj" style="padding:12px"><div class="form" style="margin-top:-8px">
+      <p class="meta">Sirve para agregar portales desde la app y pasar tu biblioteca entre celu y PC. Clave "fine-grained" de GitHub solo para el repo <b>${esc(GH.repo())}</b> con permiso <b>Contents: Read and write</b>. Se guarda solo en este aparato.</p>
+      <label>Clave</label><input id="tok" type="password" value="${GH.token()?'••••••••':''}" placeholder="github_pat_…">
+      <div class="fila" style="margin-top:10px"><button class="btn pri" id="tokOk">Guardar y probar</button>${GH.token()?'<button class="btn mal" id="tokNo">Desconectar</button>':''}
+      <a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear clave ↗</a></div>
+      <p class="meta" id="msgTok"></p></div></div>
+
+    <div class="subt">Acerca</div>
+    <p class="meta">Gamevs v${VER} · uso personal, sin fines de lucro. Las noticias son de cada portal: titular, resumen e imagen con link a la nota original. El robot revisa los feeds una vez por día, a las 00 (hora argentina).</p>
+    <div class="fila"><button class="btn" id="recargar">🔄 Recargar datos</button></div>`;
+  $('#recargar').onclick=()=>{cargar();toast('Actualizado')};
+  $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='gamevs-'+hoyStr()+'.json';a.click()};
+  $('#imp').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.juegos)throw 0;if(confirm(`Cargar copia con ${x.juegos.length} juegos? Reemplaza lo que hay.`)){D=x;guardar();toast('Copia cargada');pintar()}}catch(err){toast('Ese archivo no es una copia de Gamevs')}};
+  $('#tokOk').onclick=async()=>{
+    const v=$('#tok').value.trim();if(!v||v.startsWith('•')){toast('Pegá la clave');return}
+    localStorage.setItem('gamevs_token',v);$('#msgTok').textContent='Probando…';
+    try{const r=await fetch('https://api.github.com/repos/'+GH.repo(),{headers:{Authorization:'Bearer '+v}});const j=await r.json();
+      if(!r.ok)throw new Error(j.message||r.status);
+      $('#msgTok').textContent=j.permissions&&j.permissions.push?'✓ Conectado con permiso de escritura':'⚠ Conecta pero sin permiso de escritura: editá la clave y dale Contents: Read and write';
+      setTimeout(vMas,1500);
+    }catch(err){localStorage.removeItem('gamevs_token');$('#msgTok').textContent='✗ No funcionó: '+err.message}
+  };
+  const tn=$('#tokNo');if(tn)tn.onclick=()=>{localStorage.removeItem('gamevs_token');vMas()};
+  $('#agregarP').onclick=async()=>{
+    let u=$('#nuevoP').value.trim();if(!u)return;if(!/^https?:\/\//.test(u))u='https://'+u;
+    if(!GH.token()){toast('Primero conectá GitHub');return}
+    const msg=$('#msgP');msg.textContent='Guardando…';
+    try{const host=new URL(u).hostname.replace(/^www\./,'');const id=host.split('.')[0].replace(/[^a-z0-9]/gi,'').toLowerCase();
+      const nombre=prompt('¿Cómo se llama el portal?',host.split('.')[0])||host;
+      const colores=['#ff3d71','#00d1ff','#ffb020','#7cff6b','#c86bff','#ff7a3d','#3dffd8','#ff5cd6'];
+      await GH.escribir('fuentes.json',d=>{d=d||{portales:[]};if(d.portales.some(p=>p.id===id))throw new Error('Ese portal ya está');
+        d.portales.push({id,nombre,corto:nombre,web:u,feed:'',color:colores[d.portales.length%colores.length],activo:true});return d},'Agregar portal '+nombre);
+      msg.textContent='✓ Agregado. El robot busca su feed y trae las notas a las 00.';FU=await traer('fuentes.json').catch(()=>FU);
+    }catch(err){msg.textContent='✗ '+err.message}
+  };
+  $('#vista').querySelectorAll('[data-quitar]').forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.quitar;if(!confirm('¿Sacar '+portal(id).nombre+'?'))return;
+    try{await GH.escribir('fuentes.json',d=>{d.portales=d.portales.filter(p=>p.id!==id);return d},'Sacar portal '+id);FU.portales=FU.portales.filter(p=>p.id!==id);toast('Sacado');vMas()}catch(err){toast(err.message)}
+  });
+  const sr=$('#subirRepo');if(sr)sr.onclick=async()=>{try{await GH.escribir('data/mi-biblioteca.json',()=>({...D,guardadas:{},leidas:{},subido:new Date().toISOString()}),'Biblioteca');toast('Guardada en el repo ☁')}catch(err){toast(err.message)}};
+  const br=$('#bajarRepo');if(br)br.onclick=async()=>{try{const {datos}=await GH.leer('data/mi-biblioteca.json');if(!datos){toast('No hay copia en el repo');return}
+    if(confirm(`Traer copia del ${new Date(datos.subido).toLocaleString('es-AR')} con ${datos.juegos.length} juegos? Reemplaza lo de este aparato.`)){D={...datos,guardadas:D.guardadas,leidas:D.leidas};guardar();toast('Listo');pintar()}}catch(err){toast(err.message)}};
+}
+
+/* ---------- Arranque ---------- */
+pintar();
+cargar();
+setInterval(()=>{if(!document.hidden)cargar()},15*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(cargar.ultima||0)>5*60*1000){cargar.ultima=Date.now();cargar()}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

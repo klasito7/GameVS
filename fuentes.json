@@ -1,0 +1,31 @@
+{
+  "portales": [
+    {
+      "id": "ngp",
+      "nombre": "New Game Plus",
+      "corto": "NGP",
+      "web": "https://ngpmedia.com/",
+      "feed": "https://ngpmedia.com/feed/",
+      "color": "#ff3d71",
+      "activo": true
+    },
+    {
+      "id": "pressover",
+      "nombre": "Press Over",
+      "corto": "Press Over",
+      "web": "https://pressover.news/",
+      "feed": "https://pressover.news/feed/",
+      "color": "#00d1ff",
+      "activo": true
+    },
+    {
+      "id": "extragamers",
+      "nombre": "ExtraGamers",
+      "corto": "ExtraGamers",
+      "web": "https://www.extragamers.com.ar/",
+      "feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
+      "color": "#ffb020",
+      "activo": true
+    }
+  ]
+}

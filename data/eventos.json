@@ -1,0 +1,532 @@
+{
+  "nota": "Calendario curado a mano. Fechas en hora de Argentina. confirmado=false: fecha a confirmar.",
+  "actualizado": "2026-12-11",
+  "eventos": [
+    {
+      "id": "tga-2026",
+      "nombre": "The Game Awards 2026",
+      "tipo": "premios",
+      "inicio": "2026-12-10",
+      "fin": "2026-12-10",
+      "lugar": "Los Ángeles · online",
+      "confirmado": true,
+      "destacado": true,
+      "palabras": [
+        "game awards",
+        "the game awards",
+        "tga",
+        "goty",
+        "juego del ano",
+        "keighley"
+      ],
+      "donde_ver": [
+        {
+          "nombre": "Canal oficial (YouTube)",
+          "url": "https://www.youtube.com/@thegameawards"
+        },
+        {
+          "nombre": "New Game Plus",
+          "url": "https://ngpmedia.com/"
+        }
+      ],
+      "resumen": "GTA VI se llevó el GOTY y fue el más premiado de la noche: 7 estatuillas más el Player's Voice. La gala también trajo The Witcher 4 con Lady Gaga, Kingdom Hearts IV, remake de BioShock y fechas para 2027.",
+      "ganadores": [
+        {
+          "cat": "Juego del Año",
+          "gan": "Grand Theft Auto VI"
+        },
+        {
+          "cat": "Mejor dirección",
+          "gan": "Grand Theft Auto VI"
+        },
+        {
+          "cat": "Mejor narrativa",
+          "gan": "Grand Theft Auto VI"
+        },
+        {
+          "cat": "Mejor dirección de arte",
+          "gan": "The Legend of Zelda: Ocarina of Time"
+        },
+        {
+          "cat": "Mejor banda sonora",
+          "gan": "Grand Theft Auto VI"
+        },
+        {
+          "cat": "Mejor diseño de sonido",
+          "gan": "Grand Theft Auto VI"
+        },
+        {
+          "cat": "Mejor actuación",
+          "gan": "Manni L. Perez (GTA VI)"
+        },
+        {
+          "cat": "Mejor aventura de acción",
+          "gan": "Grand Theft Auto VI"
+        },
+        {
+          "cat": "Mejor juego de acción",
+          "gan": "Phantom Blade Zero"
+        },
+        {
+          "cat": "Mejor RPG",
+          "gan": "The Blood of Dawnwalker"
+        },
+        {
+          "cat": "Mejor juego de lucha",
+          "gan": "Marvel Tōkon: Fighting Souls"
+        },
+        {
+          "cat": "Mejor familiar",
+          "gan": "Pokémon Pokopia"
+        },
+        {
+          "cat": "Mejor estrategia / simulación",
+          "gan": "Pokémon Pokopia"
+        },
+        {
+          "cat": "Mejor deportes / carreras",
+          "gan": "Star Wars: Galactic Racer"
+        },
+        {
+          "cat": "Mejor indie",
+          "gan": "Mina the Hollower"
+        },
+        {
+          "cat": "Mejor debut indie",
+          "gan": "Orbitals"
+        },
+        {
+          "cat": "Mejor multijugador",
+          "gan": "Big Walk"
+        },
+        {
+          "cat": "Games for Impact",
+          "gan": "Big Walk"
+        },
+        {
+          "cat": "Mejor juego en activo",
+          "gan": "The Witcher 3: Wild Hunt"
+        },
+        {
+          "cat": "Mejor apoyo a la comunidad",
+          "gan": "Crimson Desert"
+        },
+        {
+          "cat": "Mejor juego móvil",
+          "gan": "Where Winds Meet"
+        },
+        {
+          "cat": "Mejor VR/AR",
+          "gan": "Little Nightmares VR: Altered Echoes"
+        },
+        {
+          "cat": "Innovación en accesibilidad",
+          "gan": "Marvel's Wolverine"
+        },
+        {
+          "cat": "Mejor adaptación",
+          "gan": "Resident Evil"
+        },
+        {
+          "cat": "Mejor creación de usuarios",
+          "gan": "A Dream of Silence: Revamped"
+        },
+        {
+          "cat": "Juego más esperado",
+          "gan": "The Witcher 4"
+        },
+        {
+          "cat": "Mejor juego de esports",
+          "gan": "League of Legends"
+        },
+        {
+          "cat": "Mejor jugador de esports",
+          "gan": "Yatoro (Team Spirit)"
+        },
+        {
+          "cat": "Mejor equipo de esports",
+          "gan": "Team Vitality (CS2)"
+        },
+        {
+          "cat": "Creador de contenido del año",
+          "gan": "iShowSpeed"
+        },
+        {
+          "cat": "Player's Voice",
+          "gan": "Grand Theft Auto VI"
+        }
+      ],
+      "anuncios": [
+        {
+          "juego": "The Witcher 4",
+          "detalle": "Tráiler con Ciri, Geralt y Lady Gaga como villana. Sale en 2028."
+        },
+        {
+          "juego": "Kingdom Hearts IV",
+          "detalle": "Nuevo tráiler, sale en 2027."
+        },
+        {
+          "juego": "Final Fantasy VII Revelation",
+          "detalle": "Tráiler y fecha: 8 de abril de 2027."
+        },
+        {
+          "juego": "Metro 2039",
+          "detalle": "Anunciado para el 4 de febrero de 2027."
+        },
+        {
+          "juego": "Witchfire",
+          "detalle": "Fecha: 1 de febrero de 2027."
+        },
+        {
+          "juego": "Turok",
+          "detalle": "Nuevo tráiler, primavera (boreal) de 2027."
+        },
+        {
+          "juego": "BioShock",
+          "detalle": "Remake del primero para principios de 2028 + BioShock: Memento Mori anunciado."
+        },
+        {
+          "juego": "Dead Rising Wreckoning",
+          "detalle": "Revelado para 2028."
+        },
+        {
+          "juego": "Project Sanguis",
+          "detalle": "Lo nuevo de Shinji Mikami, en desarrollo temprano."
+        },
+        {
+          "juego": "Tales of the Abyss Reprise",
+          "detalle": "Para 2027, ya en lista de deseados de Steam."
+        },
+        {
+          "juego": "Street Fighter 6",
+          "detalle": "Tifa como luchadora desde el 26 de enero de 2027."
+        },
+        {
+          "juego": "Monster Hunter Wilds: Ascendance",
+          "detalle": "Beta abierta del DLC del 10 al 15 de diciembre."
+        },
+        {
+          "juego": "Veera",
+          "detalle": "Lo nuevo del estudio de Venba."
+        },
+        {
+          "juego": "Fallout (serie)",
+          "detalle": "Temporada 3 en Prime Video, mitad de 2027."
+        }
+      ],
+      "fuentes": [
+        {
+          "nombre": "Vandal: lista de ganadores",
+          "url": "https://vandal.elespanol.com/noticia/2026345002/estos-son-los-juegos-ganadores-en-the-game-awards-lista-completa-del-goty-2026-y-otras-categorias/"
+        },
+        {
+          "nombre": "The Shortcut: anuncios",
+          "url": "https://www.theshortcut.com/p/the-game-awards-2026-live-blog-tune-in-for-all-the-biggest-announcements"
+        }
+      ]
+    },
+    {
+      "id": "lags-2026",
+      "nombre": "LAGS Awards 2026",
+      "tipo": "premios",
+      "inicio": "2026-12-09",
+      "fin": "2026-12-09",
+      "cuando": "diciembre 2026",
+      "lugar": "Latinoamérica · online",
+      "confirmado": false,
+      "argentino": true,
+      "palabras": [
+        "lags",
+        "latin american games showcase",
+        "latam games showcase"
+      ],
+      "resumen": "Premios del Latin American Games Showcase. Tenebris Somnia ganó como mejor videojuego latinoamericano."
+    },
+    {
+      "id": "mhw-beta",
+      "nombre": "Monster Hunter Wilds: Ascendance (beta abierta)",
+      "tipo": "lanzamiento",
+      "inicio": "2026-12-10",
+      "fin": "2026-12-15",
+      "lugar": "PS5 · Xbox · PC",
+      "confirmado": true,
+      "palabras": [
+        "ascendance",
+        "monster hunter wilds"
+      ]
+    },
+    {
+      "id": "steam-invierno-2026",
+      "nombre": "Ofertas de invierno de Steam",
+      "tipo": "rebajas",
+      "inicio": "2026-12-17",
+      "fin": "2027-01-04",
+      "lugar": "Steam",
+      "confirmado": true,
+      "palabras": [
+        "steam winter sale",
+        "rebajas de invierno de steam",
+        "ofertas de invierno"
+      ]
+    },
+    {
+      "id": "ces-2027",
+      "nombre": "CES 2027",
+      "tipo": "feria",
+      "inicio": "2027-01-06",
+      "fin": "2027-01-09",
+      "lugar": "Las Vegas",
+      "confirmado": true,
+      "palabras": [
+        "ces 2027"
+      ]
+    },
+    {
+      "id": "nyng-2027",
+      "nombre": "New Year, New Games 2027",
+      "tipo": "show",
+      "inicio": "2027-01-14",
+      "fin": "2027-01-14",
+      "lugar": "online",
+      "confirmado": true,
+      "palabras": [
+        "new year, new games",
+        "new year new games"
+      ]
+    },
+    {
+      "id": "sf6-tifa",
+      "nombre": "Street Fighter 6: llega Tifa",
+      "tipo": "lanzamiento",
+      "inicio": "2027-01-26",
+      "fin": "2027-01-26",
+      "lugar": "PS5 · Xbox · PC",
+      "confirmado": true,
+      "palabras": [
+        "tifa",
+        "street fighter 6"
+      ]
+    },
+    {
+      "id": "witchfire",
+      "nombre": "Witchfire (lanzamiento)",
+      "tipo": "lanzamiento",
+      "inicio": "2027-02-01",
+      "fin": "2027-02-01",
+      "lugar": "",
+      "confirmado": true,
+      "palabras": [
+        "witchfire"
+      ]
+    },
+    {
+      "id": "metro-2039",
+      "nombre": "Metro 2039 (lanzamiento)",
+      "tipo": "lanzamiento",
+      "inicio": "2027-02-04",
+      "fin": "2027-02-04",
+      "lugar": "",
+      "confirmado": true,
+      "palabras": [
+        "metro 2039"
+      ]
+    },
+    {
+      "id": "dice-2027",
+      "nombre": "D.I.C.E. Awards 2027",
+      "tipo": "premios",
+      "inicio": "2027-02-18",
+      "fin": "2027-02-18",
+      "lugar": "Las Vegas",
+      "confirmado": true,
+      "palabras": [
+        "d.i.c.e.",
+        "dice awards"
+      ]
+    },
+    {
+      "id": "gdc-2027",
+      "nombre": "GDC Festival of Gaming 2027",
+      "tipo": "feria",
+      "inicio": "2027-03-01",
+      "fin": "2027-03-04",
+      "lugar": "San Francisco",
+      "confirmado": true,
+      "palabras": [
+        "gdc"
+      ]
+    },
+    {
+      "id": "ff7-revelation",
+      "nombre": "Final Fantasy VII Revelation (lanzamiento)",
+      "tipo": "lanzamiento",
+      "inicio": "2027-04-08",
+      "fin": "2027-04-08",
+      "lugar": "",
+      "confirmado": true,
+      "palabras": [
+        "final fantasy vii revelation",
+        "ff7 revelation",
+        "ffvii revelation"
+      ]
+    },
+    {
+      "id": "bafta-2027",
+      "nombre": "BAFTA Games Awards 2027",
+      "tipo": "premios",
+      "inicio": "2027-04-14",
+      "fin": "2027-04-14",
+      "lugar": "Londres",
+      "confirmado": true,
+      "palabras": [
+        "bafta"
+      ]
+    },
+    {
+      "id": "gamescom-latam-2027",
+      "nombre": "gamescom latam 2027",
+      "tipo": "feria",
+      "inicio": "2027-04-22",
+      "fin": "2027-04-25",
+      "lugar": "São Paulo",
+      "confirmado": true,
+      "palabras": [
+        "gamescom latam",
+        "big festival"
+      ]
+    },
+    {
+      "id": "sgf-2027",
+      "nombre": "Summer Game Fest 2027",
+      "tipo": "show",
+      "inicio": "2027-06-01",
+      "cuando": "junio 2027 · fecha a confirmar",
+      "lugar": "Los Ángeles · online",
+      "confirmado": false,
+      "destacado": true,
+      "palabras": [
+        "summer game fest",
+        "sgf"
+      ]
+    },
+    {
+      "id": "xbox-showcase-2027",
+      "nombre": "Xbox Games Showcase 2027",
+      "tipo": "show",
+      "inicio": "2027-06-01",
+      "cuando": "junio 2027 · fecha a confirmar",
+      "lugar": "online",
+      "confirmado": false,
+      "palabras": [
+        "xbox games showcase",
+        "xbox showcase"
+      ]
+    },
+    {
+      "id": "steam-nextfest-jun-2027",
+      "nombre": "Steam Next Fest de junio",
+      "tipo": "rebajas",
+      "inicio": "2027-06-14",
+      "fin": "2027-06-21",
+      "lugar": "Steam",
+      "confirmado": true,
+      "palabras": [
+        "steam next fest",
+        "next fest"
+      ]
+    },
+    {
+      "id": "steam-verano-2027",
+      "nombre": "Ofertas de verano de Steam",
+      "tipo": "rebajas",
+      "inicio": "2027-06-24",
+      "fin": "2027-07-08",
+      "lugar": "Steam",
+      "confirmado": true,
+      "palabras": [
+        "steam summer sale"
+      ]
+    },
+    {
+      "id": "gamescom-onl-2027",
+      "nombre": "gamescom Opening Night Live 2027",
+      "tipo": "show",
+      "inicio": "2027-08-24",
+      "fin": "2027-08-24",
+      "lugar": "Colonia · online",
+      "confirmado": true,
+      "destacado": true,
+      "palabras": [
+        "opening night live",
+        "onl"
+      ]
+    },
+    {
+      "id": "gamescom-2027",
+      "nombre": "gamescom 2027",
+      "tipo": "feria",
+      "inicio": "2027-08-25",
+      "fin": "2027-08-29",
+      "lugar": "Colonia, Alemania",
+      "confirmado": true,
+      "palabras": [
+        "gamescom"
+      ]
+    },
+    {
+      "id": "tgs-2027",
+      "nombre": "Tokyo Game Show 2027",
+      "tipo": "feria",
+      "inicio": "2027-09-16",
+      "fin": "2027-09-20",
+      "lugar": "Japón",
+      "confirmado": true,
+      "palabras": [
+        "tokyo game show",
+        "tgs"
+      ]
+    },
+    {
+      "id": "ags-2027",
+      "nombre": "Argentina Game Show 2027",
+      "tipo": "feria",
+      "inicio": "2027-09-01",
+      "cuando": "fecha a confirmar",
+      "lugar": "Buenos Aires",
+      "confirmado": false,
+      "argentino": true,
+      "palabras": [
+        "argentina game show"
+      ]
+    },
+    {
+      "id": "eva-2027",
+      "nombre": "EVA 2027 (Exposición de Videojuegos Argentina)",
+      "tipo": "feria",
+      "inicio": "2027-11-01",
+      "cuando": "fecha a confirmar",
+      "lugar": "Buenos Aires",
+      "confirmado": false,
+      "argentino": true,
+      "palabras": [
+        "exposicion de videojuegos argentina",
+        "eva 2027",
+        "adva"
+      ]
+    },
+    {
+      "id": "tga-2027",
+      "nombre": "The Game Awards 2027",
+      "tipo": "premios",
+      "inicio": "2027-12-09",
+      "cuando": "diciembre 2027 · fecha a confirmar",
+      "lugar": "Los Ángeles · online",
+      "confirmado": false,
+      "destacado": true,
+      "palabras": [
+        "game awards 2027",
+        "tga 2027"
+      ]
+    }
+  ]
+}
