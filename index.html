@@ -104,7 +104,7 @@ table.gan td:first-child{color:var(--sub);width:46%}
 .juego .pie b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .est{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:700}
 .est.jugando{background:#0e3d2f;color:#4dffbe}.est.terminado{background:#3a2d00;color:var(--oro)}.est.pendiente{background:#20254a;color:#aab3ff}
-.est.abandonado{background:#3d1220;color:#ff8aa0}.est.rejugar{background:#2e1b4d;color:#d2b6ff}.est.deseo{background:#123245;color:#8fd8ff}
+.est.pausado{background:#2b2f55;color:#c3c9ff}.est.abandonado{background:#3d1220;color:#ff8aa0}.est.rejugar{background:#2e1b4d;color:#d2b6ff}.est.deseo{background:#123245;color:#8fd8ff}
 .form label{display:block;font-size:13px;color:var(--sub);margin:12px 0 5px;font-weight:600}
 .form .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .puntaje{display:flex;align-items:center;gap:10px}
@@ -144,7 +144,7 @@ table.gan td:first-child{color:var(--sub);width:46%}
 
 <script>
 'use strict';
-const VER = '1.0';
+const VER = '1.2';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -152,7 +152,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('ver');cle
 
 /* ---------- Datos guardados en el celu ---------- */
 const CLAVE='gamevs_v1';
-const ESTADOS={jugando:'🎮 Jugando',terminado:'🏁 Terminado',pendiente:'⏳ Pendiente',rejugar:'🔁 Para rejugar',abandonado:'💤 Abandonado',deseo:'💭 Lo quiero'};
+const ESTADOS={jugando:'🎮 Jugando',pausado:'⏸ En pausa',terminado:'🏁 Terminado',pendiente:'⏳ Pendiente',rejugar:'🔁 Para rejugar',abandonado:'💤 Abandonado',deseo:'💭 Lo quiero'};
 const ESTADOS_CONSOLA={anda:'✅ Anda',arreglar:'🛠️ Para arreglar',guardada:'📦 Guardada',vendida:'💸 Ya no la tengo'};
 function uid(){return Math.random().toString(36).slice(2,10)}
 function inicial(){
@@ -174,12 +174,15 @@ function inicial(){
     vistos:{},      // idEvento -> {visto, con, notas}
     guardadas:{},   // idNota -> nota
     leidas:{},      // idNota -> 1
-    prefs:{letra:'',fuente:'todas'}
+    prefs:{letra:'',fuente:'todas',pago:'tarjeta',iva:21},
+    historial:[]
   };
 }
 let D;
 try{D=JSON.parse(localStorage.getItem(CLAVE))}catch(e){}
 if(!D||!D.v) D=inicial();
+D.historial=D.historial||[];D.prefs.pago=D.prefs.pago||'tarjeta';if(D.prefs.iva==null)D.prefs.iva=21;
+function registrar(tipo,datos){D.historial.push({t:Date.now(),tipo,...datos});if(D.historial.length>3000)D.historial=D.historial.slice(-3000)}
 function guardar(){
   try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}
   respaldo.poner(D);
@@ -197,10 +200,11 @@ const respaldo={
 })();
 
 /* ---------- Datos del repo ---------- */
-let NOT={items:[],fuentes:{}}, EV={eventos:[]}, FU={portales:[]}, GU={juegos:[]};
+let NOT={items:[],fuentes:{}}, EV={eventos:[]}, FU={portales:[]}, GU={juegos:[]}, PSP={posts:[]}, DOL={};
 async function traer(ruta){const r=await fetch(ruta+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 async function cargar(){
-  const [n,e,f,g]=await Promise.allSettled([traer('data/noticias.json'),traer('data/eventos.json'),traer('fuentes.json'),traer('data/guias.json')]);
+  const [n,e,f,g,pp,dl]=await Promise.allSettled([traer('data/noticias.json'),traer('data/eventos.json'),traer('fuentes.json'),traer('data/guias.json'),traer('data/psplus.json'),traer('data/dolar.json')]);
+  if(pp.status==='fulfilled')PSP=pp.value;if(dl.status==='fulfilled')DOL=dl.value;
   if(g.status==='fulfilled')GU=g.value;
   if(n.status==='fulfilled')NOT=n.value;
   if(e.status==='fulfilled')EV=e.value;
@@ -210,7 +214,10 @@ async function cargar(){
   pintar();
 }
 const portal=id=>(FU.portales||[]).find(p=>p.id===id)||{id,nombre:id,corto:id,color:'#888'};
-function todosEventos(){return [...(EV.eventos||[]),...D.eventosMios.map(e=>({...e,mio:true}))]}
+function todosEventos(){
+  const lanz=D.juegos.filter(j=>j.estado==='deseo'&&j.sale).map(j=>({id:'lz-'+j.id,nombre:j.titulo+' (sale)',tipo:'lanzamiento',inicio:j.sale,fin:j.sale,lugar:'💭 en tu lista de deseos',confirmado:true,destacado:true,mio:true,palabras:[j.titulo],juego:j.id}));
+  return [...(EV.eventos||[]),...D.eventosMios.map(e=>({...e,mio:true})),...lanz];
+}
 
 /* ---------- Fechas ---------- */
 function hace(iso){
@@ -246,7 +253,8 @@ const ICONO={premios:'🏆',show:'📺',feria:'🎪',rebajas:'🏷️',lanzamien
 let VISTA='noticias';
 let estadoV={fuente:D.prefs.fuente||'todas',q:'',evTab:'proximos',bibEstado:'todos',bibConsola:'todas',bibOrden:'reciente',bibQ:''};
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;VISTA=b.dataset.v;irVista();scrollTo(0,0)});
-function irVista(){const n=PILA.length;PILA.length=0;ocultarPagina();if(n)history.go(-n);document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===VISTA));pintar()}
+let trasVolver=null;
+function irVista(luego){const n=PILA.length;PILA.length=0;ocultarPagina();document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===VISTA));pintar();if(n){trasVolver=luego||(()=>{});history.go(-n)}else if(luego)luego()}
 function pintar(){({noticias:vNoticias,eventos:vEventos,biblioteca:vBiblioteca,consolas:vConsolas,mas:vMas})[VISTA]()}
 
 /* Páginas (detalle) con pila para el botón atrás */
@@ -264,6 +272,7 @@ function cerrarPagina(sinHist){
 }
 $('#pagVolver').onclick=()=>cerrarPagina();
 addEventListener('popstate',()=>{
+  if(trasVolver){const f=trasVolver;trasVolver=null;f();return}
   if(!PILA.length)return;
   PILA.pop();
   if(PILA.length){reabriendo=true;try{PILA[PILA.length-1]()}finally{reabriendo=false}}
@@ -288,25 +297,54 @@ function tarjetaNota(n,grande){
       ${evs.length?`<div class="meta" style="margin-top:4px">${evs.slice(0,2).map(e=>`<span class="badge ev">${ICONO[e.tipo]||'⭐'} ${esc(e.nombre)}</span>`).join('')}</div>`:''}
     </div></div>`;
 }
+function tengo(nombre){const n=norm(nombre).replace(/[^a-z0-9]/g,'');return D.juegos.some(j=>norm(j.titulo).replace(/[^a-z0-9]/g,'')===n)}
+function tarjetaPost(p,corta){
+  const et={mensual:'🎁 PS Plus Essential · juegos del mes',catalogo:'📚 PS Plus Extra / Deluxe · catálogo',psplus:'🎮 PS Plus',ofertas:'🏷️ Ofertas PS Store'}[p.tipo]||'';
+  const js=p.juegos||[];
+  return `<div class="tarj" style="padding:12px;margin-bottom:10px;${p.tipo==='mensual'?'border-color:#ffc83d66':''}">
+    <div class="meta" style="font-weight:700;color:${p.tipo==='mensual'?'var(--oro)':'var(--sub)'}">${et} · ${hace(p.fecha)}</div>
+    <b style="display:block;margin:4px 0 6px;font-size:15px">${esc(p.titulo)}</b>
+    ${p.tipo==='ofertas'&&p.resumen?`<div class="res" style="font-size:13px;color:var(--sub)">${esc(p.resumen)}</div>`:''}
+    ${js.slice(0,corta?6:30).map((g,i)=>{const ps4=!g.plataformas||/PS4/.test(g.plataformas);const ya=tengo(g.nombre);
+      return `<div class="fila" style="flex-wrap:nowrap;padding:6px 0;border-top:1px solid #22274a;${ps4?'':'opacity:.5'}"><div style="flex:1;min-width:0"><b style="font-size:14px">${esc(g.nombre)}</b><div class="meta">${esc(g.plataformas||'plataforma sin confirmar')}${ps4?'':' · no anda en PS4'}</div></div>
+        ${ya?'<span class="badge">✓ en tu biblioteca</span>':`<button class="btn chico" data-addpp="${esc(g.nombre)}" data-plat="${esc(g.plataformas||'')}" data-tipo="${p.tipo}">＋</button>`}</div>`}).join('')}
+    <div class="fila" style="margin-top:8px"><a class="btn chico" href="${esc(p.link)}" target="_blank" rel="noopener">Ver anuncio ↗</a></div>
+  </div>`;
+}
+function enlazarPosts(cont){
+  cont.querySelectorAll('[data-addpp]').forEach(b=>b.onclick=e=>{e.stopPropagation();
+    const ps4=D.consolas.find(c=>/playstation 4|ps4/i.test(c.nombre));const ps5=D.consolas.find(c=>/playstation 5|ps5/i.test(c.nombre));
+    const plat=b.dataset.plat;const cons=(!plat||/PS4/.test(plat))?ps4:ps5;
+    const j={id:uid(),titulo:b.dataset.addpp,consola:cons?cons.id:'',estado:'pendiente',puntaje:null,horas:'',con:'',notas:b.dataset.tipo==='mensual'?'Agregado de PS Plus Essential':'Del catálogo de PS Plus',tapa:'',fav:false,formato:'PS Plus',creado:Date.now()};
+    D.juegos.push(j);registrar('alta',{juego:j.id,titulo:j.titulo,estado:'pendiente'});guardar();b.outerHTML='<span class="badge">✓ en tu biblioteca</span>';toast('Agregado ⏳ Pendiente. Acordate de canjearlo en la PS Store');
+  });
+}
 function vNoticias(){
   const ps=FU.portales||[];
   let items=NOT.items||[];
   const fu=estadoV.fuente;
+  if(fu==='psplus'||fu==='ofertas'){
+    const ps=(PSP.posts||[]).filter(p=>fu==='ofertas'?p.tipo==='ofertas':p.tipo!=='ofertas');
+    $('#vista').innerHTML=chipsHtml()+(fu==='ofertas'?`<div class="aviso" style="background:#14263a;border-color:#2d5a8a;color:#bfe0ff">Anuncios de ofertas del Blog de PlayStation LATAM. Para seguir el precio de un juego, marcalo 💭 Lo quiero y cargá su precio: te lo paso a pesos.</div>`:'')+
+      (ps.length?ps.map(p=>tarjetaPost(p,false)).join(''):'<div class="vacio">Todavía no hay anuncios. El robot los busca todos los días a las 00.</div>');
+    enlazarChips();enlazarPosts($('#vista'));return;
+  }
   if(fu==='guardadas')items=Object.values(D.guardadas).sort((a,b)=>b.fecha.localeCompare(a.fecha));
   else if(fu==='eventos')items=items.filter(n=>(n.eventos||[]).length);
   else if(fu!=='todas')items=items.filter(n=>n.fuente===fu);
   if(estadoV.q){const q=norm(estadoV.q);items=items.filter(n=>norm(n.titulo+' '+n.resumen+' '+(n.cats||[]).join(' ')).includes(q))}
   const pe=proximoEvento();let prox='';
   if(pe){const s=situacion(pe);prox=`<div class="prox" data-ev="${esc(pe.id)}"><div class="cuenta">${s.txt}<small>${s.chico}</small></div><div><div class="meta" style="color:#bcb6ff">PRÓXIMO EVENTO</div><b>${ICONO[pe.tipo]||'⭐'} ${esc(pe.nombre)}</b><div class="meta">${rango(pe)}${pe.lugar?' · '+esc(pe.lugar):''}</div></div></div>`}
-  const chips=[['todas','Todas'],...ps.map(p=>[p.id,p.corto||p.nombre]),['eventos','🏆 De eventos'],['guardadas','⭐ Guardadas']];
+
   const lista=items.slice(0,estadoV.cuantas||40);
-  $('#vista').innerHTML=prox+
-    `<div class="chips">${chips.map(([id,t])=>`<button class="chip ${fu===id?'on':''}" data-fu="${id}">${esc(t)}</button>`).join('')}</div>
+  const pm=(PSP.posts||[]).find(p=>p.tipo==='mensual');
+  const ppCard=fu==='todas'&&!estadoV.q&&pm&&(Date.now()-new Date(pm.fecha))<40*864e5?tarjetaPost(pm,true):'';
+  $('#vista').innerHTML=prox+chipsHtml()+ppCard+`
     <input class="buscar" id="q" type="search" placeholder="Buscar en las noticias…" value="${esc(estadoV.q)}">
     ${lista.length?lista.map((n,i)=>tarjetaNota(n,i===0&&!estadoV.q&&fu!=='guardadas')).join(''):
       `<div class="vacio">${(NOT.items||[]).length?'No hay noticias con ese filtro.':'Todavía no hay noticias.<br><br>El robot las junta todos los días a las 00.'}</div>`}
     ${items.length>lista.length?`<div style="text-align:center"><button class="btn" id="mas">Ver más (${items.length-lista.length})</button></div>`:''}`;
-  $('#vista').querySelectorAll('[data-fu]').forEach(b=>b.onclick=()=>{estadoV.fuente=b.dataset.fu;estadoV.cuantas=40;D.prefs.fuente=b.dataset.fu;guardar();vNoticias()});
+  enlazarChips();enlazarPosts($('#vista'));
   const q=$('#q');q.oninput=()=>{estadoV.q=q.value;clearTimeout(q.t);q.t=setTimeout(()=>{vNoticias();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
   const m=$('#mas');if(m)m.onclick=()=>{estadoV.cuantas=(estadoV.cuantas||40)+40;vNoticias()};
 }
@@ -314,6 +352,12 @@ document.addEventListener('click',e=>{
   const n=e.target.closest('[data-nota]');if(n){abrirNota(n.dataset.nota);return}
   const ev=e.target.closest('[data-ev]');if(ev){abrirEvento(ev.dataset.ev);return}
 });
+function chipsHtml(){
+  const fu=estadoV.fuente;
+  const chips=[['todas','Todas'],...(FU.portales||[]).map(p=>[p.id,p.corto||p.nombre]),['psplus','🎁 PS Plus'],['ofertas','🏷️ Ofertas'],['eventos','🏆 De eventos'],['guardadas','⭐ Guardadas']];
+  return `<div class="chips">${chips.map(([id,t])=>`<button class="chip ${fu===id?'on':''}" data-fu="${id}">${esc(t)}</button>`).join('')}</div>`;
+}
+function enlazarChips(){$('#vista').querySelectorAll('[data-fu]').forEach(b=>b.onclick=()=>{estadoV.fuente=b.dataset.fu;estadoV.cuantas=40;D.prefs.fuente=b.dataset.fu;guardar();vNoticias()})}
 function buscarNota(id){return (NOT.items||[]).find(n=>n.id===id)||D.guardadas[id]}
 
 /* Lector: trae la nota limpia con r.jina.ai */
@@ -349,7 +393,7 @@ function mdAHtml(md){
 }
 async function abrirNota(id){
   const n=buscarNota(id);if(!n)return;
-  D.leidas[id]=1;guardar();
+  if(!D.leidas[id])registrar('leida',{fuente:n.fuente});D.leidas[id]=1;guardar();
   const p=portal(n.fuente);
   const letra=D.prefs.letra||'';
   const extra=`<button class="btn chico" id="aMenos">A−</button><button class="btn chico" id="aMas">A+</button>`;
@@ -417,6 +461,7 @@ function linkCalendar(ev){
 }
 function abrirEvento(id){
   const ev=todosEventos().find(e=>e.id===id);if(!ev)return;
+  if(ev.juego){abrirJuego(ev.juego);return}
   const s=situacion(ev);const v=D.vistos[id]||{};
   const rel=(NOT.items||[]).filter(n=>(n.eventos||[]).includes(id));
   const goty=(ev.ganadores||[]).find(g=>/juego del a[ñn]o|game of the year/i.test(g.cat));
@@ -444,7 +489,7 @@ function abrirEvento(id){
     ${ev.mio?`<div style="margin-top:20px" class="fila"><button class="btn" id="evEditar">✏️ Editar</button><button class="btn mal" id="evBorrar">🗑 Borrar</button></div>`:''}`;
   abrirPagina(ev.nombre,html,'',()=>abrirEvento(id));
   const guardarV=()=>{D.vistos[id]={visto:!!(D.vistos[id]||{}).visto,con:$('#evCon').value.trim(),notas:$('#evNotas').value};guardar()};
-  $('#evVisto').onclick=e=>{const x=D.vistos[id]||{};x.visto=!x.visto;D.vistos[id]=x;guardar();e.target.textContent=x.visto?'✓ Lo vi':'👀 Marcar que lo vi';e.target.classList.toggle('ok',x.visto);if(x.visto)toast('Anotado 🎮')};
+  $('#evVisto').onclick=e=>{const x=D.vistos[id]||{};x.visto=!x.visto;D.vistos[id]=x;if(x.visto)registrar('evento',{ev:id,nombre:ev.nombre});guardar();e.target.textContent=x.visto?'✓ Lo vi':'👀 Marcar que lo vi';e.target.classList.toggle('ok',x.visto);if(x.visto)toast('Anotado 🎮')};
   $('#evCon').onchange=guardarV;$('#evNotas').onchange=guardarV;$('#evNotas').oninput=()=>{clearTimeout(guardarV.t);guardarV.t=setTimeout(guardarV,600)};
   if(ev.mio){$('#evEditar').onclick=()=>formEvento(ev);$('#evBorrar').onclick=()=>{if(confirm('¿Borrar este evento?')){D.eventosMios=D.eventosMios.filter(x=>x.id!==id);delete D.vistos[id];guardar();irVista()}}}
 }
@@ -470,9 +515,9 @@ function formEvento(ev){
 // los eventos propios se cruzan con las noticias en el celu
 function marcarEventosMios(){
   for(const n of NOT.items||[]){
-    n.eventos=(n.eventos||[]).filter(id=>!id.startsWith('mio-'));
+    n.eventos=(n.eventos||[]).filter(id=>!id.startsWith('mio-')&&!id.startsWith('lz-'));
     const txt=norm(n.titulo+' '+n.resumen+' '+(n.cats||[]).join(' '));
-    for(const e of D.eventosMios){if((e.palabras||[]).some(p=>p&&txt.includes(norm(p))))n.eventos.push(e.id)}
+    for(const e of todosEventos().filter(x=>x.mio)){if((e.palabras||[]).some(p=>p&&txt.includes(norm(p))))n.eventos.push(e.id)}
   }
 }
 
@@ -497,6 +542,9 @@ function vBiblioteca(){
       <div class="tarj stat"><b style="color:var(--oro)">${prom}</b><span>nota promedio</span></div>
       <div class="tarj stat"><b>${horas||'–'}</b><span>horas</span></div>
     </div>
+    <div class="fila" style="margin-bottom:12px"><button class="btn" id="azar" style="flex:1">🎲 ¿Qué juego ahora?</button><button class="btn" id="wrap" style="flex:1">${estacion(new Date()).emoji} Mi ${estacion(new Date()).nombre.toLowerCase()} gamer</button></div>
+    ${J.filter(j=>j.estado==='pausado'&&j.donde).length?`<div class="subt" style="margin-top:4px">⏸ Seguí donde lo dejaste</div>${J.filter(j=>j.estado==='pausado'&&j.donde).map(j=>{const g=guiaDe(j.titulo);const et=g&&g.etapas?g.etapas.find(e=>e.id===j.donde.etapa):null;
+      return `<div class="tarj ev" data-jp="${j.id}"><div class="ico" style="background:${colorDe(j.titulo)}">⏸</div><div class="info"><b>${esc(j.titulo)}</b><div class="meta">${esc(et?et.nombre:'')}${j.donde.mision?' · '+esc(j.donde.mision):''}</div></div><div class="falta" style="font-size:13px">ver<small>recap</small></div></div>`}).join('')}`:''}
     <div class="chips">${[['todos','Todos'],['fav','❤️ Favoritos'],...Object.entries(ESTADOS)].map(([k,t])=>`<button class="chip ${estadoV.bibEstado===k?'on':''}" data-be="${k}">${t}</button>`).join('')}</div>
     <div class="fila" style="margin-bottom:10px;flex-wrap:nowrap">
       <select id="bibC" style="flex:1"><option value="todas">Todas las consolas</option>${D.consolas.map(c=>`<option value="${c.id}" ${estadoV.bibConsola===c.id?'selected':''}>${esc(c.nombre)}</option>`).join('')}</select>
@@ -507,7 +555,7 @@ function vBiblioteca(){
       <div class="tapa" style="${j.tapa?`background-image:linear-gradient(transparent 55%,rgba(0,0,0,.85)),url('${esc(j.tapa)}')`:`background:${colorDe(j.titulo)}`}">${j.tapa?'':esc(j.titulo)}</div>
       ${j.puntaje!=null&&j.puntaje!==''?`<div class="nota-j">${Number(j.puntaje)%1?Number(j.puntaje).toFixed(1):Number(j.puntaje)}</div>`:''}
       ${j.fav?'<div class="fav">❤️</div>':''}
-      <div class="pie"><b>${esc(j.titulo)}</b><div class="meta"><span class="est ${j.estado}">${ESTADOS[j.estado]||''}</span></div><div class="meta" style="margin-top:3px">${esc(c?c.nombre:'')}</div></div></div>`}).join('')}</div>`
+      <div class="pie"><b>${esc(j.titulo)}</b><div class="meta"><span class="est ${j.estado}">${ESTADOS[j.estado]||''}</span></div><div class="meta" style="margin-top:3px">${esc(c?c.nombre:'')}${j.estado==='deseo'&&j.usd!=null&&pesos(j.usd)?' · ≈ '+$$(pesos(j.usd)):''}${j.estado==='deseo'&&j.sale?' · sale '+j.sale.slice(5).split('-').reverse().join('/'):''}</div></div></div>`}).join('')}</div>`
     :'<div class="vacio">No hay juegos con ese filtro.</div>'}
     ${conNota.length>=3?`<div class="subt">🏆 Mi top 5</div><ol class="top5">${conNota.slice().sort((a,b)=>b.puntaje-a.puntaje).slice(0,5).map(j=>`<li><b>${esc(j.titulo)}</b> <span style="color:var(--oro)">${j.puntaje}</span></li>`).join('')}</ol>`:''}`;
   $('#vista').querySelectorAll('[data-be]').forEach(b=>b.onclick=()=>{estadoV.bibEstado=b.dataset.be;vBiblioteca()});
@@ -515,6 +563,8 @@ function vBiblioteca(){
   $('#bibO').onchange=e=>{estadoV.bibOrden=e.target.value;vBiblioteca()};
   const q=$('#bibQ');q.oninput=()=>{estadoV.bibQ=q.value;clearTimeout(q.t);q.t=setTimeout(()=>{vBiblioteca();const n=$('#bibQ');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
   $('#nuevoJ').onclick=()=>formJuego();
+  $('#azar').onclick=queJuego;$('#wrap').onclick=()=>abrirWrapped();
+  $('#vista').querySelectorAll('[data-jp]').forEach(b=>b.onclick=()=>abrirJuego(b.dataset.jp));
   $('#vista').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>abrirJuego(b.dataset.j));
 }
 
@@ -525,10 +575,35 @@ function guiaDe(titulo){
   for(const g of GU.juegos||[])for(const n of g.nombres){const nn=norm(n);if((t===nn||(' '+t+' ').includes(' '+nn+' '))&&nn.length>largo){mejor=g;largo=nn.length}}
   return mejor;
 }
-function abrirJuego(id){
+function pesos(usd){
+  if(usd==null||usd==='')return null;
+  const casa=D.prefs.pago==='propios'?DOL.oficial:DOL.tarjeta;if(!casa||!casa.venta)return null;
+  return Math.round(Number(usd)*casa.venta*(1+(Number(D.prefs.iva)||0)/100));
+}
+const $$=n=>'$'+Number(n).toLocaleString('es-AR');
+const linkStore=t=>'https://store.playstation.com/es-ar/search/'+encodeURIComponent(t);
+function recap(g,donde){
+  const et=g.etapas||[];const k=et.findIndex(e=>e.id===donde.etapa);if(k<0)return '';
+  const pasadas=et.slice(0,k), act=et[k];
+  return `<div class="tarj" style="padding:14px;margin-top:10px;border-color:#3d3a8a;background:linear-gradient(160deg,#1d1846,#171b31)">
+    <div class="meta" style="color:#bcb6ff;font-weight:700">🔁 PARA VOLVER A JUGAR</div>
+    <b style="font-size:17px;display:block;margin:4px 0">Estás en: ${esc(act.nombre)}</b>
+    ${donde.mision?`<div class="meta">Misión / lugar: <b style="color:var(--txt)">${esc(donde.mision)}</b></div>`:''}
+    <div class="meta">Lo dejaste ${hace(new Date(donde.fecha).toISOString())}</div>
+    <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">📜 Lo que ya pasó <span class="meta">(solo lo que jugaste)</span></summary>
+      ${pasadas.map(e=>`<p><b>${esc(e.nombre)}:</b> ${esc(e.resumen)}</p>`).join('')}
+      <p><b>${esc(act.nombre)}:</b> ${esc(act.arranque)}</p>
+    </details>
+    <div class="subt" style="margin-top:12px">🗺️ Cómo seguir</div>
+    <ul style="margin:0;padding-left:20px">${act.consejos.map(c=>`<li style="margin:5px 0">${esc(c)}</li>`).join('')}</ul>
+  </div>`;
+}
+function abrirJuego(id,foco){
   const j=D.juegos.find(x=>x.id===id);if(!j)return;
   const c=consola(j.consola), g=guiaDe(j.titulo), q=encodeURIComponent(j.titulo);
   const tieneNota=j.puntaje!=null&&j.puntaje!=='';
+  const d=j.donde||{};
+  const ps=pesos(j.usd);
   const html=`
     <div class="fila" style="flex-wrap:nowrap;align-items:flex-start;gap:14px">
       <div class="tarj" style="flex:none;width:96px;aspect-ratio:3/4;${j.tapa?`background:url('${esc(j.tapa)}') center/cover`:`background:${colorDe(j.titulo)}`}"></div>
@@ -539,8 +614,29 @@ function abrirJuego(id){
         ${tieneNota?`<div style="margin-top:6px;font-size:22px;font-weight:900;color:var(--oro)">⭐ ${j.puntaje}<span style="font-size:13px;color:var(--flojo)"> /10</span></div>`:''}
       </div>
     </div>
-    <div class="fila" style="margin:12px 0"><button class="btn pri" id="jEditar">✏️ Mis datos y nota</button></div>
-    ${j.notas?`<div class="tarj anun"><b>Mis notas</b><span style="white-space:pre-wrap">${esc(j.notas)}</span></div>`:''}
+    <div class="fila" style="margin:12px 0">
+      ${j.estado==='jugando'?'<button class="btn" id="jPausa">⏸ Lo dejo por ahora</button>':''}
+      ${['pausado','pendiente','rejugar','abandonado'].includes(j.estado)?'<button class="btn ok" id="jRetomar">▶ Jugar</button>':''}
+      <button class="btn pri" id="jEditar">✏️ Mis datos y nota</button>
+    </div>
+    ${j.estado==='deseo'||j.usd!=null?`<div class="tarj" style="padding:12px;margin-bottom:10px">
+      <div class="meta" style="font-weight:700">💸 PRECIO EN LA PS STORE ARGENTINA</div>
+      ${j.usd!=null?`<div style="font-size:24px;font-weight:900;margin-top:4px">US$ ${Number(j.usd).toFixed(2)}${ps?` <span style="font-size:15px;color:var(--neon2)">≈ ${$$(ps)}</span>`:''}</div>
+        <div class="meta">${D.prefs.pago==='propios'?'Pagando con dólares propios':'Pagando en pesos con tarjeta'} + ${D.prefs.iva}% de impuestos · dólar del ${DOL.actualizado?new Date(DOL.actualizado).toLocaleDateString('es-AR'):'–'} · estimado</div>
+        ${(j.precios||[]).length>1?`<div class="meta" style="margin-top:4px">Antes: ${j.precios.slice(0,-1).slice(-3).map(p=>'US$ '+p.usd+' ('+p.f.slice(5).split('-').reverse().join('/')+')').join(' · ')}</div>`:''}`
+      :'<p class="meta">Cargá el precio en dólares que ves en la tienda (✏️ Mis datos) y te calculo los pesos.</p>'}
+      ${j.sale?`<div class="meta" style="margin-top:4px">🚀 Sale el ${j.sale.split('-').reverse().join('/')} · aparece en Eventos</div>`:''}
+      <div class="fila" style="margin-top:8px"><a class="btn chico" href="${linkStore(j.titulo)}" target="_blank" rel="noopener">🛒 Ver en la PS Store</a></div>
+    </div>`:''}
+    ${j.estado==='deseo'?'':`<div class="subt" id="jDonde">📍 Dónde lo dejé</div>
+    <div class="tarj form" style="padding:12px;${foco?'border-color:var(--neon);box-shadow:0 0 0 2px var(--neon)':''}">
+      ${g&&g.etapas?`<label style="margin-top:0">Capítulo / parte</label><select id="dEt"><option value="">Elegí…</option>${g.etapas.map(e=>`<option value="${e.id}" ${d.etapa===e.id?'selected':''}>${esc(e.nombre)}</option>`).join('')}</select>
+        <label>Misión exacta (opcional)</label>`:'<label style="margin-top:0">Dónde quedaste (temporada, torneo, misión…)</label>'}
+      <input id="dMi" value="${esc(d.mision||'')}" placeholder="${g&&g.etapas?'Ej: la de los Gray en Rhodes':'Ej: Carrera, temporada 2, fecha 5'}">
+      <div class="fila" style="margin-top:10px"><button class="btn pri chico" id="dOk">Guardar</button>${d.fecha?`<span class="meta">Último: ${new Date(d.fecha).toLocaleDateString('es-AR')}</span>`:''}</div>
+    </div>`}
+    ${g&&d.etapa?recap(g,d):''}
+    ${j.notas?`<div class="tarj anun" style="margin-top:10px"><b>Mis notas</b><span style="white-space:pre-wrap">${esc(j.notas)}</span></div>`:''}
     ${g?`
       <div class="subt">📖 Historia sin spoilers</div>
       <div class="tarj" style="padding:14px">
@@ -562,7 +658,17 @@ function abrirJuego(id){
     </div>
     <p class="meta">Ojo: las guías completas y los videos pueden tener spoilers.</p>`;
   abrirPagina(j.titulo,html,'',()=>abrirJuego(id));
+  if(foco)setTimeout(()=>{const e=$('#jDonde');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80);
   $('#jEditar').onclick=()=>formJuego(j);
+  const cambiar=(a,msg)=>{registrar('estado',{juego:j.id,titulo:j.titulo,de:j.estado,a});j.estado=a;guardar();reabriendo=true;try{abrirJuego(id,a==='pausado')}finally{reabriendo=false}toast(msg)};
+  const pz=$('#jPausa');if(pz)pz.onclick=()=>cambiar('pausado','En pausa. Marcá dónde lo dejaste 👇');
+  const rt=$('#jRetomar');if(rt)rt.onclick=()=>cambiar('jugando','¡A jugar! 🎮');
+  if($('#dOk'))$('#dOk').onclick=()=>{
+    const et=$('#dEt')?$('#dEt').value:'';const mi=$('#dMi').value.trim();
+    if(!et&&!mi){toast('Elegí dónde quedaste');return}
+    j.donde={etapa:et,mision:mi,fecha:Date.now()};registrar('etapa',{juego:j.id,titulo:j.titulo,etapa:et,mision:mi});guardar();
+    reabriendo=true;try{abrirJuego(id)}finally{reabriendo=false}toast('Guardado 📍');
+  };
 }
 function formJuego(j){
   const nuevo=!j;j=j||{titulo:'',consola:(D.consolas[0]||{}).id,estado:'pendiente',puntaje:null,horas:'',con:'',notas:'',tapa:'',fav:false};
@@ -577,6 +683,8 @@ function formJuego(j){
     <div><label>Lo juego con</label><input id="fjW" value="${esc(j.con)}" placeholder="Ulises…"></div></div>
     <div class="dos"><div><label>Lo terminé el</label><input id="fjF" type="date" value="${esc(j.fin||'')}"></div>
     <div><label>Formato</label><select id="fjFo">${['','Físico','Digital','PS Plus'].map(x=>`<option ${j.formato===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+    <div class="dos"><div><label>Sale el <span class="meta">(si no salió)</span></label><input id="fjS" type="date" value="${esc(j.sale||'')}"></div>
+    <div><label>Precio PS Store (US$)</label><input id="fjU" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(j.usd??'')}" placeholder="ej. 19.99"></div></div>
     <label>Notas / reseña</label><textarea id="fjN" placeholder="Qué te pareció, en qué parte quedaste…">${esc(j.notas)}</textarea>
     <label>Tapa (link a una imagen, opcional)</label><input id="fjI" value="${esc(j.tapa)}" placeholder="https://…jpg">
     <label><input type="checkbox" id="fjFav" style="width:auto" ${j.fav?'checked':''}> ❤️ Favorito</label>
@@ -589,12 +697,105 @@ function formJuego(j){
   $('#fjSin').onclick=()=>{sinNota=true;o.textContent='–'};
   $('#fjOk').onclick=()=>{
     const t=$('#fjT').value.trim();if(!t){toast('Poné el nombre del juego');return}
+    const antes={estado:j.estado,puntaje:j.puntaje,horas:Number(j.horas)||0,usd:j.usd};
+    const usd=$('#fjU').value===''?null:Number($('#fjU').value);
+    if(usd!=null&&usd!==antes.usd){j.precios=(j.precios||[]).concat([{f:hoyStr(),usd}]).slice(-30)}
+    j.usd=usd;j.sale=$('#fjS').value;
     Object.assign(j,{titulo:t,consola:$('#fjC').value,estado:$('#fjE').value,puntaje:sinNota?null:Number(r.value),horas:$('#fjH').value,con:$('#fjW').value.trim(),
       fin:$('#fjF').value,formato:$('#fjFo').value,notas:$('#fjN').value,tapa:$('#fjI').value.trim(),fav:$('#fjFav').checked});
-    if(nuevo){j.id=uid();j.creado=Date.now();D.juegos.push(j)}
-    guardar();VISTA='biblioteca';irVista();toast(nuevo?'Juego agregado 🎮':'Guardado');
+    if(nuevo){j.id=uid();j.creado=Date.now();D.juegos.push(j);registrar('alta',{juego:j.id,titulo:j.titulo,estado:j.estado})}
+    if(!nuevo&&antes.estado!==j.estado)registrar('estado',{juego:j.id,titulo:j.titulo,de:antes.estado,a:j.estado});
+    if(j.puntaje!=null&&j.puntaje!==antes.puntaje)registrar('nota',{juego:j.id,titulo:j.titulo,nota:j.puntaje});
+    const dh=(Number(j.horas)||0)-antes.horas;if(dh>0)registrar('horas',{juego:j.id,titulo:j.titulo,horas:dh});
+    guardar();
+    if(!nuevo&&antes.estado==='jugando'&&!['jugando','terminado'].includes(j.estado)){VISTA='biblioteca';irVista(()=>abrirJuego(j.id,true));toast('¿Dónde lo dejaste?');return}
+    VISTA='biblioteca';irVista();toast(nuevo?'Juego agregado 🎮':'Guardado');
   };
   const b=$('#fjBorrar');if(b)b.onclick=()=>{if(confirm('¿Borrar '+j.titulo+'?')){D.juegos=D.juegos.filter(x=>x.id!==j.id);guardar();irVista()}};
+}
+
+
+/* 🎲 ¿Qué juego ahora? (al azar) */
+let ultimoAzar='';
+function queJuego(){
+  const cand=D.juegos.filter(j=>['jugando','pausado','pendiente','rejugar'].includes(j.estado));
+  if(!cand.length){toast('No hay juegos pendientes ni en curso');return}
+  abrirPagina('¿Qué juego ahora?',`<div style="text-align:center;padding-top:30px">
+    <div class="meta">🎲 Tirando los dados…</div>
+    <div id="ruleta" class="tarj" style="margin:18px auto;max-width:320px;aspect-ratio:3/4;display:flex;align-items:flex-end;padding:16px;font-weight:900;font-size:26px;line-height:1.1;text-align:left"></div>
+    <div id="azarRes" style="min-height:120px"></div></div>`,'',queJuego);
+  const r=$('#ruleta');let i=0,vueltas=18+Math.floor(Math.random()*6);
+  let pool=cand.length>1?cand.filter(j=>j.id!==ultimoAzar):cand;
+  const elegido=pool[Math.floor(Math.random()*pool.length)];ultimoAzar=elegido.id;
+  const paso=()=>{
+    const j=i>=vueltas?elegido:cand[i%cand.length];
+    r.style.background=j.tapa?`linear-gradient(transparent 50%,rgba(0,0,0,.85)),url('${j.tapa}') center/cover`:colorDe(j.titulo);
+    r.textContent=j.titulo;
+    if(i<vueltas){i++;setTimeout(paso,40+i*i*0.9)}
+    else{
+      if(navigator.vibrate)navigator.vibrate(60);
+      const c=consola(j.consola);
+      $('#azarRes').innerHTML=`<div class="meta">${ESTADOS[j.estado]}${c?' · '+esc(c.nombre):''}${j.donde&&j.donde.mision?' · quedaste en '+esc(j.donde.mision):''}</div>
+        <div class="fila" style="justify-content:center;margin-top:14px"><button class="btn ok" id="azJ">▶ Dale, a este</button><button class="btn" id="azOtro">🎲 Otro</button><button class="btn" id="azVer">Ver ficha</button></div>`;
+      $('#azJ').onclick=()=>{if(j.estado!=='jugando'){registrar('estado',{juego:j.id,titulo:j.titulo,de:j.estado,a:'jugando'});j.estado='jugando';guardar()}registrar('azar',{juego:j.id,titulo:j.titulo});guardar();irVista(()=>abrirJuego(j.id));toast('¡A jugar! 🎮')};
+      $('#azOtro').onclick=()=>{reabriendo=true;try{queJuego()}finally{reabriendo=false}};
+      $('#azVer').onclick=()=>abrirJuego(j.id);
+    }
+  };
+  paso();
+}
+
+/* 🌦️ Wrapped por estaciones (hemisferio sur) */
+function estacion(f){
+  const m=f.getMonth(),y=f.getFullYear();
+  if(m===11||m<=1){const a=m===11?y:y-1;return {id:'verano-'+a,nombre:'Verano',emoji:'☀️',titulo:'Verano '+a+'-'+String(a+1).slice(2),desde:new Date(a,11,1),hasta:new Date(a+1,2,1)}}
+  if(m<=4)return {id:'otono-'+y,nombre:'Otoño',emoji:'🍂',titulo:'Otoño '+y,desde:new Date(y,2,1),hasta:new Date(y,5,1)};
+  if(m<=7)return {id:'invierno-'+y,nombre:'Invierno',emoji:'❄️',titulo:'Invierno '+y,desde:new Date(y,5,1),hasta:new Date(y,8,1)};
+  return {id:'primavera-'+y,nombre:'Primavera',emoji:'🌸',titulo:'Primavera '+y,desde:new Date(y,8,1),hasta:new Date(y,11,1)};
+}
+function datosEstacion(e){
+  const H=D.historial.filter(h=>h.t>=e.desde.getTime()&&h.t<e.hasta.getTime());
+  const porJuego={};H.filter(h=>h.juego).forEach(h=>{porJuego[h.juego]=porJuego[h.juego]||{titulo:h.titulo,n:0,horas:0};porJuego[h.juego].n++;if(h.tipo==='horas')porJuego[h.juego].horas+=h.horas});
+  const top=Object.entries(porJuego).sort((a,b)=>(b[1].horas-a[1].horas)||(b[1].n-a[1].n))[0];
+  const notas=H.filter(h=>h.tipo==='nota').sort((a,b)=>b.nota-a.nota);
+  const cons={};Object.keys(porJuego).forEach(id=>{const j=D.juegos.find(x=>x.id===id);const c=j&&consola(j.consola);if(c)cons[c.nombre]=(cons[c.nombre]||0)+1});
+  return {H,juegos:Object.keys(porJuego).length,terminados:H.filter(h=>h.tipo==='estado'&&h.a==='terminado').map(h=>h.titulo),
+    horas:H.filter(h=>h.tipo==='horas').reduce((a,h)=>a+h.horas,0),mejor:notas[0],eventos:H.filter(h=>h.tipo==='evento').map(h=>h.nombre),
+    leidas:H.filter(h=>h.tipo==='leida').length,capitulos:H.filter(h=>h.tipo==='etapa').length,azar:H.filter(h=>h.tipo==='azar').length,
+    altas:H.filter(h=>h.tipo==='alta').length,top:top?top[1]:null,consola:Object.entries(cons).sort((a,b)=>b[1]-a[1])[0]};
+}
+function abrirWrapped(desde){
+  const act=estacion(new Date());
+  // estaciones con datos + la actual
+  const ids=new Map();ids.set(act.id,act);
+  D.historial.forEach(h=>{const e=estacion(new Date(h.t));if(!ids.has(e.id))ids.set(e.id,e)});
+  const lista=[...ids.values()].sort((a,b)=>b.desde-a.desde);
+  const e=desde?lista.find(x=>x.id===desde)||act:act;
+  const x=datosEstacion(e);
+  const colores={Verano:'#ff9f1c,#ff4d6d',Otoño:'#c8691c,#5a2a0a',Invierno:'#3d8bff,#1b2a6b',Primavera:'#ff7ac8,#5ad19a'}[e.nombre];
+  const enCurso=e.id===act.id;
+  const tarjeta=(num,txt)=>`<div class="tarj stat" style="padding:14px 6px"><b style="font-size:26px">${num}</b><span>${txt}</span></div>`;
+  abrirPagina('Mi estación gamer',`
+    <div style="border-radius:18px;padding:22px 18px;background:linear-gradient(140deg,${colores});margin-bottom:14px">
+      <div style="font-size:44px">${e.emoji}</div>
+      <div style="font-size:28px;font-weight:900;line-height:1.1">${e.titulo}</div>
+      <div style="opacity:.85">${enCurso?'en curso · se completa sola mientras jugás':'estación cerrada'}</div>
+    </div>
+    <div class="chips">${lista.map(l=>`<button class="chip ${l.id===e.id?'on':''}" data-est="${l.id}">${l.emoji} ${l.titulo}</button>`).join('')}</div>
+    ${x.H.length?`
+      ${x.top?`<div class="goty" style="background:radial-gradient(circle at 20% 0%,#3a2a6b,#1b1630 70%);border-color:#5a4ab0"><small style="color:#c9bcff">🎮 TU JUEGO DE LA ESTACIÓN</small><b>${esc(x.top.titulo)}</b>${x.top.horas?`<div class="meta">${x.top.horas} h cargadas</div>`:''}</div>`:''}
+      <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+        ${tarjeta(x.juegos,'juegos tocados')}${tarjeta(x.terminados.length,'terminados')}${tarjeta(x.horas||'–','horas')}
+        ${tarjeta(x.capitulos,'capítulos marcados')}${tarjeta(x.eventos.length,'eventos vistos')}${tarjeta(x.leidas,'noticias leídas')}
+      </div>
+      ${x.terminados.length?`<div class="subt">🏁 Terminaste</div>${x.terminados.map(t=>`<div class="tarj anun"><b>${esc(t)}</b></div>`).join('')}`:''}
+      ${x.mejor?`<div class="subt">⭐ Mejor nota que pusiste</div><div class="tarj anun"><b>${esc(x.mejor.titulo)}</b><span style="color:var(--oro);font-weight:800">${x.mejor.nota}/10</span></div>`:''}
+      ${x.eventos.length?`<div class="subt">🏆 Eventos que viste</div>${x.eventos.map(t=>`<div class="tarj anun"><b>${esc(t)}</b></div>`).join('')}`:''}
+      ${x.consola?`<p class="meta" style="margin-top:14px">Consola más usada: <b>${esc(x.consola[0])}</b>${x.azar?` · tiraste el dado ${x.azar} ${x.azar===1?'vez':'veces'}`:''}${x.altas?` · sumaste ${x.altas} juego${x.altas===1?'':'s'}`:''}</p>`:''}
+      ${navigator.share?'<div class="fila" style="margin-top:12px"><button class="btn" id="wrapComp">↗ Compartir</button></div>':''}`
+    :`<div class="vacio">Todavía no hay actividad en esta estación.<br><br>Se arma sola: cuando marcás capítulos, ponés notas, terminás juegos, cargás horas o marcás eventos que viste.</div>`}`,'',()=>abrirWrapped(e.id));
+  $('#pagCont').querySelectorAll('[data-est]').forEach(b=>b.onclick=()=>{reabriendo=true;try{abrirWrapped(b.dataset.est)}finally{reabriendo=false}});
+  const wc=$('#wrapComp');if(wc)wc.onclick=()=>navigator.share({title:'Mi '+e.titulo+' gamer',text:`${e.emoji} Mi ${e.titulo} gamer: ${x.juegos} juegos, ${x.terminados.length} terminados${x.top?', el más jugado: '+x.top.titulo:''}${x.horas?', '+x.horas+' horas':''}.`}).catch(()=>{});
 }
 
 /* ---------- 🕹️ Consolas ---------- */
@@ -659,6 +860,11 @@ function vMas(){
       <div class="fila" style="margin-top:10px"><button class="btn pri" id="agregarP">＋ Agregar</button></div>
       <p class="meta" id="msgP">${GH.token()?'Se guarda en el repo y el robot busca su feed solo.':'Para agregar desde acá conectá GitHub (abajo). Si no, pasáselo a Claude.'}</p></div></div>
 
+    <div class="subt">Precios en pesos</div>
+    <div class="tarj form" style="padding:12px"><p class="meta" style="margin-top:0">La PS Store Argentina cobra en dólares. Para pasarlo a pesos uso el dólar que trae el robot cada día (oficial ${DOL.oficial?$$(DOL.oficial.venta):'–'} · tarjeta ${DOL.tarjeta?$$(DOL.tarjeta.venta):'–'}).</p>
+      <div class="dos"><div><label style="margin-top:0">Cómo pagás</label><select id="pPago"><option value="tarjeta" ${D.prefs.pago==='tarjeta'?'selected':''}>En pesos con tarjeta</option><option value="propios" ${D.prefs.pago==='propios'?'selected':''}>Con dólares propios</option></select></div>
+      <div><label style="margin-top:0">Impuestos extra (%)</label><input id="pIva" type="number" inputmode="decimal" value="${esc(D.prefs.iva)}"></div></div>
+      <p class="meta">Por defecto 21% (IVA a servicios digitales). Si tu resumen muestra otro recargo, cambialo acá.</p></div>
     <div class="subt">Mis datos</div>
     <div class="tarj" style="padding:12px">
       <p class="meta" style="margin-top:0">La biblioteca, consolas, eventos propios y notas se guardan en este celu (con respaldo interno).</p>
@@ -679,6 +885,8 @@ function vMas(){
     <p class="meta">Gamevs v${VER} · uso personal, sin fines de lucro. Las noticias son de cada portal: titular, resumen e imagen con link a la nota original. El robot revisa los feeds una vez por día, a las 00 (hora argentina).</p>
     <div class="fila"><button class="btn" id="recargar">🔄 Recargar datos</button></div>`;
   $('#recargar').onclick=()=>{cargar();toast('Actualizado')};
+  $('#pPago').onchange=e=>{D.prefs.pago=e.target.value;guardar();toast('Guardado')};
+  $('#pIva').onchange=e=>{D.prefs.iva=Number(e.target.value)||0;guardar();toast('Guardado')};
   $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='gamevs-'+hoyStr()+'.json';a.click()};
   $('#imp').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.juegos)throw 0;if(confirm(`Cargar copia con ${x.juegos.length} juegos? Reemplaza lo que hay.`)){D=x;guardar();toast('Copia cargada');pintar()}}catch(err){toast('Ese archivo no es una copia de Gamevs')}};
   $('#tokOk').onclick=async()=>{

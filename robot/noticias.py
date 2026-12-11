@@ -267,5 +267,85 @@ def main():
     print(f"Listo: {len(items)} notas ({nuevas} nuevas, {buscadas} imágenes buscadas)")
 
 
+# ---------- PS Plus del mes y ofertas (Blog de PlayStation LATAM) ----------
+BLOG_LATAM = "https://blog.latam.playstation.com/feed/"
+ARCH_PSPLUS = os.path.join(RAIZ, "data", "psplus.json")
+ARCH_DOLAR = os.path.join(RAIZ, "data", "dolar.json")
+PLAT = r"(PS4(?:,\s*PS5)?(?:,\s*PS VR2)?|PS5(?:,\s*PS4)?(?:,\s*PS VR2)?|PS VR2)"
+
+
+def juegos_del_post(htm):
+    txt = html.unescape(re.sub(r"<[^>]+>", "\n", htm or ""))
+    txt = txt.replace("\xa0", " ")
+    vistos, juegos = set(), []
+    for linea in txt.split("\n"):
+        m = re.match(r"^\s*(.{2,90}?)\s*\|\s*" + PLAT + r"\s*$", linea.strip())
+        if m:
+            nombre = m.group(1).strip(" *")
+            if nombre.lower() not in vistos and not nombre.lower().startswith(("playstation plus", "view and")):
+                vistos.add(nombre.lower())
+                juegos.append({"nombre": nombre, "plataformas": re.sub(r"\s+", " ", m.group(2))})
+    return juegos
+
+
+def psplus_y_ofertas():
+    previo = leer_json(ARCH_PSPLUS, {"posts": []})
+    por_link = {p["link"]: p for p in previo.get("posts", [])}
+    try:
+        f = feedparser.parse(bajar(BLOG_LATAM))
+    except Exception as ex:
+        print(f"✗ Blog LATAM: {ex}", file=sys.stderr)
+        return
+    for e in f.entries:
+        titulo = limpiar(e.get("title", ""), 220)
+        cats = " ".join(t.get("term", "") for t in (e.get("tags") or [])).lower()
+        t = titulo.lower()
+        tipo = None
+        if "playstation plus" in t or "ps plus" in t or "juegos mensuales" in cats or "monthly games" in cats:
+            if "catálogo" in t or "catalogo" in t or "extra" in t or "deluxe" in t or "premium" in t:
+                tipo = "catalogo"
+            elif "mensual" in t or "juegos mensuales" in cats or "monthly games" in cats or "essential" in t:
+                tipo = "mensual"
+            else:
+                tipo = "psplus"
+        elif re.search(r"\b(ofertas?|descuentos?|rebajas?|promoci[oó]n|days of play)\b", t):
+            tipo = "ofertas"
+        if not tipo:
+            continue
+        cuerpo = e["content"][0].get("value", "") if e.get("content") else e.get("summary", "")
+        por_link[e.get("link")] = {
+            "tipo": tipo,
+            "titulo": titulo,
+            "link": e.get("link"),
+            "fecha": fecha_de(e),
+            "resumen": limpiar(cuerpo, 400),
+            "imagen": imagen_de(e),
+            "juegos": juegos_del_post(cuerpo),
+        }
+    posts = sorted(por_link.values(), key=lambda p: p["fecha"], reverse=True)[:40]
+    with open(ARCH_PSPLUS, "w", encoding="utf-8") as fh:
+        json.dump({"actualizado": datetime.now(timezone.utc).isoformat(), "posts": posts}, fh, ensure_ascii=False, indent=1)
+    print(f"✓ PS Plus/ofertas: {len(posts)} posts guardados")
+
+
+def dolar():
+    salida = leer_json(ARCH_DOLAR, {})
+    for casa in ("oficial", "tarjeta"):
+        try:
+            d = json.loads(bajar(f"https://dolarapi.com/v1/dolares/{casa}"))
+            salida[casa] = {"compra": d.get("compra"), "venta": d.get("venta"), "fecha": d.get("fechaActualizacion")}
+        except Exception as ex:
+            print(f"✗ dólar {casa}: {ex}", file=sys.stderr)
+    salida["actualizado"] = datetime.now(timezone.utc).isoformat()
+    with open(ARCH_DOLAR, "w", encoding="utf-8") as fh:
+        json.dump(salida, fh, ensure_ascii=False, indent=1)
+    print("✓ dólar", salida.get("oficial"), salida.get("tarjeta"))
+
+
 if __name__ == "__main__":
     main()
+    for paso in (psplus_y_ofertas, dolar):
+        try:
+            paso()
+        except Exception as ex:
+            print(f"✗ {paso.__name__}: {ex}", file=sys.stderr)

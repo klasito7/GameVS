@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "robot-gamevs"
           git config user.email "robot@users.noreply.github.com"
-          git add data/noticias.json
+          git add data/noticias.json data/psplus.json data/dolar.json
           git diff --cached --quiet && exit 0
           git commit -m "Noticias $(date -u +%Y-%m-%dT%H:%M)"
           git pull --rebase -X ours || true

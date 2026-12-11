@@ -1,109 +1,410 @@
 {
-  "nota": "Historia sin spoilers (solo lo que se sabe en la primera hora de juego) y guía para arrancar. Se busca por nombre del juego.",
-  "juegos": [
+ "nota": "Historia sin spoilers (solo lo que se sabe en la primera hora de juego) y guía para arrancar. Se busca por nombre del juego. Las 'etapas' tienen resumen con spoilers SOLO de esa etapa: la app muestra lo ya jugado.",
+ "juegos": [
+  {
+   "id": "rdr2",
+   "nombres": [
+    "red dead redemption 2",
+    "rdr2",
+    "rdr 2"
+   ],
+   "titulo": "Red Dead Redemption 2",
+   "anio": "2018 · Rockstar Games",
+   "duracion": "Historia: ~50 h · Completo: 150 h+",
+   "historia": {
+    "premisa": "Estados Unidos, 1899. El Salvaje Oeste se está terminando: llegan los trenes, la ley y los grandes capitales. La banda de Dutch van der Linde, forajidos que se ven a sí mismos como una familia, tiene que huir a las montañas nevadas después de que un golpe en el pueblo de Blackwater sale muy mal.",
+    "protagonista": "Arthur Morgan, mano derecha de Dutch. Criado por la banda desde pibe, duro y leal, pero con más dudas de las que muestra.",
+    "tono": "Western lento y melancólico. Mucho tiempo en el campamento, a caballo y charlando: la historia se disfruta sin apuro.",
+    "antes": "No hace falta haber jugado el primer Red Dead Redemption: es una precuela y se entiende sola. Si después jugás el 1, vas a reconocer caras."
+   },
+   "guia": [
     {
-      "id": "rdr2",
-      "nombres": ["red dead redemption 2", "rdr2", "rdr 2"],
-      "titulo": "Red Dead Redemption 2",
-      "anio": "2018 · Rockstar Games",
-      "duracion": "Historia: ~50 h · Completo: 150 h+",
-      "historia": {
-        "premisa": "Estados Unidos, 1899. El Salvaje Oeste se está terminando: llegan los trenes, la ley y los grandes capitales. La banda de Dutch van der Linde, forajidos que se ven a sí mismos como una familia, tiene que huir a las montañas nevadas después de que un golpe en el pueblo de Blackwater sale muy mal.",
-        "protagonista": "Arthur Morgan, mano derecha de Dutch. Criado por la banda desde pibe, duro y leal, pero con más dudas de las que muestra.",
-        "tono": "Western lento y melancólico. Mucho tiempo en el campamento, a caballo y charlando: la historia se disfruta sin apuro.",
-        "antes": "No hace falta haber jugado el primer Red Dead Redemption: es una precuela y se entiende sola. Si después jugás el 1, vas a reconocer caras."
-      },
-      "guia": [
-        {"t": "Primeras horas", "x": "El capítulo 1 en la nieve es largo y guiado: es el tutorial. A partir del capítulo 2 el mapa se abre y podés hacer lo que quieras."},
-        {"t": "Cuidá los núcleos", "x": "Arthur y el caballo tienen núcleos (salud, resistencia, Dead Eye). Comé, dormí y dale de comer y cepillá al caballo para que se recarguen solos."},
-        {"t": "Vínculo con el caballo", "x": "Acariciá, cepillá y alimentá a tu caballo seguido: con más vínculo aguanta más, responde mejor y podés hacer derrapes y trucos. Si muere, se pierde ese vínculo."},
-        {"t": "Honor", "x": "Ayudar a desconocidos, saludar y no robar sube el honor; robar y matar sin motivo lo baja. Cambia precios, algunas charlas y detalles de la historia. No hay una forma 'correcta', jugá como sientas al personaje."},
-        {"t": "Caza limpia", "x": "Para pieles perfectas usá el arma justa para cada animal (arco o rifle de varmint para chicos, rifle para grandes) y apuntá a la cabeza o el corazón. Estudiá al animal con los binoculares."},
-        {"t": "El campamento", "x": "Donar plata y provisiones a la caja del campamento mejora el estado de ánimo de la banda y desbloquea mejoras (como viajar rápido desde la tienda de Arthur)."},
-        {"t": "Armas", "x": "Limpiá las armas cada tanto: se oxidan y pierden daño. En las armerías podés personalizarlas."},
-        {"t": "Dinero al principio", "x": "Venderle pieles al trampero, cazar recompensas y saquear cuerpos es lo más seguro al principio. No te gastes todo en ropa."}
-      ]
+     "t": "Primeras horas",
+     "x": "El capítulo 1 en la nieve es largo y guiado: es el tutorial. A partir del capítulo 2 el mapa se abre y podés hacer lo que quieras."
     },
     {
-      "id": "gtav",
-      "nombres": ["grand theft auto v", "gta v", "gta 5", "gtav", "grand theft auto 5"],
-      "titulo": "Grand Theft Auto V",
-      "anio": "2013 · Rockstar Games",
-      "duracion": "Historia: ~35 h · Completo: 80 h+",
-      "historia": {
-        "premisa": "Los Santos, una parodia de Los Ángeles y su mundo de famosos, plata fácil y apariencias. Tres criminales muy distintos terminan cruzándose y armando golpes cada vez más grandes.",
-        "protagonista": "Michael, un ladrón de bancos retirado con una vida de lujo que lo aburre y una familia que no lo soporta; Franklin, un pibe del sur de la ciudad que quiere salir del barrio; y Trevor, ex socio de Michael, impredecible y violento, que vive en el desierto. Podés cambiar entre los tres en cualquier momento.",
-        "tono": "Comedia negra y sátira de la cultura yanqui, con acción de película de atracos.",
-        "antes": "No necesitás haber jugado ningún GTA anterior."
-      },
-      "guia": [
-        {"t": "Cambiá de personaje", "x": "Cada uno tiene su habilidad especial: Michael ralentiza el tiempo al disparar, Franklin al manejar y Trevor entra en furia. Cambiar seguido te muestra misiones y escenas distintas."},
-        {"t": "Golpes", "x": "En los golpes grandes elegís cómo hacerlos (sigiloso o a lo bruto) y a quién contratás. Los ayudantes baratos se llevan menos, pero los buenos rinden más y suben de nivel."},
-        {"t": "La bolsa", "x": "Las misiones de asesinato de Lester mueven las acciones de empresas. Si invertís antes de cada una ganás mucha plata. Conviene dejarlas (salvo la primera, que es obligatoria) para cuando tengas más dinero."},
-        {"t": "Habilidades", "x": "Las estadísticas suben practicando: manejá para mejorar conducción, andá al stand de tiro, hacé submarinismo para la capacidad pulmonar."},
-        {"t": "Online aparte", "x": "GTA Online es otro modo con su propio personaje: la historia se juega desde el modo historia."}
-      ]
+     "t": "Cuidá los núcleos",
+     "x": "Arthur y el caballo tienen núcleos (salud, resistencia, Dead Eye). Comé, dormí y dale de comer y cepillá al caballo para que se recarguen solos."
     },
     {
-      "id": "mgsv",
-      "nombres": ["metal gear solid v", "mgsv", "mgs v", "mgs 5", "the phantom pain", "metal gear solid 5"],
-      "titulo": "Metal Gear Solid V: The Phantom Pain",
-      "anio": "2015 · Kojima Productions / Konami",
-      "duracion": "Historia: ~45 h · Completo: 150 h+",
-      "historia": {
-        "premisa": "1984, en plena Guerra Fría. Snake, un legendario soldado conocido como Big Boss, despierta de un coma de nueve años en un hospital: su base de mercenarios fue destruida y sus enemigos lo siguen buscando. Con lo que le queda arma un nuevo ejército, Diamond Dogs, y sale a buscar venganza.",
-        "protagonista": "Snake, acompañado por sus viejos socios Kazuhira Miller (que lleva la base) y Ocelot (que lo guía en el terreno).",
-        "tono": "Espionaje y sigilo de mundo abierto en Afganistán y África, con la rareza típica de Kojima: villanos casi sobrenaturales, mucha conspiración y cintas de audio que cuentan el trasfondo.",
-        "antes": "La historia sigue a Big Boss desde Metal Gear Solid 3, Peace Walker y Ground Zeroes (el prólogo directo). Si no los jugaste, mirá un resumen de esos tres antes: ayuda mucho a entender quién es quién. Si tenés Ground Zeroes, jugalo primero (es corto)."
-      },
-      "guia": [
-        {"t": "El Fulton es todo", "x": "Dormí o desmayá soldados y mandalos a tu base con el globo Fulton: se convierten en tu personal y mejoran tus equipos de investigación. Cuanto más gente buena reclutás, mejores armas desbloqueás."},
-        {"t": "Jugá en sigilo", "x": "El juego premia no ser visto: usá el arma tranquilizante, marcá enemigos con los binoculares y entrá de noche. Si te descubren, el modo Reflejo te da unos segundos en cámara lenta."},
-        {"t": "Compañeros", "x": "En las primeras misiones conseguís compañeros (caballo, un perro, y más adelante otros). El perro marca enemigos solo: es muy útil para el sigilo."},
-        {"t": "Misiones secundarias", "x": "Hacé las Side Ops: dan recursos, personal y desbloquean cosas. Recolectá materiales y plantas medicinales al pasar."},
-        {"t": "Escuchá las cintas", "x": "Muchas partes de la historia están en los casetes que se desbloquean. Escuchalos en los viajes en helicóptero."},
-        {"t": "FOB opcional", "x": "Las bases online (FOB) son opcionales: si no te interesa que te invadan, no construyas una."}
-      ]
+     "t": "Vínculo con el caballo",
+     "x": "Acariciá, cepillá y alimentá a tu caballo seguido: con más vínculo aguanta más, responde mejor y podés hacer derrapes y trucos. Si muere, se pierde ese vínculo."
     },
     {
-      "id": "fc26",
-      "nombres": ["ea sports fc 26", "fc 26", "fc26", "ea fc 26"],
-      "titulo": "EA Sports FC 26",
-      "anio": "2025 · EA Sports",
-      "duracion": "Sin historia: es infinito",
-      "historia": {
-        "premisa": "No tiene modo historia. Lo más parecido es el Modo Carrera: como mánager (llevás un club, fichajes y planteles) o como jugador (creás un futbolista y llevás su carrera).",
-        "protagonista": "Vos y tu club (o tu jugador creado).",
-        "tono": "Fútbol, con ligas y clubes con licencia.",
-        "antes": "Nada."
-      },
-      "guia": [
-        {"t": "Arrancá en el modo de práctica", "x": "Los juegos de habilidad y la arena de práctica sirven para aprender regates, tiros con efecto y pelota parada sin presión."},
-        {"t": "Probá las asistencias", "x": "En Ajustes de controles podés elegir pases y tiros asistidos o manuales. Empezá asistido y pasá a manual cuando te sientas cómodo."},
-        {"t": "Modo Carrera", "x": "Para jugar tranqui sin online. Como mánager, mirá el moral y el desarrollo de los juveniles; como jugador, los objetivos del DT te dan minutos."},
-        {"t": "Ultimate Team", "x": "Es el modo de armar equipo con cartas. Se puede jugar sin gastar plata real, a base de objetivos y temporadas."},
-        {"t": "Con amigos", "x": "Para jugar con alguien: amistosos en línea, Clubes o cooperativo en Rivals/Ultimate Team."}
-      ]
+     "t": "Honor",
+     "x": "Ayudar a desconocidos, saludar y no robar sube el honor; robar y matar sin motivo lo baja. Cambia precios, algunas charlas y detalles de la historia. No hay una forma 'correcta', jugá como sientas al personaje."
     },
     {
-      "id": "motogp25",
-      "nombres": ["motogp 25", "moto gp 25", "motogp25"],
-      "titulo": "MotoGP 25",
-      "anio": "2025 · Milestone",
-      "duracion": "Sin historia",
-      "historia": {
-        "premisa": "No tiene historia: el modo principal es la Carrera, donde arrancás en categorías chicas (Moto3/Moto2) y vas subiendo hasta MotoGP, negociando contratos con equipos.",
-        "protagonista": "Tu piloto creado.",
-        "tono": "Simulación de motociclismo con la temporada oficial.",
-        "antes": "Nada."
-      },
-      "guia": [
-        {"t": "Usá las ayudas al principio", "x": "Activá frenada asistida, control de tracción alto y la línea de trazada. Después sacalas de a una: vas a ser más rápido sin ellas, pero de a poco."},
-        {"t": "Frená derecho", "x": "La regla de oro: frená con la moto vertical y soltá el freno antes de inclinar. Frenar inclinado = al piso."},
-        {"t": "Freno trasero", "x": "Usá freno delantero y trasero por separado si podés: el trasero ayuda a cerrar la curva."},
-        {"t": "Prácticas libres", "x": "Antes de cada carrera, girá en las prácticas: aprendés el circuito y los ingenieros te sugieren ajustes."},
-        {"t": "Carrera de a poco", "x": "En el modo Carrera no te obsesiones con ganar al principio: sumar puntos con constancia sube tu valor para que te fiche un equipo mejor."}
-      ]
+     "t": "Caza limpia",
+     "x": "Para pieles perfectas usá el arma justa para cada animal (arco o rifle de varmint para chicos, rifle para grandes) y apuntá a la cabeza o el corazón. Estudiá al animal con los binoculares."
+    },
+    {
+     "t": "El campamento",
+     "x": "Donar plata y provisiones a la caja del campamento mejora el estado de ánimo de la banda y desbloquea mejoras (como viajar rápido desde la tienda de Arthur)."
+    },
+    {
+     "t": "Armas",
+     "x": "Limpiá las armas cada tanto: se oxidan y pierden daño. En las armerías podés personalizarlas."
+    },
+    {
+     "t": "Dinero al principio",
+     "x": "Venderle pieles al trampero, cazar recompensas y saquear cuerpos es lo más seguro al principio. No te gastes todo en ropa."
     }
-  ]
+   ],
+   "etapas": [
+    {
+     "id": "c1",
+     "nombre": "Capítulo 1 · Colter",
+     "arranque": "La banda escapa por la montaña nevada después del golpe fallido en Blackwater y se refugia en un pueblo minero abandonado.",
+     "resumen": "Escondidos en Colter, la banda sobrevive al frío. Arthur y Dutch encuentran a Sadie Adler, cuyo marido mataron los O'Driscoll; rescatan a John Marston, herido por lobos; enfrentan a la banda de Colm O'Driscoll y asaltan el tren de Leviticus Cornwall, un magnate poderoso. Cuando pasa la nieve, bajan al valle.",
+     "consejos": [
+      "Seguí las misiones: el capítulo es lineal y enseña cazar, pescar y pelear.",
+      "Leé el diario de Arthur cuando quieras repasar.",
+      "No te preocupes por la plata todavía."
+     ]
+    },
+    {
+     "id": "c2",
+     "nombre": "Capítulo 2 · Horseshoe Overlook",
+     "arranque": "La banda acampa en Horseshoe Overlook, cerca del pueblo de Valentine. El mapa se abre.",
+     "resumen": "Arthur hace trabajos para mantener el campamento: cobra deudas para Strauss, roba, caza. Rescatan a Micah de la cárcel de Strawberry y a Sean de unos cazarrecompensas, y atrapan a Kieran, un O'Driscoll. Aparecen los agentes Pinkerton Milton y Ross buscando a Dutch. Al final, los líos en Valentine los obligan a mudarse al sur, a Lemoyne.",
+     "consejos": [
+      "Ideal para explorar: cazá, armá las bolsas del trampero y mejorá el campamento.",
+      "Hacé misiones de desconocidos (las marcadas con ?) cuando aparezcan: algunas se cortan si avanzás mucho.",
+      "Cuidá el honor si querés más charlas buenas en el campamento."
+     ]
+    },
+    {
+     "id": "c3",
+     "nombre": "Capítulo 3 · Clemens Point",
+     "arranque": "Nuevo campamento a orillas del lago, cerca del pueblo de Rhodes, en Lemoyne.",
+     "resumen": "Dutch mete a la banda en la pelea entre dos familias de Rhodes, los Gray y los Braithwaite, jugando para los dos lados. La jugada sale mal: los Braithwaite secuestran a Jack, el hijo de John, y la banda incendia su mansión. Se enteran de que Jack fue entregado a Angelo Bronte, un capo de Saint Denis.",
+     "consejos": [
+      "Visitá Saint Denis por tu cuenta: es la ciudad grande, con sastre, teatro y tiendas.",
+      "Buen momento para el legendario y los animales del sur.",
+      "Guardá antes de las misiones de los Gray y los Braithwaite."
+     ]
+    },
+    {
+     "id": "c4",
+     "nombre": "Capítulo 4 · Saint Denis",
+     "arranque": "La banda se muda a Shady Belle, una mansión abandonada en el pantano, para estar cerca de Saint Denis.",
+     "resumen": "Recuperan a Jack de manos de Bronte. Dutch se obsesiona con un último gran golpe para conseguir la plata y escapar. Se cruzan con la política de la ciudad y con Bronte. El golpe al banco de Saint Denis sale muy mal: hay muertos en la banda, Dutch, Arthur, John y otros escapan en un barco que naufraga.",
+     "consejos": [
+      "Antes de cerrar el capítulo, terminá lo que quieras en el mapa: el próximo te saca de él un rato.",
+      "Gastá la plata en armas y mejoras: la vas a necesitar."
+     ]
+    },
+    {
+     "id": "c5",
+     "nombre": "Capítulo 5 · Guarma",
+     "arranque": "Arthur despierta en una playa de Guarma, una isla del Caribe, tras el naufragio.",
+     "resumen": "En Guarma se ven metidos en una rebelión contra el dueño de las plantaciones de azúcar. Ayudan a los rebeldes, reencuentran a parte de la banda y consiguen un barco para volver a Estados Unidos.",
+     "consejos": [
+      "Es corto y lineal: no hay mucho para explorar, seguí la historia.",
+      "Al volver, buscá el campamento nuevo."
+     ]
+    },
+    {
+     "id": "c6",
+     "nombre": "Capítulo 6 · Beaver Hollow",
+     "arranque": "De vuelta en el continente, la banda se esconde en una cueva en Beaver Hollow.",
+     "resumen": "Arthur se entera de que está enfermo. La banda se desarma entre desconfianza y peleas: Dutch está cada vez más paranoico y hay un traidor adentro. El final del capítulo depende de tu honor y de una decisión que tomás al final.",
+     "consejos": [
+      "Hacé las misiones secundarias de este capítulo: tienen mucho peso emocional.",
+      "Tu honor cambia el final: fijate qué tipo de Arthur querés.",
+      "Guardá en una partida aparte antes de la última misión."
+     ]
+    },
+    {
+     "id": "ep",
+     "nombre": "Epílogo · Beecher's Hope",
+     "arranque": "Años después: jugás con John Marston, que intenta vivir honestamente con su familia.",
+     "resumen": "John construye un rancho en Beecher's Hope con Abigail y Jack, trabaja para pagar sus deudas y se cruza con viejos conocidos. El epílogo cierra los cabos sueltos de la banda.",
+     "consejos": [
+      "Explorá: el mapa tiene zonas nuevas con John.",
+      "Después del epílogo podés seguir jugando libre con John."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gtav",
+   "nombres": [
+    "grand theft auto v",
+    "gta v",
+    "gta 5",
+    "gtav",
+    "grand theft auto 5"
+   ],
+   "titulo": "Grand Theft Auto V",
+   "anio": "2013 · Rockstar Games",
+   "duracion": "Historia: ~35 h · Completo: 80 h+",
+   "historia": {
+    "premisa": "Los Santos, una parodia de Los Ángeles y su mundo de famosos, plata fácil y apariencias. Tres criminales muy distintos terminan cruzándose y armando golpes cada vez más grandes.",
+    "protagonista": "Michael, un ladrón de bancos retirado con una vida de lujo que lo aburre y una familia que no lo soporta; Franklin, un pibe del sur de la ciudad que quiere salir del barrio; y Trevor, ex socio de Michael, impredecible y violento, que vive en el desierto. Podés cambiar entre los tres en cualquier momento.",
+    "tono": "Comedia negra y sátira de la cultura yanqui, con acción de película de atracos.",
+    "antes": "No necesitás haber jugado ningún GTA anterior."
+   },
+   "guia": [
+    {
+     "t": "Cambiá de personaje",
+     "x": "Cada uno tiene su habilidad especial: Michael ralentiza el tiempo al disparar, Franklin al manejar y Trevor entra en furia. Cambiar seguido te muestra misiones y escenas distintas."
+    },
+    {
+     "t": "Golpes",
+     "x": "En los golpes grandes elegís cómo hacerlos (sigiloso o a lo bruto) y a quién contratás. Los ayudantes baratos se llevan menos, pero los buenos rinden más y suben de nivel."
+    },
+    {
+     "t": "La bolsa",
+     "x": "Las misiones de asesinato de Lester mueven las acciones de empresas. Si invertís antes de cada una ganás mucha plata. Conviene dejarlas (salvo la primera, que es obligatoria) para cuando tengas más dinero."
+    },
+    {
+     "t": "Habilidades",
+     "x": "Las estadísticas suben practicando: manejá para mejorar conducción, andá al stand de tiro, hacé submarinismo para la capacidad pulmonar."
+    },
+    {
+     "t": "Online aparte",
+     "x": "GTA Online es otro modo con su propio personaje: la historia se juega desde el modo historia."
+    }
+   ],
+   "etapas": [
+    {
+     "id": "p",
+     "nombre": "Prólogo · North Yankton",
+     "arranque": "Nueve años antes: un robo a un banco en la nieve de North Yankton.",
+     "resumen": "El golpe sale mal. Michael aparece muerto para todos, su socio Brad cae y Trevor logra escapar.",
+     "consejos": [
+      "Es el tutorial de tiros y manejo."
+     ]
+    },
+    {
+     "id": "f1",
+     "nombre": "Franklin y Michael",
+     "arranque": "Los Santos, presente. Franklin trabaja recuperando autos para un vendedor tramposo.",
+     "resumen": "Franklin conoce a Michael, que vive con nombre falso y una familia que se le cae a pedazos. Michael destroza la casa de un narco, Martin Madrazo, y le queda debiendo una fortuna: para pagarle vuelve al ruedo con Lester y Franklin y roban la joyería Vangelico.",
+     "consejos": [
+      "Comprá el taller/la peluquería y jugá con las tiendas para personalizar.",
+      "En los golpes, probá el plan sigiloso la primera vez."
+     ]
+    },
+    {
+     "id": "t1",
+     "nombre": "Llega Trevor",
+     "arranque": "En el desierto de Blaine County, Trevor ve la noticia del robo de la joyería.",
+     "resumen": "Trevor descubre que Michael está vivo, lo busca en Los Santos y se reencuentran. Mientras, la FIB, con los agentes Dave Norton y Steve Haines, obliga a Michael y a los demás a hacerles trabajos sucios.",
+     "consejos": [
+      "Cambiá entre los tres para desbloquear misiones de cada uno.",
+      "Las misiones de Trevor son las más locas: guardá antes."
+     ]
+    },
+    {
+     "id": "g2",
+     "nombre": "Golpes para la FIB y Merryweather",
+     "arranque": "La FIB los usa cada vez más, y aparecen los mercenarios de Merryweather.",
+     "resumen": "El grupo hace trabajos para la FIB, roba un arma a Merryweather en el puerto y da el golpe al banco de Paleto Bay. La relación entre Michael y Trevor se tensa cada vez más.",
+     "consejos": [
+      "Elegí bien los ayudantes: los buenos cobran más pero sobreviven.",
+      "Andá invirtiendo en la bolsa (BAWSAQ y LCN)."
+     ]
+    },
+    {
+     "id": "g3",
+     "nombre": "La ruptura y el asalto a la FIB",
+     "arranque": "Un viaje a North Yankton reabre las heridas del pasado.",
+     "resumen": "Trevor descubre la verdad sobre lo que pasó con Brad y se pelea con Michael. Aun así, siguen atados a la FIB y a Devin Weston, un millonario que los usa. Asaltan el edificio de la FIB para borrar archivos.",
+     "consejos": [
+      "Si se te complica, hacé misiones secundarias para sumar plata y armas."
+     ]
+    },
+    {
+     "id": "g4",
+     "nombre": "El Gran Golpe",
+     "arranque": "Se prepara el golpe más grande: el oro del Union Depository.",
+     "resumen": "Todos se juntan para el golpe final al depósito de oro, con varios trabajos de preparación.",
+     "consejos": [
+      "Planificalo bien: la forma de hacerlo cambia cuánto cobra cada uno.",
+      "Después de este golpe viene el final: guardá en una partida aparte."
+     ]
+    },
+    {
+     "id": "fin",
+     "nombre": "Final",
+     "arranque": "Franklin queda entre la espada y la pared y tiene que decidir.",
+     "resumen": "Franklin elige entre tres finales distintos. Después podés seguir jugando libre en Los Santos.",
+     "consejos": [
+      "Si querés seguir con los tres personajes, elegí la opción C.",
+      "Después del final, hacé los asesinatos de Lester invirtiendo antes en la bolsa."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mgsv",
+   "nombres": [
+    "metal gear solid v",
+    "mgsv",
+    "mgs v",
+    "mgs 5",
+    "the phantom pain",
+    "metal gear solid 5"
+   ],
+   "titulo": "Metal Gear Solid V: The Phantom Pain",
+   "anio": "2015 · Kojima Productions / Konami",
+   "duracion": "Historia: ~45 h · Completo: 150 h+",
+   "historia": {
+    "premisa": "1984, en plena Guerra Fría. Snake, un legendario soldado conocido como Big Boss, despierta de un coma de nueve años en un hospital: su base de mercenarios fue destruida y sus enemigos lo siguen buscando. Con lo que le queda arma un nuevo ejército, Diamond Dogs, y sale a buscar venganza.",
+    "protagonista": "Snake, acompañado por sus viejos socios Kazuhira Miller (que lleva la base) y Ocelot (que lo guía en el terreno).",
+    "tono": "Espionaje y sigilo de mundo abierto en Afganistán y África, con la rareza típica de Kojima: villanos casi sobrenaturales, mucha conspiración y cintas de audio que cuentan el trasfondo.",
+    "antes": "La historia sigue a Big Boss desde Metal Gear Solid 3, Peace Walker y Ground Zeroes (el prólogo directo). Si no los jugaste, mirá un resumen de esos tres antes: ayuda mucho a entender quién es quién. Si tenés Ground Zeroes, jugalo primero (es corto)."
+   },
+   "guia": [
+    {
+     "t": "El Fulton es todo",
+     "x": "Dormí o desmayá soldados y mandalos a tu base con el globo Fulton: se convierten en tu personal y mejoran tus equipos de investigación. Cuanto más gente buena reclutás, mejores armas desbloqueás."
+    },
+    {
+     "t": "Jugá en sigilo",
+     "x": "El juego premia no ser visto: usá el arma tranquilizante, marcá enemigos con los binoculares y entrá de noche. Si te descubren, el modo Reflejo te da unos segundos en cámara lenta."
+    },
+    {
+     "t": "Compañeros",
+     "x": "En las primeras misiones conseguís compañeros (caballo, un perro, y más adelante otros). El perro marca enemigos solo: es muy útil para el sigilo."
+    },
+    {
+     "t": "Misiones secundarias",
+     "x": "Hacé las Side Ops: dan recursos, personal y desbloquean cosas. Recolectá materiales y plantas medicinales al pasar."
+    },
+    {
+     "t": "Escuchá las cintas",
+     "x": "Muchas partes de la historia están en los casetes que se desbloquean. Escuchalos en los viajes en helicóptero."
+    },
+    {
+     "t": "FOB opcional",
+     "x": "Las bases online (FOB) son opcionales: si no te interesa que te invadan, no construyas una."
+    }
+   ],
+   "etapas": [
+    {
+     "id": "pr",
+     "nombre": "Prólogo · El hospital",
+     "arranque": "1984: Snake despierta en un hospital de Chipre después de nueve años en coma.",
+     "resumen": "El hospital es atacado por soldados y figuras sobrenaturales. Un paciente misterioso lo ayuda a escapar y Ocelot lo rescata. Snake se entera de que tiene que reconstruir todo.",
+     "consejos": [
+      "Es lento y guiado a propósito: aguantalo, después se abre."
+     ]
+    },
+    {
+     "id": "af",
+     "nombre": "Afganistán",
+     "arranque": "Snake llega a Afganistán, ocupado por los soviéticos, con Ocelot de guía.",
+     "resumen": "Rescata a Kazuhira Miller, que estaba prisionero de los soviéticos, y arma Diamond Dogs con una base nueva en el mar. Hace misiones en Afganistán, recluta gente con el Fulton y va descubriendo a XOF y a su jefe, Skull Face. Conoce a Quiet, una francotiradora que termina sumándose.",
+     "consejos": [
+      "Fultoneá a todos los soldados con buenas habilidades (rango A o más).",
+      "Desarrollá el Fulton y los binoculares primero.",
+      "Llevá a D-Dog cuando lo tengas: marca enemigos."
+     ]
+    },
+    {
+     "id": "afr",
+     "nombre": "África (cierre del Capítulo 1)",
+     "arranque": "La acción pasa a la frontera de Angola y Zaire.",
+     "resumen": "Snake sigue a Skull Face en África: rescata a Code Talker, que sabe sobre un parásito que Skull Face quiere usar como arma, y enfrenta al Sahelanthropus, un Metal Gear gigante. El Capítulo 1 termina con el enfrentamiento final contra Skull Face.",
+     "consejos": [
+      "Las bases de África son más duras: entrá de noche y con silenciador.",
+      "Construí plataformas de Mother Base para tener más personal."
+     ]
+    },
+    {
+     "id": "c2",
+     "nombre": "Capítulo 2 · Race",
+     "arranque": "Después de Skull Face, quedan cuentas pendientes y misiones más difíciles.",
+     "resumen": "Hay misiones nuevas y versiones difíciles de las anteriores. Un brote del parásito golpea Mother Base, el Sahelanthropus es robado y la historia de Quiet llega a su desenlace. El capítulo cierra con una revelación importante.",
+     "consejos": [
+      "Las misiones 'Extreme' y 'Subsistence' son opcionales.",
+      "Para el final verdadero, hacé las misiones secundarias que aparecen en el ACC."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fc26",
+   "nombres": [
+    "ea sports fc 26",
+    "fc 26",
+    "fc26",
+    "ea fc 26"
+   ],
+   "titulo": "EA Sports FC 26",
+   "anio": "2025 · EA Sports",
+   "duracion": "Sin historia: es infinito",
+   "historia": {
+    "premisa": "No tiene modo historia. Lo más parecido es el Modo Carrera: como mánager (llevás un club, fichajes y planteles) o como jugador (creás un futbolista y llevás su carrera).",
+    "protagonista": "Vos y tu club (o tu jugador creado).",
+    "tono": "Fútbol, con ligas y clubes con licencia.",
+    "antes": "Nada."
+   },
+   "guia": [
+    {
+     "t": "Arrancá en el modo de práctica",
+     "x": "Los juegos de habilidad y la arena de práctica sirven para aprender regates, tiros con efecto y pelota parada sin presión."
+    },
+    {
+     "t": "Probá las asistencias",
+     "x": "En Ajustes de controles podés elegir pases y tiros asistidos o manuales. Empezá asistido y pasá a manual cuando te sientas cómodo."
+    },
+    {
+     "t": "Modo Carrera",
+     "x": "Para jugar tranqui sin online. Como mánager, mirá el moral y el desarrollo de los juveniles; como jugador, los objetivos del DT te dan minutos."
+    },
+    {
+     "t": "Ultimate Team",
+     "x": "Es el modo de armar equipo con cartas. Se puede jugar sin gastar plata real, a base de objetivos y temporadas."
+    },
+    {
+     "t": "Con amigos",
+     "x": "Para jugar con alguien: amistosos en línea, Clubes o cooperativo en Rivals/Ultimate Team."
+    }
+   ]
+  },
+  {
+   "id": "motogp25",
+   "nombres": [
+    "motogp 25",
+    "moto gp 25",
+    "motogp25"
+   ],
+   "titulo": "MotoGP 25",
+   "anio": "2025 · Milestone",
+   "duracion": "Sin historia",
+   "historia": {
+    "premisa": "No tiene historia: el modo principal es la Carrera, donde arrancás en categorías chicas (Moto3/Moto2) y vas subiendo hasta MotoGP, negociando contratos con equipos.",
+    "protagonista": "Tu piloto creado.",
+    "tono": "Simulación de motociclismo con la temporada oficial.",
+    "antes": "Nada."
+   },
+   "guia": [
+    {
+     "t": "Usá las ayudas al principio",
+     "x": "Activá frenada asistida, control de tracción alto y la línea de trazada. Después sacalas de a una: vas a ser más rápido sin ellas, pero de a poco."
+    },
+    {
+     "t": "Frená derecho",
+     "x": "La regla de oro: frená con la moto vertical y soltá el freno antes de inclinar. Frenar inclinado = al piso."
+    },
+    {
+     "t": "Freno trasero",
+     "x": "Usá freno delantero y trasero por separado si podés: el trasero ayuda a cerrar la curva."
+    },
+    {
+     "t": "Prácticas libres",
+     "x": "Antes de cada carrera, girá en las prácticas: aprendés el circuito y los ingenieros te sugieren ajustes."
+    },
+    {
+     "t": "Carrera de a poco",
+     "x": "En el modo Carrera no te obsesiones con ganar al principio: sumar puntos con constancia sube tu valor para que te fiche un equipo mejor."
+    }
+   ]
+  }
+ ]
 }
