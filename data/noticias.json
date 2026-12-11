@@ -1,1 +1,893 @@
-{"actualizado":"","fuentes":{},"items":[]}
+{
+"actualizado": "2026-12-11T10:14:17.349160+00:00",
+"fuentes": {
+"ngp": {
+"ok": true,
+"feed": "https://ngpmedia.com/feed/",
+"notas": 10,
+"revisado": "2026-12-11T10:13:41.892474+00:00"
+},
+"pressover": {
+"ok": true,
+"feed": "https://pressover.news/feed/",
+"notas": 20,
+"revisado": "2026-12-11T10:13:42.589877+00:00"
+},
+"extragamers": {
+"ok": true,
+"feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
+"notas": 25,
+"revisado": "2026-12-11T10:13:43.897387+00:00"
+}
+},
+"items": [
+{
+"id": "0b050ec7dc0b",
+"fuente": "extragamers",
+"titulo": "Pionero Capital: El simulador de e-commerce argentino de Metamodernity Games ya está en Steam",
+"link": "https://www.extragamers.com.ar/2026/11/pionero-capital-metamodernity-games-juego-argentino-steam.html",
+"fecha": "2026-12-10T10:58:43+00:00",
+"resumen": "Pionero Capital: El simulador de e-commerce argentino de Metamodernity Games ya está en Steam Del trabajo manual cargando cajas en los muelles a construir un imperio empresarial sin mover un solo dedo. El equipo de desarrollo independiente argentino Metamodernity Games anunció…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgMHG7aIcrOHcqfga8eWx5NTarGu1T2mqKqoLve6I5vuwCwNdfKGBnwQkJhyphenhyphenn1DsScg1Kni0AMxrh-v3al4Y_AxyvAF34O8E1vh6FNfgDv4pIOyrTMnQSmUp8jNarCq09V8U3sCk042u9_cAmTTg1FmWVD67z31oy25PzrcPwer-Ut6w0MClyg8CTYE1LiD/s72-c/pionero-capital.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"Cooperativo",
+"david",
+"Early Access",
+"game",
+"gamer"
+],
+"eventos": []
+},
+{
+"id": "5a0d880eafb3",
+"fuente": "extragamers",
+"titulo": "ANÁLISIS: Rayman Legends Retold",
+"link": "https://www.extragamers.com.ar/2026/12/analisis-rayman-legends-retold.html",
+"fecha": "2026-12-10T10:58:28+00:00",
+"resumen": "ANÁLISIS: Rayman Legends Retold Ubisoft Montpellier y Ubisoft Milan unen fuerzas para recuperar dos de las entregas más queridas de la saga Rayman. Bajo el nombre de Rayman Legends Retold encontramos un recopilatorio que reúne lo que podrían ser las mejores versiones de Rayman…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiOnV8zV3qlfkA_I5ekmCoS3J2gyDVsuf03XN3e4JdfypxWRq5iUH8u5NMwcNYdVj_HnbwuckPwcy0YFf5FDc_VoWJ1Ji3uxfE3cBX08bqQYru7Iz4YOUCh7jBZriW4ZMiZ0rp39mYZWclUfwoC6EJBXZ2J1BaoulsXjQ3j-XN1cI5IumqmXDRPvBUF8JJd/s72-c/analisis-rayman-legends-retold.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"analisis",
+"game",
+"gamer",
+"gamers",
+"games",
+"gaming"
+],
+"eventos": []
+},
+{
+"id": "9e6cc14e4c39",
+"fuente": "extragamers",
+"titulo": "Los días después de que todo se fue al carajo: La novela visual argentina de Don Atila Estudio llegó a Steam",
+"link": "https://www.extragamers.com.ar/2026/11/los-dias-despues-de-que-todo-se-fue-al-carajo-don-atila-estudio-steam.html",
+"fecha": "2026-12-09T12:02:30+00:00",
+"resumen": "Los días después de que todo se fue al carajo: La novela visual argentina de Don Atila Estudio llegó a Steam Las secuelas del fin del mundo y los dilemas éticos de la condición humana se convierten en el eje central del nuevo desarrollo independiente nacional. Don Atila Estudio…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiHLFBWvTHta22XDT1bjUgupCGlNv4iar_w-zDwvyjLxy1R0bGLDsoL9Xt_G8GV5bgdDoZGTBGrRuAvwBtXYfbR9yT4fnCT_zOcj04K4NTajmawNat1VfS0AkzIB2nbhqZGiDTLdBZ2MRvKpCLcXJSZPqndjssgZaMewSbz3thoc_TdHKpsxAvoY475KAql/s72-c/los-dias-despues-de-que-todo-se-fue-al-carajo.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"david",
+"Don Atila Estudio",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
+{
+"id": "d4e7ecf09553",
+"fuente": "extragamers",
+"titulo": "Tenebris Somnia es el Mejor Videojuego Latinoamericano en los LAGS Awards 2026: todos los ganadores y los anuncios argentinos",
+"link": "https://www.extragamers.com.ar/2026/12/tenebris-somnia-ganador-lags-awards-2026-videojuegos-argentinos.html",
+"fecha": "2026-12-09T12:02:19+00:00",
+"resumen": "Tenebris Somnia es el Mejor Videojuego Latinoamericano en los LAGS Awards 2026: todos los ganadores y los anuncios argentinos La escena latinoamericana vivió una jornada histórica con la primera edición de los LAGS Awards 2026 , los premios organizados por el Latin American…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3Nc4aCRRJSBsFm4ck9aEPdSZ6iNsEUsplWrnQ1vIRkYA3tijtdd9n93ec5hhyphenhyphenrANdWK3_ZEujGklqpyDbkMgy-KEduEfkA9Qkf6UMo-Y4cPRlFp_uFobooYxdpRXYcWF5oai1kuqXPTYtZcuMLI0GC62cHs6RfFReS4s_AWM25BSLZKnXiJu6-R6DUgPq/s72-c/lags.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"andres borghi",
+"argentino",
+"david",
+"gamers",
+"gaming",
+"LAGS Awards 2026"
+],
+"eventos": [
+"lags-2026"
+]
+},
+{
+"id": "4b5fe33af863",
+"fuente": "pressover",
+"titulo": "Tenebris Somnia es el Mejor Videojuego Latinoamericano en los LAGS Awards 2026",
+"link": "https://pressover.news/noticias/tenebris-somnia-es-el-mejor-videojuego-latinoamericano-para-los-lags-awards-2026/",
+"fecha": "2026-12-09T04:06:54+00:00",
+"resumen": "El survival horror argentino de Saibot Studios y Andrés Borghi, se llevó tres premios en la primera edición de los GOTY latinos, al igual que el videojuego chileno Colorbound. Además, el showcase confirmó la fecha de Xplorite, anunció que Raw Fury publicará el título boliviano…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/Tenebris-Somnia-y-el-trofeo-LAGS-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"featured",
+"LAGS Awards",
+"LAGS Awards 2026",
+"Latin American Games Showcase",
+"Latinoamerica"
+],
+"eventos": [
+"tga-2026",
+"lags-2026"
+]
+},
+{
+"id": "a52fd4fb6e09",
+"fuente": "pressover",
+"titulo": "HYPERyuki Snowboard Syndicate: de vuelta a los 00",
+"link": "https://pressover.news/analisis/primeras-impresiones/hyperyuki-snowboard-syndicate-de-vuelta-a-los-00/",
+"fecha": "2026-12-09T03:00:00+00:00",
+"resumen": "HYPERyuki Snowboard Syndicate es un videojuego de snowboard (sorpresa!) desarrollado por Wabisabi Games y publicado por Acclaim. Con una estética punk y llena de color, que nos recuerda a los primeros años de la década del 2000, HYPERyuki nos propone tomar una tabla y hacer de…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/image-12-1200.jpg",
+"autor": "Agus Mina",
+"cats": [
+"Analisis",
+"Primeras Impresiones",
+"Acclaim",
+"featured",
+"HYPERyuki Snowboard Syndicate",
+"News"
+],
+"eventos": []
+},
+{
+"id": "98fd14efaa4c",
+"fuente": "pressover",
+"titulo": "Xplorite confirma fecha de lanzamiento en PC y consolas",
+"link": "https://pressover.news/noticias/xplorite-confirma-fecha-de-lanzamiento-en-pc-y-consolas/",
+"fecha": "2026-12-09T01:23:44+00:00",
+"resumen": "El metroidvania argentino animado y dibujado a mano, llega a PlayStation 5, Xbox Series, Switch y PC de la mano de Purple Play. La entrada Xplorite confirma fecha de lanzamiento en PC y consolas se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/Aventura-mecánica-con-compañero-flotante-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"Destacadas",
+"featured",
+"Indie Two Games",
+"News",
+"Purple Play"
+],
+"eventos": []
+},
+{
+"id": "e06deaec66ad",
+"fuente": "pressover",
+"titulo": "Cozy Game Restoration: restaurar, coleccionar y desconectar",
+"link": "https://pressover.news/analisis/cozy-game-restoration-restaurar-coleccionar-y-desconectar/",
+"fecha": "2026-12-08T16:12:01+00:00",
+"resumen": "Limpiar, recuperar, vender o coleccionar; on repeat. La entrada Cozy Game Restoration: restaurar, coleccionar y desconectar se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/image-2-1200.jpg",
+"autor": "Irene Molina",
+"cats": [
+"Analisis",
+"Cozy Game Restoration",
+"featured",
+"News",
+"Parasol Corp",
+"review"
+],
+"eventos": []
+},
+{
+"id": "e6fe012a232c",
+"fuente": "extragamers",
+"titulo": "RIPSTACK: El terrorífico \"Jenga\" argentino de Deliver Games presentó su página en Steam",
+"link": "https://www.extragamers.com.ar/2026/11/ripstack-deliver-games-juego-argentino-steam.html",
+"fecha": "2026-12-08T10:15:22+00:00",
+"resumen": "RIPSTACK: El terrorífico \"Jenga\" argentino de Deliver Games presentó su página en Steam Sacar un bloque de madera de una torre tambaleante nunca fue una experiencia tan aterradora ni traicionera. El estudio independiente argentino Deliver Games , conocidos por títulos como Lucky…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFp99rVNvus3XpPvhG59m4QT5D8FmDpbLU4hiFB9ZdxWrMMxhMUoMxO18RN-rzxLhzCQmhbFZXdSt2PkHuEzuR7m0jJWIqxzk9wk07m-L_mj53XBXt5cEyxX-1Mzk-6PLeEdflUwtHm_7SqWenmLfJ5C4qfcHhniJ698lO0xPauNfPpq-1VxqtaQnJMCrp/s72-c/ripstack.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"david",
+"deliver games",
+"Fisicas",
+"game",
+"gamer"
+],
+"eventos": []
+},
+{
+"id": "b9d5f61ec12d",
+"fuente": "extragamers",
+"titulo": "Marvel’s Wolverine recibe su actualización de diciembre con modo de muerte permanente, calvario infinito, traje de X-Men ’97 y mejoras de combate",
+"link": "https://www.extragamers.com.ar/2026/12/marvels-wolverine-actualizacion-diciembre-muerte-permanente-calvario-infinito-ps5.html",
+"fecha": "2026-12-08T10:15:12+00:00",
+"resumen": "Marvel’s Wolverine recibe su actualización de diciembre con modo de muerte permanente, calvario infinito, traje de X-Men ’97 y mejoras de combate Los jugadores de PlayStation 5 ya tienen motivos de sobra para volver a sacar las garras. Marvel’s Wolverine recibió hoy su esperada…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi9QO6X9x6cJKakqaiUND2cAVhoi2-auDnPDBGSc90KzlI8cJnxMHj1V0tYVvAon424zz5EvM0vIpeycwYPYU-lpahkPsx0j8lslSkInPlT6oI3YjxcKdJPDSZMe_JGZxa_8MONXud97fW1rjuP-PHyuqYnescIKPw3QAaVaEU4oK1f_CaoD1KRToOi3ADz/s72-c/3.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Accion",
+"Actualizacion",
+"game",
+"gamer",
+"gamers",
+"games"
+],
+"eventos": []
+},
+{
+"id": "0f2ea7c436ee",
+"fuente": "extragamers",
+"titulo": "PARALLAXIA: El nuevo juego de terror argentino de Carpincho Studio ya presentó su página en Steam",
+"link": "https://www.extragamers.com.ar/2026/11/parallaxia-carpincho-studio-juego-argentino-steam.html",
+"fecha": "2026-12-07T11:03:41+00:00",
+"resumen": "PARALLAXIA: El nuevo juego de terror argentino de Carpincho Studio ya presentó su página en Steam La nostalgia noventera de los videojuegos retro vuelve a convertirse en una pesadilla de la mano del desarrollo nacional. Carpincho Studio , el equipo argentino responsable del…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEioEoOvHc9-XX0EpgRJYxQoojQ8Pe0eNv9cdK16hVeg_62ztKTaeBZamV_qMau15XSFTCJ_zNc-xekJSnbeMqP2qR0Zq83-anIlRsxIXol3vxIf5tRJC7NRJUVQ18xCDOeNqrTsjXDfOnDQMKbRykGYvI9eIJX9fQlq0qZQsc4CCJOIv2c_HF4IXsuKhlqF/s72-c/parallaxia.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"Carpincho Studio",
+"david",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
+{
+"id": "e181e9bf5ba0",
+"fuente": "extragamers",
+"titulo": "Monster Hunter Wilds ya está disponible en Nintendo Switch 2 con todo el contenido adicional incluido, cross-play y demo gratuita",
+"link": "https://www.extragamers.com.ar/2026/12/monster-hunter-wilds-lanzamiento-nintendo-switch-2-contenido-demo.html",
+"fecha": "2026-12-07T11:03:30+00:00",
+"resumen": "Monster Hunter Wilds ya está disponible en Nintendo Switch 2 con todo el contenido adicional incluido, cross-play y demo gratuita Los cazadores ya pueden llevar la expedición a las Tierras Prohibidas a cualquier parte. Capcom anunció el lanzamiento oficial de Monster Hunter…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj8tFNXQdBQu50WNZ2cuKBKRzkM9Euw73ROwCCbaPVSb8ndDkG2CnTREgDpSi-C4KSVhZZnvRTo-4HtPOOS1w3XGW-moHxrNhfBrdAb2Fuqx5qX_8RQ6fH7Su9w__SpQjcW3h4Rujyiq2kvRXS8VxaqtIQCE3SWpDbYlPkqc44ReGajIrOKMn1CJH6ZMxYM/s72-c/Monster_Hunter_Wilds_Announce_Visual.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Action RPG",
+"capcom",
+"Cross-play",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": [
+"mhw-beta"
+]
+},
+{
+"id": "e692b0ac36c9",
+"fuente": "extragamers",
+"titulo": "Marvel’s Iron Man confirma su lanzamiento para 2027 en PS5, Xbox Series X|S y PC, y anuncia un evento Direct para el 20 de enero",
+"link": "https://www.extragamers.com.ar/2026/12/marvels-iron-man-lanzamiento-2027-ps5-xbox-pc-iron-man-direct.html",
+"fecha": "2026-12-05T11:01:11+00:00",
+"resumen": "Marvel’s Iron Man confirma su lanzamiento para 2027 en PS5, Xbox Series X|S y PC, y anuncia un evento Direct para el 20 de enero Los fanáticos del Vengador Acorazado ya tienen ventana oficial para ponerse la armadura. Electronic Arts (EA) y Marvel Games anunciaron que Marvel’s…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj88c99VZOFt5qhgnAJUWwWkur9paBbh7bRR9z7dgKtBztpuCemy0iZqptMPqrdo1kOFFv0dJRcFLJUjz7Mf9EQatV8bxXLT6yPpkJzXUhnDIMb1LPJUG6q8-WQ1Y91rzMz751Nf8w57h-oVUV9pyXgYb9tVgKnFONlPpfw9Ielps64Y-mfZFAnKLcMN5QQ/s72-c/assets_2026_12_1796310985_IRON_MAN_KEY_16by9_4K_3840x2160_767_F1.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Electronic Arts",
+"game",
+"gamer",
+"gamers",
+"games",
+"gaming"
+],
+"eventos": []
+},
+{
+"id": "35936f18e3de",
+"fuente": "pressover",
+"titulo": "Godot y W4 Games liberan el porteo a consolas",
+"link": "https://pressover.news/noticias/godot-y-w4-games-liberan-el-porteo-a-consolas/",
+"fecha": "2026-12-04T15:38:20+00:00",
+"resumen": "W4 Games, la empresa que cofundó el argentino Juan Linietsky, le donó su tecnología de porteo a la fundación del motor que él mismo ayudó a crear. El acceso se habilitará en 2027 para desarrolladores autorizados. La entrada Godot y W4 Games liberan el porteo a consolas se…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/Godot-y-las-grandes-consolas-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"Destacadas",
+"featured",
+"godot",
+"News",
+"Videojuegos Argentinos"
+],
+"eventos": []
+},
+{
+"id": "9a309e2aa43f",
+"fuente": "pressover",
+"titulo": "Cerramos el año con LAGS y The Game Awards 2026 con público",
+"link": "https://pressover.news/newsletter/cerramos-el-ano-con-lags-y-the-game-awards-2026-con-publico/",
+"fecha": "2026-12-04T14:00:00+00:00",
+"resumen": "No te pierdas la cobertura de los premios del Latin American Games Showcase, el último capítulo regular de Press Over Podcast y la retransmisión de The Game Awards 2026 con público presente. La entrada Cerramos el año con LAGS y The Game Awards 2026 con público se publicó…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/Sonrisas-y-micrófonos-en-directo-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Newsletter",
+"Destacadas",
+"featured",
+"LAGS Awards",
+"Latin American Games Showcase",
+"News"
+],
+"eventos": [
+"tga-2026",
+"lags-2026"
+]
+},
+{
+"id": "0d441447aeff",
+"fuente": "extragamers",
+"titulo": "Polaris: El survival horror argentino de estética clásica ya tiene su página en Steam",
+"link": "https://www.extragamers.com.ar/2026/12/polaris-reedlier-survival-horror-argentino-steam.html",
+"fecha": "2026-12-04T10:51:18+00:00",
+"resumen": "Polaris: El survival horror argentino de estética clásica ya tiene su página en Steam Los fanáticos del terror clásico de supervivencia tienen una nueva joya nacional para sumar de inmediato a su lista de deseados. El desarrollador independiente argentino Reedlier (Octavio…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhWBapftXOzTg9mFH9yYui60Of7_xTipVOMgZ-Ex87nIOeVUyUFFuUN8OD-wlry1ugP5fPwr9C4cayeJQ0k94kM4jwAVu-z8DDjf7IiRNmOkvX25ZgZ7ed2gXO5_Rb0aTPa14zOFWaNHqCr8FkugRq7qITVcG-pOZ3PTUuq8GA86QTZkZ_ajezGh315nB3W/s72-c/polaris.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"david",
+"game",
+"gamer",
+"gamers",
+"games"
+],
+"eventos": []
+},
+{
+"id": "e12bd747adf3",
+"fuente": "extragamers",
+"titulo": "Rayman Legends Retold ya está disponible a nivel mundial con gráficos en 3D, un sexto reino inédito y Rayman Origins incluido",
+"link": "https://www.extragamers.com.ar/2026/12/rayman-legends-retold-disponible-mundial-ps5-switch-2-xbox-pc.html",
+"fecha": "2026-12-04T10:51:10+00:00",
+"resumen": "Rayman Legends Retold ya está disponible a nivel mundial con gráficos en 3D, un sexto reino inédito y Rayman Origins incluido Uno de los títulos de plataformas más queridos de las últimas décadas acaba de regresar completamente transformado. Ubisoft anunció el lanzamiento…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjEsPy45PBgoyNoAj7N9mSiy09inDS-UQlvwULMTefDyRKZwMmHey89-xX86l73lbRAIqye-x1K4_1PTOTX_8jA_naAWw-GWuIltT9EqE5wnGMw-yUumsCIXwwqdVygcmnu_rnwOvbHBw26_3pfal7c-rYouq0kLe0QLYU7pxCb_LegiuRjecPrG3DNKh4F/s72-c/assets_2026_06_1780357986_RLR_KeyArt_Simple_16x9_060226_3PM+PT.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"game",
+"gamer",
+"gamers",
+"games",
+"gaming",
+"nintendo switch 2"
+],
+"eventos": []
+},
+{
+"id": "65af76c169e5",
+"fuente": "extragamers",
+"titulo": "Matecalipsis: El Último Mate, el roguelike de cartas argentino sobre un país sin yerba, ya salió en Steam",
+"link": "https://www.extragamers.com.ar/2026/12/matecalipsis-el-ultimo-mate-facundo-mastandrea-roguelike-argentino-steam.html",
+"fecha": "2026-12-03T11:05:12+00:00",
+"resumen": "Matecalipsis: El Último Mate, el roguelike de cartas argentino sobre un país sin yerba, ya salió en Steam Imaginá el escenario más apocalíptico posible para nuestro país: Argentina se quedó sin yerba y nadie sabe por qué . Bajo esa premisa tan cotidiana como absurda, el…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQ1D6ga1iMkB-Pij8YyhTBC2RIkqzE7ab3JvbAqyGddPwa3KU0WNJxmXk86yyDGHIMW0RSLMXg_ytzVYZ_jkcIuz3MqtlnelrnsNqSWiqvpcctumvhAQelIap4E3vhigZF1-Tcl_faPSHM0n_cwMVeZ44Vt6HVX-5kD0tCyzlgKoME25znI_Ki3JE8f1Eu/s72-c/matecalipsis.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Facundo Mastandrea",
+"Folklore Argentino",
+"game",
+"gamer",
+"gamers",
+"games"
+],
+"eventos": []
+},
+{
+"id": "ed675eef55ae",
+"fuente": "extragamers",
+"titulo": "Helldivers 2 anuncia Helldrivers, su nuevo Bono de guerra esencial enfocado en vehículos y velocidad para el 8 de diciembre",
+"link": "https://www.extragamers.com.ar/2026/12/helldivers-2-bono-de-guerra-esencial-helldrivers-8-diciembre.html",
+"fecha": "2026-12-03T11:05:04+00:00",
+"resumen": "Helldivers 2 anuncia Helldrivers, su nuevo Bono de guerra esencial enfocado en vehículos y velocidad para el 8 de diciembre Los defensores de la Supertierra están por recibir refuerzos sobre ruedas. Helldivers 2 anunció oficialmente Helldrivers , el primer Bono de guerra…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimhnR3Ch_cqEOoxz7ghTop2v1_dgNeU8_hKDH_5-_kHbzOqzbTz1MMbFh1FvVcgQpKcH0lzGmFfyAl_CYjQoOSqrYI90rgGjffRz9-5f0Zmjo7dSJSlS8QlFbLIrveR7BUhI1nPKXE30K3JURtg_TkrcJ0-s6wzK-K3G0L7QkhBMF1RjJKlBSiqiKJpTmi/s72-c/4.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Actualizacion",
+"Bono de Guerra Esencial",
+"game",
+"gamer",
+"gamers",
+"games"
+],
+"eventos": []
+},
+{
+"id": "126e9d21c8fb",
+"fuente": "pressover",
+"titulo": "Appulse: un pinball en el que la bola puede disparar",
+"link": "https://pressover.news/analisis/appulse-un-pinball-en-el-que-la-bola-puede-disparar/",
+"fecha": "2026-12-02T16:00:00+00:00",
+"resumen": "Hay algo primigenio en el placer que causa ver crecer un numerito. Es inevitable. Está buenísimo. Y si el numerito que crece viene acompañado de muchos efectos especiales como sonidos, explosiones y brillitos, tanto mejor. Por eso en los últimos años hemos visto juegos de lo más…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/Captura-de-pantalla-2026-12-02-a-las-12.51.44-a.-m-1200.jpg",
+"autor": "Sole Zeta",
+"cats": [
+"Analisis",
+"Appulse",
+"featured",
+"Le Rado",
+"News",
+"raw fury"
+],
+"eventos": []
+},
+{
+"id": "896851de402c",
+"fuente": "pressover",
+"titulo": "Football Manager 27, el videojuego ideal para los DTs frustrados (como nosotros)",
+"link": "https://pressover.news/analisis/football-manager-27-el-videojuego-ideal-para-los-dts-frustrados-como-nosotros/",
+"fecha": "2026-12-02T13:00:00+00:00",
+"resumen": "El simulador de gestión futbolística por excelencia regresa con una nueva entrega que busca recuperar la identidad de la franquicia y, de paso, quitarnos el mal sabor de boca que dejó su último juego. La entrada Football Manager 27, el videojuego ideal para los DTs frustrados…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/ss_7bec5873b9e0392b588a28f752f19ba8a11158c8.1920x1080-1200.jpg",
+"autor": "Adriel Camola Ballesteros",
+"cats": [
+"Analisis",
+"featured",
+"Football Manager 27",
+"News",
+"review",
+"sega"
+],
+"eventos": []
+},
+{
+"id": "904ce63ec9cc",
+"fuente": "extragamers",
+"titulo": "Runan Ritual: El vertiginoso metroidvania 2D argentino ya reveló su página en Steam",
+"link": "https://www.extragamers.com.ar/2026/10/runan-ritual-juego-argentino-metroidvania-steam.html",
+"fecha": "2026-12-02T11:13:24+00:00",
+"resumen": "Runan Ritual: El vertiginoso metroidvania 2D argentino ya reveló su página en Steam La escena del desarrollo independiente nacional sigue trayendo grandes noticias para los fanáticos de la acción y las plataformas. El desarrollador solo-dev argentino Behender (reconocido por el…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhc5jpgOYB3uNoZ_NWwpK7gcSG4HP__4LETzXy9wRoWswjqAeHgVsOJLo7UjQpRA3ZxrZQDf_-b0c90yJIPsDTYiO-UVyt7o0kF5WoA4ZJoRIkXXhB8CVGK3nnyIHMq3Leep9lW6tsA3CqKK-Sa5B-UKkpave8OvLHSluM0ceZtOct057B77AfZLbtGHDM0/s72-c/runan-ritual.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"2D",
+"Accion",
+"argentino",
+"Behender",
+"david",
+"game"
+],
+"eventos": []
+},
+{
+"id": "957b8e5aab8b",
+"fuente": "extragamers",
+"titulo": "MARVEL Cosmic Invasion celebra su primer aniversario superando los 2 millones de jugadores y confirma novedades para 2027",
+"link": "https://www.extragamers.com.ar/2026/12/marvel-cosmic-invasion-primer-aniversario-2-millones-jugadores-novedades-2027.html",
+"fecha": "2026-12-02T11:12:04+00:00",
+"resumen": "MARVEL Cosmic Invasion celebra su primer aniversario superando los 2 millones de jugadores y confirma novedades para 2027 Los fanáticos de la acción arcade y los superhéroes tienen motivos de sobra para festejar. La desarrolladora Tribute Games (responsable de Scott Pilgrim EX y…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXJf-NbiZEHmbiqgN76hzG5Aukls7KOb1zxiw5s8uarLCVfzd4QdReSEpaXsVAPJBaari6D3-4cCmcI4guUlbhKSiAKubWUykRJXn6jhmaCil4RaqU0WnEU5ir4ITBJYl1dKQRU66v578KjNCZGkUX5GAe5ZWFrj-mPkT9Zc7WOHQieYZi-AEOTmKEgmSF/s72-c/keyart2.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Beat em up",
+"Consolas",
+"dotemu",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
+{
+"id": "90bdd6daed6a",
+"fuente": "extragamers",
+"titulo": "REDEMPTION: El juego argentino de terror psicológico con estética PSX ya salió en itch.io",
+"link": "https://www.extragamers.com.ar/2026/11/redemption-indigente-games-terror-psicologico-argentino-psx-itch-io.html",
+"fecha": "2026-12-01T10:19:39+00:00",
+"resumen": "REDEMPTION: El juego argentino de terror psicológico con estética PSX ya salió en itch.io La escena independiente nacional suma una nueva propuesta inquietante para los fanáticos del terror psicológico y la nostalgia retro. El equipo argentino Indigente Games —integrado por…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgOD80SqRXmHUap3zEcfxxNXUyf5oc4vqY7-DHfz1XE-7e3T7-R2fjrwOIthIJPg2J2MBU7AwUgclhNW9UsT4PelLW_Bm8MOQ3fXCJ6Fl0glrxkhPeLjd6XXpKhTq37k6hDK_CudT0ch0Pv9lNvcPa0cbVMEq7XHinlkkIn1A1HKKb78fiBGdnFII1rzyrv/s72-c/descarga.jfif",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"david",
+"game",
+"gamer",
+"gamers",
+"games"
+],
+"eventos": []
+},
+{
+"id": "181d403e1433",
+"fuente": "extragamers",
+"titulo": "PlayStation lanza sus Promociones Imperdibles en Argentina con descuentos de hasta 67% OFF en juegos físicos, DualSense y PSVR2",
+"link": "https://www.extragamers.com.ar/2026/11/playstation-promociones-imperdibles-argentina-descuentos-dualsense-juegos.html",
+"fecha": "2026-12-01T10:19:33+00:00",
+"resumen": "PlayStation lanza sus Promociones Imperdibles en Argentina con descuentos de hasta 67% OFF en juegos físicos, DualSense y PSVR2 De cara a las fiestas de fin de año, PlayStation anunció el inicio de su campaña Promociones Imperdibles en la Argentina, una iniciativa pensada para…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhIm9FsNtd8roEwXrMA8e496gUKML0ZXmUYWNPByuItLBqH59KRvknb1M4lsiR5TRdOw2fe5zp77FpMJo0iyiGLuKyepKWB__TtCAsI-I71WcANnKaxioh7S22EPofEyvttfL3Ao1p5C93wsHcfYNSB3wu5y75Mm1yVO1LOkqMR0vClpxPEZLBXnDOG4Cpy/s72-c/3.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Argentina",
+"Descuentos",
+"dualsense",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
+{
+"id": "8e8165218bfd",
+"fuente": "pressover",
+"titulo": "Valve canceló la Steam Next Fest de febrero de 2027",
+"link": "https://pressover.news/noticias/valve-cancelo-el-steam-next-fest-de-febrero-de-2027/",
+"fecha": "2026-11-30T22:51:36+00:00",
+"resumen": "La compañía anunció que se tomará los próximos meses para mejorar los procesos de revisión de videojuegos y los sistemas de visibilidad del festival. Un baldazo de agua fría para los desarrolladores independientes de todo el mundo. La entrada Valve canceló la Steam Next Fest de…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/Steam-Next-Fest-Cancelado-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"Destacadas",
+"featured",
+"News",
+"Steam",
+"Steam Next Fest"
+],
+"eventos": [
+"steam-nextfest-jun-2027"
+]
+},
+{
+"id": "6c1117eebf90",
+"fuente": "pressover",
+"titulo": "Moomin: Midsummer Madness, un point and click para toda la familia",
+"link": "https://pressover.news/analisis/moomin-midsummer-madness-un-point-and-click-para-toda-la-familia/",
+"fecha": "2026-11-30T14:35:39+00:00",
+"resumen": "Moomin: Midsummer Madness es el nuevo videojuego de la desarrolladora Crossbridge Game Studios, una adaptación de la entrega homónima de la saga de libros e historietas de la escritora y dibujante finlandesa Tove Jansson. Para la gente de latinoamérica no es una saga…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/ss_4e0cdeffef7077dc4e752c62a764a6806dc72dc3.1920x1080-1200.jpg",
+"autor": "Francisco Vonrov",
+"cats": [
+"Analisis",
+"Crossbridge Game Studios",
+"featured",
+"Moomin: Midsummer Madness",
+"News",
+"review"
+],
+"eventos": []
+},
+{
+"id": "a55d4bd220d9",
+"fuente": "extragamers",
+"titulo": "Mind the Clown: Reborn, la nueva versión del survival horror argentino, ya está disponible en Steam",
+"link": "https://www.extragamers.com.ar/2026/11/mind-the-clown-reborn-coast-city-games-survival-horror-argentino-steam.html",
+"fecha": "2026-11-30T11:28:09+00:00",
+"resumen": "Mind the Clown: Reborn, la nueva versión del survival horror argentino, ya está disponible en Steam El terror independiente hecho en nuestro país vuelve a encender las luces de la carpa con una propuesta renovada y cargada de tensión. El estudio argentino Coast City Games acaba…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj8ecJyqbwsuWkETkSu2XndN33x5PXH_T_Q2s7qIeechM8Ibh6Ie1IvdETQVF8vH_vYRWRCdRAWW2jRsHH6Y3-HZX79Zq1N7YoM5iyY42Izs8Mxs8FeHsAqPRmXsVKPzBjC0xTEB86FLKb4BG9K3QVol_lwoZqfK6CcmDLNwuMrLjfan1u0TJJ2zzq-T9F8/s72-c/store_capsule_main-DEMO.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"coast city games",
+"david",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
+{
+"id": "7bdeadb427d7",
+"fuente": "extragamers",
+"titulo": "Razer y OpTic Gaming celebran 20 años de esports con los audífonos edición limitada BlackShark V3 Pro",
+"link": "https://www.extragamers.com.ar/2026/11/razer-optic-gaming-20-aniversario-blackshark-v3-pro-edicion-limitada.html",
+"fecha": "2026-11-30T11:28:02+00:00",
+"resumen": "Razer y OpTic Gaming celebran 20 años de esports con los audífonos edición limitada BlackShark V3 Pro Dos de los nombres más emblemáticos en la historia de los deportes electrónicos vuelven a unir caminos para conmemorar un hito histórico. Razer , marca líder mundial en estilo…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEir-Flonsi3-I22oyh4Pf-8lnBoxDTdyAG5IVN8F1Ygn-C5N4jODNnr6jvgDUpN0Pb0xe7f8eiIvGp9ESmbEFZA_-szlxclAJuoqYn35dVPLZbzDSUcCAClsoWzRpwNN8AviG0qbj8HMRxscUic1btjnD6l7S2Rr50CNCsutpav2Edh24l8-2i9ea7HpofE/s72-c/1920x1080-KV.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Auriculares Gamer",
+"esports",
+"geek",
+"hardware",
+"OpTic Gaming",
+"Perifericos"
+],
+"eventos": []
+},
+{
+"id": "cf8a489eb865",
+"fuente": "extragamers",
+"titulo": "Thonet & Vander se suma al Black Shopping con 30% OFF y 12 cuotas sin interés en sus Sound Points",
+"link": "https://www.extragamers.com.ar/2026/11/thonet-vander-black-shopping-30-off-12-cuotas-sound-points.html",
+"fecha": "2026-11-28T11:16:08+00:00",
+"resumen": "Thonet & Vander se suma al Black Shopping con 30% OFF y 12 cuotas sin interés en sus Sound Points Para quienes están buscando renovar los parlantes de su setup gamer, sumar barras de sonido o mejorar la experiencia auditiva en casa, llegó una promoción destacada. En el marco del…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhb23FkP_XuALE-x_HhnLbDL91W33H2_MDxnz8Jnnr_mE17RETfkEcT8_e493d3k8peJXvE8zFtO09WWdh8A9PHlC8wwp9IkuPlyrFSyHF8vm3QAFOfaTK8c3f46i12iLvSll45rMx_cpnLTEQytQDliBzrWUaUXBaE9TUmhB7e5LpaJduY1acDvLHry8OP/s72-c/2.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Argentina",
+"audio",
+"Black Shopping",
+"Descuentos",
+"geek",
+"Parlantes"
+],
+"eventos": []
+},
+{
+"id": "f5759801c032",
+"fuente": "pressover",
+"titulo": "Goblins’ Healer y Blink and Die Replay: dos apuestas argentinas por la realidad virtual",
+"link": "https://pressover.news/newsletter/goblins-healer-y-blink-and-die-replay-dos-apuestas-argentinas-por-la-realidad-virtual/",
+"fecha": "2026-11-27T17:47:07+00:00",
+"resumen": "En un mercado abarrotado, la industria local busca su camino en el segmento VR. Además, repasamos las noticias de la semana y el contenido original de Press Over que no te podés perder. La entrada Goblins’ Healer y Blink and Die Replay: dos apuestas argentinas por la realidad…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/Barras-rítmicas-y-taberna-goblin-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Newsletter",
+"Blink and Die",
+"Blink and Die Replay",
+"Error 404",
+"featured",
+"Goblins Healer"
+],
+"eventos": []
+},
+{
+"id": "5246012e2bc6",
+"fuente": "pressover",
+"titulo": "Hollow Knight: Silksong confirmó fecha y Team Cherry debuta como publisher de tres videojuegos",
+"link": "https://pressover.news/noticias/hollow-knight-silksong-confirmo-fecha-y-team-cherry-debuta-como-publisher-de-tres-videojuegos/",
+"fecha": "2026-11-27T16:47:23+00:00",
+"resumen": "El estudio australiano presentó Team Cherry Presents, sello editorial con el que publicarán videojuegos independientes de terceros y sumó una nueva desarrolladora al equipo. La entrada Hollow Knight: Silksong confirmó fecha y Team Cherry debuta como publisher de tres videojuegos…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/Cuatro-mundos-en-una-cuadrícula-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"Blokkan: Secret of the Walking City",
+"featured",
+"News",
+"Radio Rain",
+"Sea of Sorrow"
+],
+"eventos": []
+},
+{
+"id": "ea5c1a030c53",
+"fuente": "extragamers",
+"titulo": "Service, please: El disparatado simulador de hotel argentino que ya se lanzó en Steam",
+"link": "https://www.extragamers.com.ar/2026/10/service-please-juego-argentino-simulador-hotel-steam.html",
+"fecha": "2026-11-27T10:28:26+00:00",
+"resumen": "Service, please: El disparatado simulador de hotel argentino que ya se lanzó en Steam El panorama del desarrollo nacional suma un nuevo y divertido lanzamiento en PC. Creado en solitario por Andrés Peralta bajo su sello Little Guy Studio , desde la pequeña localidad de Juan A.…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiM4MQpj-QZyZ4GR04b-x8I58NU9eLK4HEY_Ipw0amiSIGY8aE0gu4GqtxG8PUOiGW5z8kcAwXTZRu3DZp3nekBJpV5oJZuK2rhR89qSwQ2aiQsFRs0iRZD4E05hex-bkUo52nGWWPfymfG1s_z1i2iX_4_D7gsTPWvfe5CTvB8KGt-qvtpA-4K5otlWi2r/s72-c/service%20please.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"david",
+"game",
+"gamer",
+"gamers",
+"games"
+],
+"eventos": []
+},
+{
+"id": "4679ec285fd5",
+"fuente": "extragamers",
+"titulo": "Hiksemi amplía su línea gamer FUTURE en Argentina con el nuevo SSD FUTURE CORE Gen 5 de hasta 14.800 MB/s",
+"link": "https://www.extragamers.com.ar/2026/11/hiksemi-amplia-familia-future-argentina-ssd-core-gen-5.html",
+"fecha": "2026-11-27T10:28:08+00:00",
+"resumen": "Hiksemi amplía su línea gamer FUTURE en Argentina con el nuevo SSD FUTURE CORE Gen 5 de hasta 14.800 MB/s El ecosistema de hardware para PC gaming en nuestro país suma nuevas alternativas de alto rendimiento tanto para quienes buscan actualizar su equipo actual como para quienes…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhj6FdkzzuQSNmzLBMAadcU9QDtNlbbLxV5l6JOrAX_iKK8IVf33j2TxE6q6ett_N7VPLBg3SF6Efx5m15TO7ESyljaXfHetLfGVi1ZaDO609iy7JG4-OLChKNt7wP-hGTRaaC3RE5MO64jPFwq9r_QKPri6dAin6OGIREkNDsvV_jlxUW42SPTmtlVLOv2/s72-c/hiksemi.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Argentina",
+"FUTURE CORE Gen 5",
+"geek",
+"hardware",
+"Hiksemi",
+"Memoria RAM"
+],
+"eventos": []
+},
+{
+"id": "6f1adbef7f89",
+"fuente": "pressover",
+"titulo": "Volvy’s Adventure: Reslimed, el remaster de un juego que nunca existió",
+"link": "https://pressover.news/analisis/volvys-adventure-reslimed-el-remaster-de-un-juego-que-nunca-existio/",
+"fecha": "2026-11-26T20:30:44+00:00",
+"resumen": "¡POR FIN VOLVIÓ VOLVY! Y menos mal, porque qué GTA VI, qué Ocarina of Time. Llegó el remaster del remake original del juego del 93 que todos estábamos esperando con ansias: Volvy’s Adventure: Reslimed. Y Devolver no eligió cualquier fecha para lanzarlo: salió el 19 de noviembre,…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/Captura-de-pantalla-2026-11-26-a-las-5.29.25-p.-m-1200.jpg",
+"autor": "El Balbas",
+"cats": [
+"Analisis",
+"Devolver Digital",
+"featured",
+"News",
+"review",
+"Volvy’s Adventure: Reslimed"
+],
+"eventos": []
+},
+{
+"id": "cbcbf3a9fb8c",
+"fuente": "extragamers",
+"titulo": "HAUS: El survival horror argentino con estética a lo Tim Burton que ya podés sumar a Wishlist en Steam",
+"link": "https://www.extragamers.com.ar/2026/10/haus-juego-argentino-bloody-carnival-steam.html",
+"fecha": "2026-11-26T11:18:38+00:00",
+"resumen": "HAUS: El survival horror argentino con estética a lo Tim Burton que ya podés sumar a Wishlist en Steam El desarrollo de videojuegos de terror en Argentina sigue dando de qué hablar. El estudio nacional Bloody Carnival presentó oficialmente HAUS , una aterradora propuesta de…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhmfW6R3STGj4l8uf0LnwUoavKmqhuCGFmnEOBJBRf5i7rFKxW9Pb1pr-wfKTaAuvczvs6swxU3C8GSPBP019y_1tqjy_FSzQPY_F9WPxT9XgIOtY-IM0xWYVlYSzkBEMvu7wukeUUGPYQzoKwyX8_WM3OoO8ZXELSugNOD006W89TVWADltlsgAfRHQElq/s72-c/haus.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"Bloody Carnival",
+"david",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
+{
+"id": "d13691d3c78f",
+"fuente": "extragamers",
+"titulo": "PlayStation Plus anuncia los juegos gratis de diciembre: Tony Hawk’s Pro Skater 3+4, Dragon Ball Xenoverse 2 y Amnesia: The Bunker",
+"link": "https://www.extragamers.com.ar/2026/11/juegos-playstation-plus-diciembre-tony-hawk-3-4-dragon-ball-xenoverse-2-amnesia.html",
+"fecha": "2026-11-26T11:18:10+00:00",
+"resumen": "PlayStation Plus anuncia los juegos gratis de diciembre: Tony Hawk’s Pro Skater 3+4, Dragon Ball Xenoverse 2 y Amnesia: The Bunker Sony dio a conocer la alineación oficial de videojuegos mensuales que recibirán todos los suscriptores de PlayStation Plus durante el mes de…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEioLGtlXbDWZDLSG3zuanP83CC1UPIAuGknTxYgX-OAHtl9rURKq35Y1yQXThAxtlqL6ZmW-r4k41EaQGMPzBAdFK8-iOrFJJBF2C1ICb8uMEGIDmaXiYWgeeLkjFpU0JbIDgnyLFH4ZimsXMF77MwN9GoR656u5XCdaSWX0ya0IUOfFTvmK889I0gm_ENH/s72-c/7.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Amnesia The Bunker",
+"Dragon Ball Xenoverse 2",
+"game",
+"gamer",
+"gamers",
+"games"
+],
+"eventos": []
+},
+{
+"id": "22a442488c9b",
+"fuente": "pressover",
+"titulo": "Tenebris Somnia arrasó en los Horror Game Awards 2026",
+"link": "https://pressover.news/noticias/tenebris-somnia-arraso-en-los-horror-game-awards-2026-de-londres/",
+"fecha": "2026-11-25T14:56:49+00:00",
+"resumen": "El videojuego argentino se llevó tres estatuillas importantísimas en la quinta edición de los premios británicos dedicados al género de terror. La entrada Tenebris Somnia arrasó en los Horror Game Awards 2026 se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/ss_a29c602ee6e8950364bcc15b75544b4d1ee2462f.1920x1080-1-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"Andrés Borghi",
+"featured",
+"New Blood",
+"News",
+"saibot studios"
+],
+"eventos": [
+"tga-2026"
+]
+},
+{
+"id": "3f14ffb64276",
+"fuente": "extragamers",
+"titulo": "Market Fit: El juego argentino de estrategia económica y manipulación de mercado ya tiene demo en Steam",
+"link": "https://www.extragamers.com.ar/2026/11/market-fit-boby-studios-estrategia-economica-argentino-steam.html",
+"fecha": "2026-11-25T10:59:10+00:00",
+"resumen": "Market Fit: El juego argentino de estrategia económica y manipulación de mercado ya tiene demo en Steam Dirigir una compañía bajo presión, manipular las tendencias del mercado y decidir cuánto dinero va para la empresa y cuánto para tu propio bolsillo es el eje de la nueva…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjfAXDTnZMEGiBwpZsuRHvRDOw4jZZbEFIszWgXPOf_CLlabLsZ5zEm9DyJW99HbG-aHzjaspdqErMo2lTRmcTsS6QXsN4F4Zst7OR4m_lz56CqBZTBJQaMjymlLbuPRQoVteinxb1NjYdlPxTihJVd4ZOJGXSpH7F_fyeQv4CZVDZHcUKeH1tCbWgbeJX5/s72-c/w=2000.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"boby studios",
+"david",
+"demo",
+"Estrategia",
+"game"
+],
+"eventos": []
+},
+{
+"id": "b54994e67442",
+"fuente": "pressover",
+"titulo": "Videojuegos nominados al LAGS Awards 2026",
+"link": "https://pressover.news/noticias/videojuegos-nominados-al-lags-awards-2026/",
+"fecha": "2026-11-24T15:29:38+00:00",
+"resumen": "Go Slimey Go! y Tenebris Somnia consiguieron seis nominaciones en la primera edición de los premios LAGS, pensados para premiar al Mejor Videojuego Latinoamericano del Año. La entrada Videojuegos nominados al LAGS Awards 2026 se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/Trofeo-dorado-píxeles-y-sombras-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"Destacadas",
+"featured",
+"LAGS Awards",
+"LAGS Awards 2026",
+"Latin American Games Showcase"
+],
+"eventos": [
+"lags-2026"
+]
+},
+{
+"id": "1507a61d695b",
+"fuente": "pressover",
+"titulo": "Storyteller Special Edition, la mejor excusa para volver a un juego único en su tipo",
+"link": "https://pressover.news/analisis/storyteller-special-edition-la-mejor-excusa-para-volver-a-un-juego-unico-en-su-tipo/",
+"fecha": "2026-11-24T14:00:28+00:00",
+"resumen": "El videojuego argentino, lanzado originalmente en PC, Switch y Netflix en 2023, vuelve con una edición definitiva que redefine toda la obra, la amplía de forma impresionante y es gratuita para quienes tenían la versión original. La entrada Storyteller Special Edition, la mejor…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/Captura-de-pantalla-2026-11-24-a-las-10.54.24-a.-m-1200.jpg",
+"autor": "Francisco Vonrov",
+"cats": [
+"Analisis",
+"Destacadas",
+"featured",
+"News",
+"review",
+"storyteller"
+],
+"eventos": []
+},
+{
+"id": "f5e034bb9922",
+"fuente": "pressover",
+"titulo": "Los videojuegos retro que han Inspirado tragamonedas online",
+"link": "https://pressover.news/articulos/los-videojuegos-retro-que-han-inspirado-tragamonedas-online/",
+"fecha": "2026-11-22T10:30:00+00:00",
+"resumen": "Si tienes más de treinta años, seguramente recuerdas el sonido de una máquina recreativa en el bar de la esquina, con monedas en la mano y el corazón a mil. Esa nostalgia ya ha encontrado un nuevo hogar en los casinos online, donde los diseñadores de tragaperras miran al pasado…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/De-Arcade-Retro-a-Slots-Neon-1200.jpg",
+"autor": "Press Over",
+"cats": [
+"Articulos",
+"Publinota"
+],
+"eventos": []
+},
+{
+"id": "02bca2edaf9e",
+"fuente": "pressover",
+"titulo": "La fiebre de GTA VI en números",
+"link": "https://pressover.news/newsletter/la-fiebre-de-gta-vi-en-numeros/",
+"fecha": "2026-11-20T19:01:31+00:00",
+"resumen": "GTA VI salió ayer en PlayStation 5 y Xbox Series y no solo rompe records de recaudación, sino que también está en boca de todo el mundo. Repaso de lo que está pasando y otras noticias. La entrada La fiebre de GTA VI en números se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/Vice_City_07-scaled-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Newsletter",
+"Destacadas",
+"featured",
+"GTA VI",
+"News",
+"storyteller"
+],
+"eventos": []
+},
+{
+"id": "74be39b2aee5",
+"fuente": "pressover",
+"titulo": "The Game Awards 2026: GTA VI y los nominados argentinos",
+"link": "https://pressover.news/noticias/the-game-awards-2026-gta-vi-y-los-nominados-argentinos/",
+"fecha": "2026-11-18T15:19:48+00:00",
+"resumen": "La ceremonia que transmitiremos con público el próximo 10 de diciembre tendrá a dos representantes argentinos: el director de Orbitals y el músico de Denshattack. La entrada The Game Awards 2026: GTA VI y los nominados argentinos se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/Captura-de-pantalla-2026-11-18-a-las-12.18.47-p.-m-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"featured",
+"News",
+"The Game Awards",
+"The Game Awards 2026"
+],
+"eventos": [
+"tga-2026"
+]
+},
+{
+"id": "d920b8a53585",
+"fuente": "pressover",
+"titulo": "La Ciudad de Buenos Aires ofrece hasta $600 millones de pesos para desarrollar un videojuego",
+"link": "https://pressover.news/noticias/la-ciudad-de-buenos-aires-ofrece-hasta-600-millones-de-pesos-para-desarrollar-un-videojuego/",
+"fecha": "2026-11-17T15:06:32+00:00",
+"resumen": "BA Desarrolla Videojuegos abrió su segunda convocatoria con cuatro líneas de financiamiento para desarrolladores independientes, equipos y empresas de la Ciudad. Hay tiempo para postularse hasta el miércoles 25 de noviembre a las 16 horas. La entrada La Ciudad de Buenos Aires…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/11/EVA-2026-DIA-3-055-scaled-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"BA Desarrolla Videojuegos",
+"Ciudad de Buenos Aires",
+"Destacadas",
+"featured",
+"News"
+],
+"eventos": []
+}
+]
+}
