@@ -215,13 +215,26 @@ def main():
                 nuevas += 1
             por_id[nid] = nota
             n_fuente += 1
+        fechas = sorted((fecha_de(e) for e in f.entries), reverse=True)
         estado[fid] = {"ok": True, "feed": feed_url, "notas": n_fuente,
+                       "mas_nueva": fechas[0] if fechas else "", "mas_vieja": fechas[-1] if fechas else "",
                        "revisado": datetime.now(timezone.utc).isoformat()}
         print(f"✓ {fu['nombre']}: {n_fuente} notas en el feed")
 
     # recortar por antigüedad y cantidad
     limite = (datetime.now(timezone.utc) - timedelta(days=DIAS_GUARDADOS)).isoformat()
+    # siempre se guardan las 15 más nuevas de cada portal, aunque sean viejas
+    # (portales que publican poco por feed, como los de reviews y podcasts)
+    por_fuente = {}
+    for n in sorted(por_id.values(), key=lambda n: n.get("fecha", ""), reverse=True):
+        por_fuente.setdefault(n["fuente"], []).append(n)
     items = [n for n in por_id.values() if n.get("fecha", "") >= limite]
+    ids = {n["id"] for n in items}
+    for lista in por_fuente.values():
+        for n in lista[:15]:
+            if n["id"] not in ids:
+                items.append(n)
+                ids.add(n["id"])
     items.sort(key=lambda n: n.get("fecha", ""), reverse=True)
     items = items[:MAX_NOTAS]
 
