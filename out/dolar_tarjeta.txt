@@ -1,0 +1,8 @@
+{
+  "moneda": "USD",
+  "casa": "tarjeta",
+  "nombre": "Tarjeta",
+  "compra": 2086.5,
+  "venta": 2151.5,
+  "fechaActualizacion": "2026-12-10T18:55:00.000Z"
+}

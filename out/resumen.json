@@ -1,0 +1,155 @@
+{
+ "blog_latam": {
+  "status": 200,
+  "largo": 394645,
+  "titulos": [
+   "PlayStation.Blog LATAM",
+   "PlayStation.Blog LATAM",
+   "Catálogo de juegos de PlayStation Plus para diciembre: Astro Bot, Mass Effect Legendary Edition, Dynasty Warriors Origins y más",
+   "close",
+   "close",
+   "close",
+   "close",
+   "close",
+   "close",
+   "close",
+   "close",
+   "close",
+   "La actualización Spec IV (Parte 2) de Gran Turismo 7 se lanza hoy",
+   "",
+   "close",
+   "close",
+   "close",
+   "close",
+   "close",
+   "close",
+   "close",
+   "close",
+   "",
+   "close",
+   "close"
+  ]
+ },
+ "blog_en": {
+  "status": 200,
+  "largo": 464238,
+  "titulos": [
+   "PlayStation.Blog",
+   "PlayStation.Blog",
+   "The Game Awards 2026 highlights: 27 games coming to PlayStation",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "close",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "store_busca": {
+  "status": 200,
+  "largo": 80699,
+  "precios": [],
+  "nombres": [
+   "@sie-private/web-commerce-anywhere",
+   "embeddedcart",
+   "Más reciente",
+   "Colecciones",
+   "Ofertas",
+   "Suscripciones",
+   "Explorar",
+   "Más reciente",
+   "Colecciones",
+   "Ofertas",
+   "Suscripciones",
+   "Explorar",
+   "Global Web Store",
+   "@sie-ppr-web-store/app"
+  ],
+  "categorias": [],
+  "scripts_json": 5
+ },
+ "store_deals": {
+  "status": 200,
+  "largo": 71764,
+  "precios": [],
+  "nombres": [
+   "@sie-private/web-commerce-anywhere",
+   "embeddedcart",
+   "Más reciente",
+   "Colecciones",
+   "Ofertas",
+   "Suscripciones",
+   "Explorar",
+   "Ofertas",
+   "Más reciente",
+   "Colecciones",
+   "Ofertas",
+   "Suscripciones",
+   "Explorar",
+   "Global Web Store",
+   "@sie-ppr-web-store/app"
+  ],
+  "categorias": [],
+  "scripts_json": 5
+ },
+ "store_browse": {
+  "status": 200,
+  "largo": 71770,
+  "precios": [],
+  "nombres": [
+   "@sie-private/web-commerce-anywhere",
+   "embeddedcart",
+   "Más reciente",
+   "Colecciones",
+   "Ofertas",
+   "Suscripciones",
+   "Explorar",
+   "Explorar",
+   "Más reciente",
+   "Colecciones",
+   "Ofertas",
+   "Suscripciones",
+   "Explorar",
+   "Global Web Store",
+   "@sie-ppr-web-store/app"
+  ],
+  "categorias": [],
+  "scripts_json": 5
+ },
+ "dolar_oficial": {
+  "status": 200,
+  "largo": 152,
+  "texto": "{\n  \"moneda\": \"USD\",\n  \"casa\": \"oficial\",\n  \"nombre\": \"Oficial\",\n  \"compra\": 1605,\n  \"venta\": 1655,\n  \"fechaActualizacion\": \"2026-12-10T18:55:00.000Z\"\n}"
+ },
+ "dolar_tarjeta": {
+  "status": 200,
+  "largo": 156,
+  "texto": "{\n  \"moneda\": \"USD\",\n  \"casa\": \"tarjeta\",\n  \"nombre\": \"Tarjeta\",\n  \"compra\": 2086.5,\n  \"venta\": 2151.5,\n  \"fechaActualizacion\": \"2026-12-10T18:55:00.000Z\"\n}"
+ },
+ "psprices": {
+  "status": "HTTP Error 403: Forbidden",
+  "largo": 0,
+  "muestra": ""
+ },
+ "platprices": {
+  "status": "HTTP Error 403: Forbidden",
+  "largo": 0,
+  "muestra": ""
+ }
+}
