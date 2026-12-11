@@ -144,7 +144,7 @@ table.gan td:first-child{color:var(--sub);width:46%}
 
 <script>
 'use strict';
-const VER = '1.2';
+const VER = '1.3';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -543,6 +543,7 @@ function vBiblioteca(){
       <div class="tarj stat"><b>${horas||'–'}</b><span>horas</span></div>
     </div>
     <div class="fila" style="margin-bottom:12px"><button class="btn" id="azar" style="flex:1">🎲 ¿Qué juego ahora?</button><button class="btn" id="wrap" style="flex:1">${estacion(new Date()).emoji} Mi ${estacion(new Date()).nombre.toLowerCase()} gamer</button></div>
+    ${J.filter(j=>j.duelos&&(j.duelos.g+j.duelos.e+j.duelos.p)).map(j=>`<div class="tarj ev" data-jp="${j.id}"><div class="ico">⚔️</div><div class="info"><b>${esc(j.titulo)} · vs ${esc(j.duelos.rival)}</b><div class="meta">Gané <b style="color:var(--neon2)">${j.duelos.g}</b> · Empates ${j.duelos.e} · Perdí <b style="color:var(--rojo)">${j.duelos.p}</b></div></div><div class="falta" style="font-size:13px">＋<small>sumar</small></div></div>`).join('')}
     ${J.filter(j=>j.estado==='pausado'&&j.donde).length?`<div class="subt" style="margin-top:4px">⏸ Seguí donde lo dejaste</div>${J.filter(j=>j.estado==='pausado'&&j.donde).map(j=>{const g=guiaDe(j.titulo);const et=g&&g.etapas?g.etapas.find(e=>e.id===j.donde.etapa):null;
       return `<div class="tarj ev" data-jp="${j.id}"><div class="ico" style="background:${colorDe(j.titulo)}">⏸</div><div class="info"><b>${esc(j.titulo)}</b><div class="meta">${esc(et?et.nombre:'')}${j.donde.mision?' · '+esc(j.donde.mision):''}</div></div><div class="falta" style="font-size:13px">ver<small>recap</small></div></div>`}).join('')}`:''}
     <div class="chips">${[['todos','Todos'],['fav','❤️ Favoritos'],...Object.entries(ESTADOS)].map(([k,t])=>`<button class="chip ${estadoV.bibEstado===k?'on':''}" data-be="${k}">${t}</button>`).join('')}</div>
@@ -598,6 +599,59 @@ function recap(g,donde){
     <ul style="margin:0;padding-left:20px">${act.consejos.map(c=>`<li style="margin:5px 0">${esc(c)}</li>`).join('')}</ul>
   </div>`;
 }
+
+/* ⚔️ Mano a mano (ej. FC 26 contra Ulises) */
+const RES={g:{t:'Gané',c:'var(--neon2)',e:'✅'},e:{t:'Empate',c:'#9aa1c8',e:'🤝'},p:{t:'Perdí',c:'var(--rojo)',e:'❌'}};
+function datosDuelo(du){
+  const L=du.log||[];
+  const ult=L.slice(-10);
+  let racha='',n=0;for(let i=L.length-1;i>=0;i--){if(!racha)racha=L[i].r;if(L[i].r===racha)n++;else break}
+  const hoy=hoyStr();const deHoy=L.filter(x=>{const d=new Date(x.t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')===hoy});
+  const cuenta=a=>({g:a.filter(x=>x.r==='g').length,e:a.filter(x=>x.r==='e').length,p:a.filter(x=>x.r==='p').length});
+  // por día
+  const dias={};L.forEach(x=>{const d=new Date(x.t).toLocaleDateString('es-AR');(dias[d]=dias[d]||[]).push(x)});
+  return {total:du.g+du.e+du.p,ult,racha,n,hoy:cuenta(deHoy),dias:Object.entries(dias).reverse().slice(0,8).map(([d,a])=>[d,cuenta(a)])};
+}
+function duelo(j,g){
+  const esFC=g&&g.id==='fc26';
+  if(!j.duelos&&!esFC)return `<div class="fila" style="margin-bottom:6px"><button class="btn chico" id="duNuevo">⚔️ Llevar mano a mano contra alguien</button></div>`;
+  const du=j.duelos||{rival:'Ulises',g:0,e:0,p:0,log:[]};
+  const x=datosDuelo(du);
+  const pct=x.total?Math.round(du.g*100/x.total):0;
+  const lider=du.g>du.p?'Vas ganando vos 😎':du.p>du.g?`Va ganando ${esc(du.rival)} 😤`:'Están parejos';
+  const caja=(k,lab,col)=>`<div class="tarj" style="padding:10px 4px;text-align:center;border-color:${col}55">
+      <div class="meta" style="font-weight:700;color:${col}">${lab}</div>
+      <div style="font-size:38px;font-weight:900;line-height:1.1;margin:4px 0">${du[k]}</div>
+      <div class="fila" style="justify-content:center;gap:6px;flex-wrap:nowrap">
+        <button class="btn chico" data-du="${k}" data-d="-1" style="min-width:44px;font-size:20px;padding:4px 0" aria-label="restar">−</button>
+        <button class="btn chico" data-du="${k}" data-d="1" style="min-width:44px;font-size:20px;padding:4px 0;background:${col};border-color:${col};color:#0b0d17" aria-label="sumar">+</button>
+      </div></div>`;
+  return `<div class="subt">⚔️ Mano a mano ${esFC?'⚽':''}</div>
+    <div class="tarj" style="padding:12px;margin-bottom:10px">
+      <div class="fila" style="justify-content:space-between;margin-bottom:10px"><div><b style="font-size:17px">Yo vs ${esc(du.rival)}</b><div class="meta">${x.total} partido${x.total===1?'':'s'} · ${lider}</div></div>
+        <button class="btn chico" id="duRival">✏️ Rival</button></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${caja('g','GANÉ','var(--neon2)')}${caja('e','EMPATE','#9aa1c8')}${caja('p','PERDÍ','var(--rojo)')}</div>
+      ${x.total?`<div style="display:flex;height:8px;border-radius:6px;overflow:hidden;margin:12px 0 4px"><div style="width:${du.g*100/x.total}%;background:var(--neon2)"></div><div style="width:${du.e*100/x.total}%;background:#9aa1c8"></div><div style="width:${du.p*100/x.total}%;background:var(--rojo)"></div></div>
+        <div class="meta">Ganás el ${pct}% · ${x.racha&&x.n>1?`racha: ${x.n} ${x.racha==='g'?'victorias seguidas 🔥':x.racha==='p'?'derrotas seguidas 🥶':'empates seguidos'}`:''}</div>`:'<p class="meta">Tocá + después de cada partido.</p>'}
+      ${x.ult.length?`<div class="meta" style="margin-top:8px">Últimos: ${x.ult.map(u=>RES[u.r].e).join(' ')}</div>`:''}
+      ${x.hoy.g+x.hoy.e+x.hoy.p?`<div class="meta" style="margin-top:4px">Hoy: ${x.hoy.g} ganado${x.hoy.g===1?'':'s'} · ${x.hoy.e} empate${x.hoy.e===1?'':'s'} · ${x.hoy.p} perdido${x.hoy.p===1?'':'s'}</div>`:''}
+      ${x.dias.length>1?`<details style="margin-top:8px"><summary class="meta" style="cursor:pointer">📅 Por día</summary>${x.dias.map(([d,c])=>`<div class="meta" style="margin:3px 0">${d}: <b style="color:var(--neon2)">${c.g}</b> · ${c.e} · <b style="color:var(--rojo)">${c.p}</b></div>`).join('')}</details>`:''}
+    </div>`;
+}
+function enlazarDuelo(j){
+  const nu=$('#duNuevo');
+  if(nu)nu.onclick=()=>{const r=prompt('¿Contra quién?','Ulises');if(!r)return;j.duelos={rival:r.trim(),g:0,e:0,p:0,log:[]};guardar();reabriendo=true;try{abrirJuego(j.id)}finally{reabriendo=false}};
+  const rv=$('#duRival');
+  if(rv)rv.onclick=()=>{const du=j.duelos||{rival:'Ulises',g:0,e:0,p:0,log:[]};const r=prompt('Nombre del rival',du.rival);if(!r)return;du.rival=r.trim();j.duelos=du;guardar();reabriendo=true;try{abrirJuego(j.id)}finally{reabriendo=false}};
+  $('#pagCont').querySelectorAll('[data-du]').forEach(b=>b.onclick=()=>{
+    const du=j.duelos=j.duelos||{rival:'Ulises',g:0,e:0,p:0,log:[]};du.log=du.log||[];
+    const k=b.dataset.du,d=Number(b.dataset.d);
+    if(d>0){du[k]++;du.log.push({t:Date.now(),r:k});registrar('duelo',{juego:j.id,titulo:j.titulo,r:k,rival:du.rival});if(navigator.vibrate)navigator.vibrate(30);toast(RES[k].e+' '+RES[k].t+' · '+du.g+'-'+du.e+'-'+du.p)}
+    else{if(du[k]<=0)return;du[k]--;for(let i=du.log.length-1;i>=0;i--)if(du.log[i].r===k){du.log.splice(i,1);break}
+      for(let i=D.historial.length-1;i>=0;i--){const h=D.historial[i];if(h.tipo==='duelo'&&h.juego===j.id&&h.r===k){D.historial.splice(i,1);break}}toast('Corregido')}
+    guardar();const y=$('#pag').scrollTop;reabriendo=true;try{abrirJuego(j.id)}finally{reabriendo=false}$('#pag').scrollTop=y;
+  });
+}
 function abrirJuego(id,foco){
   const j=D.juegos.find(x=>x.id===id);if(!j)return;
   const c=consola(j.consola), g=guiaDe(j.titulo), q=encodeURIComponent(j.titulo);
@@ -628,6 +682,7 @@ function abrirJuego(id,foco){
       ${j.sale?`<div class="meta" style="margin-top:4px">🚀 Sale el ${j.sale.split('-').reverse().join('/')} · aparece en Eventos</div>`:''}
       <div class="fila" style="margin-top:8px"><a class="btn chico" href="${linkStore(j.titulo)}" target="_blank" rel="noopener">🛒 Ver en la PS Store</a></div>
     </div>`:''}
+    ${j.estado==='deseo'?'':duelo(j,g)}
     ${j.estado==='deseo'?'':`<div class="subt" id="jDonde">📍 Dónde lo dejé</div>
     <div class="tarj form" style="padding:12px;${foco?'border-color:var(--neon);box-shadow:0 0 0 2px var(--neon)':''}">
       ${g&&g.etapas?`<label style="margin-top:0">Capítulo / parte</label><select id="dEt"><option value="">Elegí…</option>${g.etapas.map(e=>`<option value="${e.id}" ${d.etapa===e.id?'selected':''}>${esc(e.nombre)}</option>`).join('')}</select>
@@ -663,6 +718,7 @@ function abrirJuego(id,foco){
   const cambiar=(a,msg)=>{registrar('estado',{juego:j.id,titulo:j.titulo,de:j.estado,a});j.estado=a;guardar();reabriendo=true;try{abrirJuego(id,a==='pausado')}finally{reabriendo=false}toast(msg)};
   const pz=$('#jPausa');if(pz)pz.onclick=()=>cambiar('pausado','En pausa. Marcá dónde lo dejaste 👇');
   const rt=$('#jRetomar');if(rt)rt.onclick=()=>cambiar('jugando','¡A jugar! 🎮');
+  enlazarDuelo(j);
   if($('#dOk'))$('#dOk').onclick=()=>{
     const et=$('#dEt')?$('#dEt').value:'';const mi=$('#dMi').value.trim();
     if(!et&&!mi){toast('Elegí dónde quedaste');return}
@@ -786,7 +842,7 @@ function abrirWrapped(desde){
       ${x.top?`<div class="goty" style="background:radial-gradient(circle at 20% 0%,#3a2a6b,#1b1630 70%);border-color:#5a4ab0"><small style="color:#c9bcff">🎮 TU JUEGO DE LA ESTACIÓN</small><b>${esc(x.top.titulo)}</b>${x.top.horas?`<div class="meta">${x.top.horas} h cargadas</div>`:''}</div>`:''}
       <div class="stats" style="grid-template-columns:repeat(3,1fr)">
         ${tarjeta(x.juegos,'juegos tocados')}${tarjeta(x.terminados.length,'terminados')}${tarjeta(x.horas||'–','horas')}
-        ${tarjeta(x.capitulos,'capítulos marcados')}${tarjeta(x.eventos.length,'eventos vistos')}${tarjeta(x.leidas,'noticias leídas')}
+        ${tarjeta(x.H.filter(h=>h.tipo==='duelo'&&h.r==='g').length+'-'+x.H.filter(h=>h.tipo==='duelo'&&h.r==='p').length,'mano a mano (G-P)')}${tarjeta(x.capitulos,'capítulos marcados')}${tarjeta(x.eventos.length,'eventos vistos')}${tarjeta(x.leidas,'noticias leídas')}
       </div>
       ${x.terminados.length?`<div class="subt">🏁 Terminaste</div>${x.terminados.map(t=>`<div class="tarj anun"><b>${esc(t)}</b></div>`).join('')}`:''}
       ${x.mejor?`<div class="subt">⭐ Mejor nota que pusiste</div><div class="tarj anun"><b>${esc(x.mejor.titulo)}</b><span style="color:var(--oro);font-weight:800">${x.mejor.nota}/10</span></div>`:''}
