@@ -1,6 +1,73 @@
 {
- "actualizado": "2026-12-11",
+ "actualizado": "2026-12-12T17:46:28.992417+00:00",
  "posts": [
-  {"tipo":"mensual","titulo":"PS Plus Essential de diciembre: Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 y Amnesia: The Bunker","link":"https://www.vidaextra.com/ps5/playstation-plus-confirmados-juegos-gratis-diciembre-2026-para-ps5-ps4","fecha":"2026-11-26T12:00:00+00:00","resumen":"Para agregar a tu biblioteca del 1 de diciembre a principios de enero (cargado a mano).","imagen":"","juegos":[{"nombre":"Tony Hawk's Pro Skater 3+4","plataformas":"PS4, PS5"},{"nombre":"Dragon Ball Xenoverse 2","plataformas":""},{"nombre":"Amnesia: The Bunker","plataformas":""}]}
+  {
+   "tipo": "catalogo",
+   "titulo": "Catálogo de juegos de PlayStation Plus para diciembre: Astro Bot, Mass Effect Legendary Edition, Dynasty Warriors Origins y más",
+   "link": "https://blog.latam.playstation.com/2026/12/09/catalogo-de-juegos-de-playstation-plus-para-diciembre-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-y-mas/",
+   "fecha": "2026-12-09T16:31:37+00:00",
+   "resumen": "Este mes, explora un sinfín de planetas memorables en busca de la tripulación desaparecida de Astro en Astro Bot, determina el desenlace de cada misión, relación y batalla, e incluso el destino de la propia galaxia en Mass Effect Legendary Edition, o vive la emoción de los combates de 1 contra 1000 al enfrentarte al avance de enormes ejércitos en Dynasty Warriors: Origins. Todos estos títulos y…",
+   "imagen": "https://blog.latam.playstation.com/tachyon/sites/3/2026/12/a771645af1b8d2924112ff3da17cf4fb54118d69.jpg",
+   "juegos": [
+    {
+     "nombre": "Astro Bot",
+     "plataformas": "PS5"
+    },
+    {
+     "nombre": "Mass Effect Legendary Edition",
+     "plataformas": "PS4"
+    },
+    {
+     "nombre": "Dynasty Warriors: Origins",
+     "plataformas": "PS5"
+    },
+    {
+     "nombre": "LEGO Party!",
+     "plataformas": "PS5, PS4"
+    },
+    {
+     "nombre": "Marvel Cosmic Invasion",
+     "plataformas": "PS5, PS4"
+    },
+    {
+     "nombre": "The Alters",
+     "plataformas": "PS5"
+    },
+    {
+     "nombre": "Tales of the Shire: A The Lord of The Ring Game",
+     "plataformas": "PS5"
+    },
+    {
+     "nombre": "Ratchet & Clank",
+     "plataformas": "PS5, PS4"
+    },
+    {
+     "nombre": "Tetris Forever",
+     "plataformas": "PS5, PS4"
+    }
+   ]
+  },
+  {
+   "tipo": "mensual",
+   "titulo": "PS Plus Essential de diciembre: Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 y Amnesia: The Bunker",
+   "link": "https://www.vidaextra.com/ps5/playstation-plus-confirmados-juegos-gratis-diciembre-2026-para-ps5-ps4",
+   "fecha": "2026-11-26T12:00:00+00:00",
+   "resumen": "Para agregar a tu biblioteca del 1 de diciembre a principios de enero (cargado a mano).",
+   "imagen": "",
+   "juegos": [
+    {
+     "nombre": "Tony Hawk's Pro Skater 3+4",
+     "plataformas": "PS4, PS5"
+    },
+    {
+     "nombre": "Dragon Ball Xenoverse 2",
+     "plataformas": ""
+    },
+    {
+     "nombre": "Amnesia: The Bunker",
+     "plataformas": ""
+    }
+   ]
+  }
  ]
 }

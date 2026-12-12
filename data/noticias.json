@@ -1,26 +1,110 @@
 {
-"actualizado": "2026-12-11T10:14:17.349160+00:00",
+"actualizado": "2026-12-12T17:46:28.729179+00:00",
 "fuentes": {
 "ngp": {
 "ok": true,
 "feed": "https://ngpmedia.com/feed/",
 "notas": 10,
-"revisado": "2026-12-11T10:13:41.892474+00:00"
+"mas_nueva": "2026-10-20T22:25:25+00:00",
+"mas_vieja": "2026-04-06T19:55:57+00:00",
+"revisado": "2026-12-12T17:46:19.675890+00:00"
 },
 "pressover": {
 "ok": true,
 "feed": "https://pressover.news/feed/",
 "notas": 20,
-"revisado": "2026-12-11T10:13:42.589877+00:00"
+"mas_nueva": "2026-12-11T18:20:09+00:00",
+"mas_vieja": "2026-11-18T15:19:48+00:00",
+"revisado": "2026-12-12T17:46:21.517055+00:00"
 },
 "extragamers": {
 "ok": true,
 "feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
 "notas": 25,
-"revisado": "2026-12-11T10:13:43.897387+00:00"
+"mas_nueva": "2026-12-12T11:52:49+00:00",
+"mas_vieja": "2026-11-27T10:28:08+00:00",
+"revisado": "2026-12-12T17:46:22.397332+00:00"
 }
 },
 "items": [
+{
+"id": "f06e97b6b8cb",
+"fuente": "extragamers",
+"titulo": "Invincible VS estrena su Temporada 3 con la llegada de Agent Spider, el modo Desafíos Del Angstrom y la Omni Edition",
+"link": "https://www.extragamers.com.ar/2026/12/invincible-vs-temporada-3-agent-spider-desafios-del-angstrom-omni-edition.html",
+"fecha": "2026-12-12T11:52:49+00:00",
+"resumen": "Invincible VS estrena su Temporada 3 con la llegada de Agent Spider, el modo Desafíos Del Angstrom y la Omni Edition Los combates por equipos de tres contra tres suman a uno de los héroes más carismáticos del multiverso. Quarter Up , el estudio interno de desarrollo de…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjp8pxF7qa04VSsv-dTzO0aXmjQ_uGUSuyoY_bPaCzg6kLFEABrEXW504xIdk7piFiIU750JK984jEdjcAGR5qVExXqCvstFK7XlNPScxO6JlHO8WYIsGljQFuvlRDGBaMdaamS-U4WomBaSBZAtD4Val5PXyopWQsPxSXVMzT023k4SnlwM6Wi7Nm8hROq/s72-c/3dcbc90e-7f9d-fc72-87a1-272877141158.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Agent Spider",
+"game",
+"gamer",
+"gamers",
+"games",
+"gaming"
+],
+"eventos": []
+},
+{
+"id": "179cc59009bf",
+"fuente": "pressover",
+"titulo": "GTA VI es el GOTY 2026 y el argentino Marcos Ramos ganó por Orbitals",
+"link": "https://pressover.news/newsletter/gta-vi-es-el-goty-2026-y-el-argentino-marcos-ramos-gano-por-orbitals/",
+"fecha": "2026-12-11T18:20:09+00:00",
+"resumen": "El juego de Rockstar no dejó lugar a sorpresas, el creador de Big Walk pidió por Palestina y, además de Marcos Ramos, otros argentinos dijeron presente en The Game Awards 2026. La entrada GTA VI es el GOTY 2026 y el argentino Marcos Ramos ganó por Orbitals se publicó primero en…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/Marcos-Ramos-con-GTA-VI-y-Orbitals-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Newsletter",
+"featured",
+"GTA VI",
+"News",
+"Orbitals",
+"The Game Awards"
+],
+"eventos": [
+"tga-2026"
+]
+},
+{
+"id": "714857958da0",
+"fuente": "extragamers",
+"titulo": "Milanesería 2099: El DLC futurista y clandestino del juego argentino Milanesería ya está disponible en Steam",
+"link": "https://www.extragamers.com.ar/2026/12/milaneseria-2099-dlc-milanesa-studios-videojuego-argentino-steam.html",
+"fecha": "2026-12-11T10:17:41+00:00",
+"resumen": "Milanesería 2099: El DLC futurista y clandestino del juego argentino Milanesería ya está disponible en Steam La gastronomía nacional se mete de lleno en una distopía cyberpunk con mucho humor argento. El estudio independiente argentino Milanesa Studios —creadores del recordado…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi9IuXieIbHq_XezBlHGKAiTI3o922aIY9jdKvXr9BOzE6y66XDQbG46OHaYCvX0nVI0miqZCJ245zstBx4qpX8trWVoeC15oN9nqbovMKoms6t6w87Lz1RewoI7HekOoRnvLrO5TbWQ3tHQsKWCBHgoZqPg3GjYelKJ3KVh5wI_tCdkONuP7CveeizF6Yu/s72-c/milaneseria-2099.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"david",
+"DLC",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
+{
+"id": "560ee341892f",
+"fuente": "extragamers",
+"titulo": "Dyson Sphere Program estrena traducción oficial al español y lo celebra con un 20 % de descuento en Steam",
+"link": "https://www.extragamers.com.ar/2026/12/dyson-sphere-program-traduccion-oficial-espanol-descuento-steam.html",
+"fecha": "2026-12-11T10:17:34+00:00",
+"resumen": "Dyson Sphere Program estrena traducción oficial al español y lo celebra con un 20 % de descuento en Steam Uno de los referentes indiscutidos de la gestión industrial y la ciencia ficción en PC acaba de dar un paso fundamental para nuestra comunidad. La editora Gamirror Games…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9B4eBOgGS7nxMPs2Qlt5NJY3wohvxNUW46FbKkwg3qAehg3ZIIxc-Emxc4FGm57lhAgebOPwcb4YJqgrrGiL9Kq3M0GY4PncL3XboWDo5x9qjxi-DazVCPoGJDve_ory_Msw4HaI9OYf4l4ZFYnz7Np6DKntxoMqre15czDAaoIN06RJlCjTQHtNKZjnB/s72-c/KV.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Ciencia Ficcion",
+"Dyson Sphere Program",
+"Estrategia",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
 {
 "id": "0b050ec7dc0b",
 "fuente": "extragamers",
@@ -888,6 +972,176 @@
 "News"
 ],
 "eventos": []
+},
+{
+"id": "804aa5a838eb",
+"fuente": "ngp",
+"titulo": "REVIEW | Castlevania: Belmont’s Curse",
+"link": "https://ngpmedia.com/review-castlevania-belmonts-curse/",
+"fecha": "2026-10-20T22:25:25+00:00",
+"resumen": "La entrada REVIEW | Castlevania: Belmont’s Curse se publicó primero en New Game Plus .",
+"imagen": "https://ngpmedia.com/wp-content/uploads/2026/10/castlevaniapuntaje-268x300.jpg",
+"autor": "Guillermo \"Guillo\" Leoz",
+"cats": [
+"Reviews",
+"belmonts curse",
+"castlevania",
+"konami"
+],
+"eventos": []
+},
+{
+"id": "d6b5c15b04a6",
+"fuente": "ngp",
+"titulo": "REVIEW | EA FC 27",
+"link": "https://ngpmedia.com/review-ea-fc-27/",
+"fecha": "2026-10-20T22:11:38+00:00",
+"resumen": "La entrada REVIEW | EA FC 27 se publicó primero en New Game Plus .",
+"imagen": "https://ngpmedia.com/wp-content/uploads/2026/10/eafc27puntaje-268x300.jpg",
+"autor": "Jeremías \"Chopper\" Curci",
+"cats": [
+"Reviews",
+"ea fc 27",
+"electronic arts"
+],
+"eventos": []
+},
+{
+"id": "29142e9c8001",
+"fuente": "ngp",
+"titulo": "REVIEW | CONTROL Resonant",
+"link": "https://ngpmedia.com/review-control-resonant/",
+"fecha": "2026-09-18T13:00:41+00:00",
+"resumen": "La entrada REVIEW | CONTROL Resonant se publicó primero en New Game Plus .",
+"imagen": "https://ngpmedia.com/wp-content/uploads/2026/09/CONTROLRESONANT4-scaled-600x400.jpg",
+"autor": "Guillermo \"Guillo\" Leoz",
+"cats": [
+"Reviews",
+"control resonant",
+"remedy"
+],
+"eventos": []
+},
+{
+"id": "b6a814fcba09",
+"fuente": "ngp",
+"titulo": "REVIEW | Star Fox",
+"link": "https://ngpmedia.com/review-star-fox/",
+"fecha": "2026-07-20T12:26:56+00:00",
+"resumen": "La entrada REVIEW | Star Fox se publicó primero en New Game Plus .",
+"imagen": "https://ngpmedia.com/wp-content/uploads/2026/07/STARFOXPUNTAJE-268x300.jpg",
+"autor": "Mariano \"Rippy\" Rizza",
+"cats": [
+"Reviews",
+"nintendo",
+"star fox",
+"switch 2"
+],
+"eventos": []
+},
+{
+"id": "3de5ab3af1c2",
+"fuente": "ngp",
+"titulo": "REVIEW | Rhythm Heaven: Groove",
+"link": "https://ngpmedia.com/review-rhythm-heaven-groove/",
+"fecha": "2026-07-17T12:13:41+00:00",
+"resumen": "La entrada REVIEW | Rhythm Heaven: Groove se publicó primero en New Game Plus .",
+"imagen": "https://ngpmedia.com/wp-content/uploads/2026/07/RHYTHMHEAVENPUNTAJE-268x300.jpg",
+"autor": "Mariano \"Rippy\" Rizza",
+"cats": [
+"Reviews",
+"nintendo",
+"rhythm heaven groove",
+"switch 2"
+],
+"eventos": []
+},
+{
+"id": "228b57ef1746",
+"fuente": "ngp",
+"titulo": "REVIEW | EA SPORTS F1® 25: 2026 Season Pack",
+"link": "https://ngpmedia.com/review-ea-sports-f1-25-2026-season-pack/",
+"fecha": "2026-06-25T00:36:41+00:00",
+"resumen": "La entrada REVIEW | EA SPORTS F1® 25: 2026 Season Pack se publicó primero en New Game Plus .",
+"imagen": "https://ngpmedia.com/wp-content/uploads/2026/06/F12526PUNTAJE-268x300.jpg",
+"autor": "Guillermo \"Guillo\" Leoz",
+"cats": [
+"Reviews",
+"ea sports",
+"f1 25 2026 season pack"
+],
+"eventos": []
+},
+{
+"id": "5956d858548b",
+"fuente": "ngp",
+"titulo": "REVIEW | Yoshi and the Mysterious Book",
+"link": "https://ngpmedia.com/review-yoshi-and-the-mysterious-book/",
+"fecha": "2026-06-20T00:37:38+00:00",
+"resumen": "La entrada REVIEW | Yoshi and the Mysterious Book se publicó primero en New Game Plus .",
+"imagen": "https://ngpmedia.com/wp-content/uploads/2026/06/yoshipuntaje-268x300.jpg",
+"autor": "Mariano \"Rippy\" Rizza",
+"cats": [
+"Reviews",
+"nintendo",
+"switch 2",
+"Yoshi and the mysterious book"
+],
+"eventos": []
+},
+{
+"id": "e58be183c3de",
+"fuente": "ngp",
+"titulo": "REVIEW | Saros",
+"link": "https://ngpmedia.com/review-saros/",
+"fecha": "2026-04-24T07:00:00+00:00",
+"resumen": "La entrada REVIEW | Saros se publicó primero en New Game Plus .",
+"imagen": "https://ngpmedia.com/wp-content/uploads/2026/04/sarospuntaje-268x300.jpg",
+"autor": "Jeremías \"Chopper\" Curci",
+"cats": [
+"Reviews",
+"housemarque",
+"playstation",
+"saros"
+],
+"eventos": []
+},
+{
+"id": "4f6b31c4ec21",
+"fuente": "ngp",
+"titulo": "Skate se calza las Nike SB, mientras busca el equilibrio perfecto",
+"link": "https://ngpmedia.com/skate-se-calza-las-nike-sb-mientras-busca-el-equilibrio-perfecto/",
+"fecha": "2026-04-20T13:13:57+00:00",
+"resumen": "La entrada Skate se calza las Nike SB, mientras busca el equilibrio perfecto se publicó primero en New Game Plus .",
+"imagen": "https://ngpmedia.com/wp-content/uploads/2026/04/skate3.jpg",
+"autor": "Mariano \"Rippy\" Rizza",
+"cats": [
+"Artículos",
+"electronic arts",
+"skate"
+],
+"eventos": []
+},
+{
+"id": "9562c1f035ad",
+"fuente": "ngp",
+"titulo": "gamescom latam 2026 revela los juegos seleccionados para BIG Starter y BIG Highlight y lanza su tienda online oficial",
+"link": "https://ngpmedia.com/gamescom-latam-2026-revela-los-juegos-seleccionados-para-big-starter-y-big-highlight-y-lanza-su-tienda-online-oficial/",
+"fecha": "2026-04-06T19:55:57+00:00",
+"resumen": "La entrada gamescom latam 2026 revela los juegos seleccionados para BIG Starter y BIG Highlight y lanza su tienda online oficial se publicó primero en New Game Plus .",
+"imagen": "",
+"autor": "Redaccion",
+"cats": [
+"Artículos",
+"big highlights",
+"big starter",
+"gamescom latam"
+],
+"sin_imagen": true,
+"eventos": [
+"gamescom-latam-2027",
+"gamescom-2027"
+]
 }
 ]
 }
