@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-12T17:46:28.729179+00:00",
+"actualizado": "2026-12-13T17:05:05.397225+00:00",
 "fuentes": {
 "ngp": {
 "ok": true,
@@ -7,15 +7,15 @@
 "notas": 10,
 "mas_nueva": "2026-10-20T22:25:25+00:00",
 "mas_vieja": "2026-04-06T19:55:57+00:00",
-"revisado": "2026-12-12T17:46:19.675890+00:00"
+"revisado": "2026-12-13T17:04:59.631075+00:00"
 },
 "pressover": {
 "ok": true,
 "feed": "https://pressover.news/feed/",
 "notas": 20,
-"mas_nueva": "2026-12-11T18:20:09+00:00",
-"mas_vieja": "2026-11-18T15:19:48+00:00",
-"revisado": "2026-12-12T17:46:21.517055+00:00"
+"mas_nueva": "2026-12-12T18:34:12+00:00",
+"mas_vieja": "2026-11-20T19:01:31+00:00",
+"revisado": "2026-12-13T17:05:00.378638+00:00"
 },
 "extragamers": {
 "ok": true,
@@ -23,10 +23,29 @@
 "notas": 25,
 "mas_nueva": "2026-12-12T11:52:49+00:00",
 "mas_vieja": "2026-11-27T10:28:08+00:00",
-"revisado": "2026-12-12T17:46:22.397332+00:00"
+"revisado": "2026-12-13T17:05:01.504676+00:00"
 }
 },
 "items": [
+{
+"id": "74a63ca4344f",
+"fuente": "pressover",
+"titulo": "The Big Suck: no está mal",
+"link": "https://pressover.news/analisis/the-big-suck/",
+"fecha": "2026-12-12T18:34:12+00:00",
+"resumen": "Un fantasma recorre Steam: el fantasma de la Inteligencia Artificial. Desde hace tiempo que se viene notando el crecimiento de la cantidad de juegos. En los últimos días Valve canceló la próxima Next Fest (el evento en el que se da visibilidad a demos de juegos próximos a…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/capsule_616x353_2x-1200.jpg",
+"autor": "Sole Zeta",
+"cats": [
+"Analisis",
+"Critics Arcade",
+"News",
+"review"
+],
+"eventos": [
+"steam-nextfest-jun-2027"
+]
+},
 {
 "id": "f06e97b6b8cb",
 "fuente": "extragamers",
@@ -1129,7 +1148,7 @@
 "link": "https://ngpmedia.com/gamescom-latam-2026-revela-los-juegos-seleccionados-para-big-starter-y-big-highlight-y-lanza-su-tienda-online-oficial/",
 "fecha": "2026-04-06T19:55:57+00:00",
 "resumen": "La entrada gamescom latam 2026 revela los juegos seleccionados para BIG Starter y BIG Highlight y lanza su tienda online oficial se publicó primero en New Game Plus .",
-"imagen": "",
+"imagen": "https://ngpmedia.com/wp-content/uploads/2026/04/big.jpg",
 "autor": "Redaccion",
 "cats": [
 "Artículos",
@@ -1137,7 +1156,6 @@
 "big starter",
 "gamescom latam"
 ],
-"sin_imagen": true,
 "eventos": [
 "gamescom-latam-2027",
 "gamescom-2027"
