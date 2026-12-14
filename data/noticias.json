@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-13T17:05:05.397225+00:00",
+"actualizado": "2026-12-14T18:37:37.191756+00:00",
 "fuentes": {
 "ngp": {
 "ok": true,
@@ -7,26 +7,83 @@
 "notas": 10,
 "mas_nueva": "2026-10-20T22:25:25+00:00",
 "mas_vieja": "2026-04-06T19:55:57+00:00",
-"revisado": "2026-12-13T17:04:59.631075+00:00"
+"revisado": "2026-12-14T18:37:32.988987+00:00"
 },
 "pressover": {
 "ok": true,
 "feed": "https://pressover.news/feed/",
 "notas": 20,
-"mas_nueva": "2026-12-12T18:34:12+00:00",
-"mas_vieja": "2026-11-20T19:01:31+00:00",
-"revisado": "2026-12-13T17:05:00.378638+00:00"
+"mas_nueva": "2026-12-14T15:06:26+00:00",
+"mas_vieja": "2026-11-22T10:30:00+00:00",
+"revisado": "2026-12-14T18:37:34.096819+00:00"
 },
 "extragamers": {
 "ok": true,
 "feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
 "notas": 25,
-"mas_nueva": "2026-12-12T11:52:49+00:00",
-"mas_vieja": "2026-11-27T10:28:08+00:00",
-"revisado": "2026-12-13T17:05:01.504676+00:00"
+"mas_nueva": "2026-12-14T10:56:30+00:00",
+"mas_vieja": "2026-11-28T11:16:08+00:00",
+"revisado": "2026-12-14T18:37:35.184699+00:00"
 }
 },
 "items": [
+{
+"id": "404020c5a630",
+"fuente": "pressover",
+"titulo": "Phantom Gear, un videojuego argentino para SEGA Génesis en 2026",
+"link": "https://pressover.news/analisis/phantom-gear-un-videojuego-argentino-para-sega-genesis-en-2026/",
+"fecha": "2026-12-14T15:06:26+00:00",
+"resumen": "Cuando hoy hablamos de juegos con estética retro, lo habitual es encontrarnos con producciones desarrolladas sobre motores modernos que aplican filtros, paletas de colores limitadas y algún que otro efecto CRT para simular el pasado. Sin embargo, cada tanto aparece un proyecto…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/ss_ded0774621eb29a837d2e1c48a559444b93be61f.1920x1080-1200.jpg",
+"autor": "Sergio Daniel Ferraro (Dj Sonic)",
+"cats": [
+"Analisis",
+"Bits Rule Games",
+"featured",
+"Mega Cat Studios",
+"News",
+"Phantom Gear"
+],
+"eventos": []
+},
+{
+"id": "7eb6b42beea4",
+"fuente": "extragamers",
+"titulo": "Kiosco Simulator: El simulador argentino donde atendés el turno noche de un kiosco porteño ya está disponible en Steam",
+"link": "https://www.extragamers.com.ar/2026/12/kiosco-simulator-pwh-games-videojuego-argentino-steam.html",
+"fecha": "2026-12-14T10:56:30+00:00",
+"resumen": "Kiosco Simulator: El simulador argentino donde atendés el turno noche de un kiosco porteño ya está disponible en Steam La cultura barrial porteña desembarca de lleno en los videojuegos de gestión. El estudio independiente argentino PWH Games anunció el lanzamiento oficial de…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg41bh_88JgsZPjAZ75CwJpA6ndtvq_a3uydurHeFzxq3VFsMfX_US6rNuU47Tw_QLqKNFL5NEcY5jM9kox4a_xYodQ7pVl6wySYqiGzp84XnDjeLQsuN4AeIS9SuvV6WorkA1kInvFKScyh52CKX5QlLHNjSZ0AJRqZzh5cuJifI-DoxGEZo57FoKUqGKu/s72-c/kiosco-simulator.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"Buenos Aires",
+"david",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
+{
+"id": "276a5a32952c",
+"fuente": "extragamers",
+"titulo": "Catálogo de PlayStation Plus de diciembre: Astro Bot, Mass Effect Legendary Edition, Dynasty Warriors: Origins y más",
+"link": "https://www.extragamers.com.ar/2026/12/catalogo-de-playstation-plus-de.html",
+"fecha": "2026-12-14T10:56:21+00:00",
+"resumen": "Catálogo de PlayStation Plus de diciembre: Astro Bot, Mass Effect Legendary Edition, Dynasty Warriors: Origins y más PlayStation cierra el año por todo lo alto con una de las alineaciones más fuertes de los últimos meses para su servicio de suscripción. A partir del 15 de…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh7tj7ZIMz-tXHqS4rpQQKYOjCEXmH5nri2dIn6z47KgC2S13YLmrwcCLiwErZBqNRdIbQEWlhdcARHMYoz24kz6cWc0ESVEuRhT_JldTuBZpkpF09OehGbSuLrCLPxBepbcJHS1ZMp6qi-5fOGQz01bkAuQYaysOX0x1V8vWRcJ07QIJKa0-x5AH4Dbm7L/s72-c/2.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Astro Bot",
+"Dynasty Warriors Origins",
+"game",
+"gamer",
+"games",
+"gaming"
+],
+"eventos": []
+},
 {
 "id": "74a63ca4344f",
 "fuente": "pressover",
@@ -76,11 +133,11 @@
 "autor": "Juan Lomanto",
 "cats": [
 "Newsletter",
+"Destacadas",
 "featured",
 "GTA VI",
 "News",
-"Orbitals",
-"The Game Awards"
+"Orbitals"
 ],
 "eventos": [
 "tga-2026"
