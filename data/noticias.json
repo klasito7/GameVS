@@ -1,32 +1,70 @@
 {
-"actualizado": "2026-12-14T18:37:37.191756+00:00",
+"actualizado": "2026-12-15T22:42:22.676928+00:00",
 "fuentes": {
 "ngp": {
-"ok": true,
+"ok": false,
+"error": "HTTPError: HTTP Error 415: Unsupported Media Type",
 "feed": "https://ngpmedia.com/feed/",
 "notas": 10,
-"mas_nueva": "2026-10-20T22:25:25+00:00",
-"mas_vieja": "2026-04-06T19:55:57+00:00",
-"revisado": "2026-12-14T18:37:32.988987+00:00"
+"revisado": "2026-12-15T22:42:19.968804+00:00"
 },
 "pressover": {
-"ok": true,
+"ok": false,
+"error": "HTTPError: HTTP Error 415: Unsupported Media Type",
 "feed": "https://pressover.news/feed/",
-"notas": 20,
-"mas_nueva": "2026-12-14T15:06:26+00:00",
-"mas_vieja": "2026-11-22T10:30:00+00:00",
-"revisado": "2026-12-14T18:37:34.096819+00:00"
+"notas": 23,
+"revisado": "2026-12-15T22:42:21.631586+00:00"
 },
 "extragamers": {
 "ok": true,
 "feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
 "notas": 25,
-"mas_nueva": "2026-12-14T10:56:30+00:00",
-"mas_vieja": "2026-11-28T11:16:08+00:00",
-"revisado": "2026-12-14T18:37:35.184699+00:00"
+"mas_nueva": "2026-12-15T10:21:28+00:00",
+"mas_vieja": "2026-11-30T11:28:09+00:00",
+"revisado": "2026-12-15T22:42:22.645375+00:00"
 }
 },
 "items": [
+{
+"id": "a64240594ad0",
+"fuente": "extragamers",
+"titulo": "Blink and Die: Replay, el frenético juego rítmico y arcade argentino, ya está disponible en Steam para PC y VR",
+"link": "https://www.extragamers.com.ar/2026/12/blink-and-die-replay-sureksu-videojuego-argentino-steam-pc-vr.html",
+"fecha": "2026-12-15T10:21:28+00:00",
+"resumen": "Blink and Die: Replay, el frenético juego rítmico y arcade argentino, ya está disponible en Steam para PC y VR La escena independiente nacional suma un nuevo estreno cargado de velocidad, luces neón y adrenalina arcade. El estudio argentino Sureksu anunció el lanzamiento oficial…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1Z6MlSTYS1cOfEHinNQ1cMJfY0O6JOA-_iEzSC4JSUY0RseIOcWSuaFgd83_X_HFUT7hElGbb3iZRZAawOABHn2KkDkEtI15A055b0_HPpVR7PRnaTs_24V-Fy6kchm4X6YWeF290aV9DoS3G76uxtTUYgEA7B_sbzKvral2Hc-Cv0HDUm7uTVwGoklPJ/s72-c/6.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"arcade",
+"argentino",
+"blink and die replay",
+"david",
+"game",
+"gamer"
+],
+"eventos": []
+},
+{
+"id": "057804d0f121",
+"fuente": "extragamers",
+"titulo": "It Takes Another Two: Hazelight Studios y EA revelan la secuela de It Takes Two protagonizada por Cody y Rose para 2028",
+"link": "https://www.extragamers.com.ar/2026/12/it-takes-another-two-secuela-it-takes-two-hazelight-ea-2028.html",
+"fecha": "2026-12-15T10:21:18+00:00",
+"resumen": "It Takes Another Two: Hazelight Studios y EA revelan la secuela de It Takes Two protagonizada por Cody y Rose para 2028 ¡La magia cooperativa regresa por partida doble! Durante la ceremonia de The Game Awards 2026 , Hazelight Studios y Electronic Arts (EA Originals) presentaron…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjrJwwHVwPUDCxenIHkBxWGfvbb2NAtPZ_zvH0fdXhV_bahRSK_1r7O59FMA9fN-ut_rTAlqv6nNKFelO_xWnpiCDfZWOIEz_xBrddf5yYkbNF6wjmTgdqnAialzxbm2KcAdSOEHHg9QEqiZFlMjGhXZwwCx7tkaolwVsbsQTy0OgAPwpPQFML7Sjg1Gl1i/s72-c/assets_2026_12_1796935769_ItTakesAnotherTwo_Teaser_Key-art_21x9.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"Cooperativo",
+"EA Originals",
+"game",
+"gamer",
+"gamers",
+"games"
+],
+"eventos": [
+"tga-2026"
+]
+},
 {
 "id": "404020c5a630",
 "fuente": "pressover",
