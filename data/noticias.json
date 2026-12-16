@@ -1,30 +1,110 @@
 {
-"actualizado": "2026-12-15T22:42:22.676928+00:00",
+"actualizado": "2026-12-16T13:59:08.236767+00:00",
 "fuentes": {
 "ngp": {
-"ok": false,
-"error": "HTTPError: HTTP Error 415: Unsupported Media Type",
+"ok": true,
 "feed": "https://ngpmedia.com/feed/",
 "notas": 10,
-"revisado": "2026-12-15T22:42:19.968804+00:00"
+"mas_nueva": "2026-10-20T22:25:25+00:00",
+"mas_vieja": "2026-04-06T19:55:57+00:00",
+"revisado": "2026-12-16T13:59:03.515819+00:00"
 },
 "pressover": {
-"ok": false,
-"error": "HTTPError: HTTP Error 415: Unsupported Media Type",
+"ok": true,
 "feed": "https://pressover.news/feed/",
-"notas": 23,
-"revisado": "2026-12-15T22:42:21.631586+00:00"
+"notas": 20,
+"mas_nueva": "2026-12-16T13:57:57+00:00",
+"mas_vieja": "2026-11-24T15:29:38+00:00",
+"revisado": "2026-12-16T13:59:04.201633+00:00"
 },
 "extragamers": {
 "ok": true,
 "feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
 "notas": 25,
-"mas_nueva": "2026-12-15T10:21:28+00:00",
-"mas_vieja": "2026-11-30T11:28:09+00:00",
-"revisado": "2026-12-15T22:42:22.645375+00:00"
+"mas_nueva": "2026-12-16T11:25:10+00:00",
+"mas_vieja": "2026-12-01T10:19:39+00:00",
+"revisado": "2026-12-16T13:59:05.220434+00:00"
 }
 },
 "items": [
+{
+"id": "3dd16999de01",
+"fuente": "pressover",
+"titulo": "Keepers of Vyrellia, el deckbuilder roguelike argentino que estrenó demo en Steam",
+"link": "https://pressover.news/noticias/keepers-of-vyrellia-el-deckbuilder-roguelike-argentino-que-estreno-demo-en-steam/",
+"fecha": "2026-12-16T13:57:57+00:00",
+"resumen": "El La entrada Keepers of Vyrellia, el deckbuilder roguelike argentino que estrenó demo en Steam se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/44fa5a8eff411b69f476a8e0538a9b515670adf7-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"featured",
+"Ghost Pixel",
+"Keepers of Vyrellia",
+"News",
+"Videojuegos Argentinos"
+],
+"eventos": []
+},
+{
+"id": "d90249a75a9e",
+"fuente": "extragamers",
+"titulo": "Hain: El roguelite argentino sobre la mitología selk'nam ya tiene demo jugable en Itch.io y navegador",
+"link": "https://www.extragamers.com.ar/2026/11/hain-roguelite-selknam-juan-cruz-marinsalda-demo.html",
+"fecha": "2026-12-16T11:25:10+00:00",
+"resumen": "Hain: El roguelite argentino sobre la mitología selk'nam ya tiene demo jugable en Itch.io y navegador La riqueza de los pueblos originarios de nuestro país encuentra su lugar en el mundo de los videojuegos a través de una propuesta tan original como profunda. Creado por el…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwo_wilCV8AaRqtV0ogHd96f2l_uqRWbai67zaFpeNIY8LnMBHN8V8hl4iI2Sxrs4NsZh_bFKRVVYX7FqClV8lTdkq599ET7cuyoox23RkwrnTzOOE1VOTMxID2_0J6BpOS9lq_0e1lTsmjxyI3QX0PLtO_YgTZ67XC5lDPzd_PHGNyNFM4agbZ9TbV4at/s72-c/logo.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"david",
+"game",
+"gamer",
+"gamers",
+"games"
+],
+"eventos": []
+},
+{
+"id": "bcab597c4402",
+"fuente": "extragamers",
+"titulo": "Fallout llega a Call of Duty: Mobile en la Temporada 11 Winter Wasteland: Servoarmaduras en Verdansk, evento Wasteland 141 y más",
+"link": "https://www.extragamers.com.ar/2026/12/fallout-call-of-duty-mobile-temporada-11-winter-wasteland-verdansk.html",
+"fecha": "2026-12-16T11:25:02+00:00",
+"resumen": "Fallout llega a Call of Duty: Mobile en la Temporada 11 Winter Wasteland: Servoarmaduras en Verdansk, evento Wasteland 141 y más Las fiestas navideñas adquieren un tono postapocalíptico con una de las colaboraciones más esperadas por los jugadores móviles. Fallout desembarca…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpN20CZvGJtxjuwI2VzxdIVTbftESgdaBwwPdGa5_29odWhGvyYiNuZMKRSi-C2N3qGcBoM41Z8v4mtS1PEvJzY9oN_Wubq4kweMgrBrZFDqrecN4zTMbCgqws52vp57gVqOKcqymM0i-TUfIxtgHQiw5BtU4ORJ0JQpC5Dgcu0XutB_YbBswkbHUgwiFA/s72-c/CODMxFallout_CollabLogo_static.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"activision",
+"battle royale",
+"call of duty mobile",
+"celular",
+"celulares",
+"fallout"
+],
+"eventos": []
+},
+{
+"id": "2b83b4ba320d",
+"fuente": "pressover",
+"titulo": "Nacidos del Caos: Genesis, el videojuego argentino ambientado en la Tucumán de 1984",
+"link": "https://pressover.news/noticias/nacidos-del-caos-genesis-el-videojuego-argentino-ambientado-en-el-tucuman-de-1984/",
+"fecha": "2026-12-15T14:33:22+00:00",
+"resumen": "El título que cerró los LAGS Awards 2026 sorprendió por su dirección de arte y ambientación. La entrada Nacidos del Caos: Genesis, el videojuego argentino ambientado en la Tucumán de 1984 se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/cinematica2-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"featured",
+"Nacidos del Caos: Genesis",
+"News",
+"South Horse Studio",
+"Videojuegos Argentinos"
+],
+"eventos": [
+"lags-2026"
+]
+},
 {
 "id": "a64240594ad0",
 "fuente": "extragamers",
@@ -77,10 +157,10 @@
 "cats": [
 "Analisis",
 "Bits Rule Games",
+"Destacadas",
 "featured",
 "Mega Cat Studios",
-"News",
-"Phantom Gear"
+"News"
 ],
 "eventos": []
 },
