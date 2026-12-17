@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-16T13:59:08.236767+00:00",
+"actualizado": "2026-12-17T09:19:39.264123+00:00",
 "fuentes": {
 "ngp": {
 "ok": true,
@@ -7,7 +7,7 @@
 "notas": 10,
 "mas_nueva": "2026-10-20T22:25:25+00:00",
 "mas_vieja": "2026-04-06T19:55:57+00:00",
-"revisado": "2026-12-16T13:59:03.515819+00:00"
+"revisado": "2026-12-17T09:19:37.160531+00:00"
 },
 "pressover": {
 "ok": true,
@@ -15,7 +15,7 @@
 "notas": 20,
 "mas_nueva": "2026-12-16T13:57:57+00:00",
 "mas_vieja": "2026-11-24T15:29:38+00:00",
-"revisado": "2026-12-16T13:59:04.201633+00:00"
+"revisado": "2026-12-17T09:19:37.873262+00:00"
 },
 "extragamers": {
 "ok": true,
@@ -23,7 +23,7 @@
 "notas": 25,
 "mas_nueva": "2026-12-16T11:25:10+00:00",
 "mas_vieja": "2026-12-01T10:19:39+00:00",
-"revisado": "2026-12-16T13:59:05.220434+00:00"
+"revisado": "2026-12-17T09:19:39.212414+00:00"
 }
 },
 "items": [
@@ -33,7 +33,7 @@
 "titulo": "Keepers of Vyrellia, el deckbuilder roguelike argentino que estrenó demo en Steam",
 "link": "https://pressover.news/noticias/keepers-of-vyrellia-el-deckbuilder-roguelike-argentino-que-estreno-demo-en-steam/",
 "fecha": "2026-12-16T13:57:57+00:00",
-"resumen": "El La entrada Keepers of Vyrellia, el deckbuilder roguelike argentino que estrenó demo en Steam se publicó primero en Press Over .",
+"resumen": "Uno de los videojuegos argentinos presentes en LAGS, presente en IDA y EVA 2026, ya está disponible para probar en la plataforma de Valve. La entrada Keepers of Vyrellia, el deckbuilder roguelike argentino que estrenó demo en Steam se publicó primero en Press Over .",
 "imagen": "https://pressover.news/wp-content/uploads/2026/12/44fa5a8eff411b69f476a8e0538a9b515670adf7-1200.jpg",
 "autor": "Juan Lomanto",
 "cats": [
@@ -44,7 +44,9 @@
 "News",
 "Videojuegos Argentinos"
 ],
-"eventos": []
+"eventos": [
+"lags-2026"
+]
 },
 {
 "id": "d90249a75a9e",
