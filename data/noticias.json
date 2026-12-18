@@ -1,32 +1,68 @@
 {
-"actualizado": "2026-12-17T09:19:39.264123+00:00",
+"actualizado": "2026-12-18T09:12:38.115558+00:00",
 "fuentes": {
 "ngp": {
-"ok": true,
+"ok": false,
+"error": "HTTPError: HTTP Error 415: Unsupported Media Type",
 "feed": "https://ngpmedia.com/feed/",
 "notas": 10,
-"mas_nueva": "2026-10-20T22:25:25+00:00",
-"mas_vieja": "2026-04-06T19:55:57+00:00",
-"revisado": "2026-12-17T09:19:37.160531+00:00"
+"revisado": "2026-12-18T09:12:35.719240+00:00"
 },
 "pressover": {
-"ok": true,
+"ok": false,
+"error": "HTTPError: HTTP Error 403: Forbidden",
 "feed": "https://pressover.news/feed/",
-"notas": 20,
-"mas_nueva": "2026-12-16T13:57:57+00:00",
-"mas_vieja": "2026-11-24T15:29:38+00:00",
-"revisado": "2026-12-17T09:19:37.873262+00:00"
+"notas": 25,
+"revisado": "2026-12-18T09:12:36.992515+00:00"
 },
 "extragamers": {
 "ok": true,
 "feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
 "notas": 25,
-"mas_nueva": "2026-12-16T11:25:10+00:00",
-"mas_vieja": "2026-12-01T10:19:39+00:00",
-"revisado": "2026-12-17T09:19:39.212414+00:00"
+"mas_nueva": "2026-12-17T10:45:06+00:00",
+"mas_vieja": "2026-12-02T11:13:24+00:00",
+"revisado": "2026-12-18T09:12:38.048004+00:00"
 }
 },
 "items": [
+{
+"id": "04c8e9417941",
+"fuente": "extragamers",
+"titulo": "Spellthief: The Borrowed Galaxy, el nuevo roguelike argentino de ciencia ficción y magia, ya tiene página en Steam",
+"link": "https://www.extragamers.com.ar/2026/11/spellthief-the-borrowed-galaxy-laneba-studio-roguelike-argentino-steam.html",
+"fecha": "2026-12-17T10:45:06+00:00",
+"resumen": "Spellthief: The Borrowed Galaxy, el nuevo roguelike argentino de ciencia ficción y magia, ya tiene página en Steam La escena independiente nacional continúa sorprendiendo con propuestas cargadas de identidad y acción frenética. El estudio argentino Laneba Studio —reconocidos por…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimRAd8HO6tabfXnswXhsdymEzVjdugJHulZtOY4xsLmuKn_k5iE14dNAvDk1Rh0Pm8vbQo53K4IcPzGDhUmiSiaJUJi7hgRof8u0sHPpeS9CP-VTpevCtNuk3QLQcEFGzuo5gH67HJ6vszTj5AH4PIydTj0WPwwVvXIudUajtC_brUc5GvYogUz64OnOrA/s72-c/spellthief-the-borrowed-galaxy.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"Bullet Hell",
+"david",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
+{
+"id": "c904a25f1688",
+"fuente": "extragamers",
+"titulo": "Cerca de 60 estudiantes participaron del 2.º Gran Encuentro de Estudiantes Universitarios de Videojuegos en Buenos Aires",
+"link": "https://www.extragamers.com.ar/2026/12/segundo-gran-encuentro-estudiantes-universitarios-videojuegos-buenos-aires.html",
+"fecha": "2026-12-17T10:44:50+00:00",
+"resumen": "Cerca de 60 estudiantes participaron del 2.º Gran Encuentro de Estudiantes Universitarios de Videojuegos en Buenos Aires El desarrollo de videojuegos también se aprende compartiendo fuera del aula. Bajo esa premisa se llevó a cabo el pasado domingo 13 de diciembre el 2.º Gran…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj-mkBDrbR4F0KPIrvDwpGLMMTmZdBEc9l7jeDxhwkZ5xmEuq8rSSZZNyCrHwoZ6j__gXZJ9RihqN4MrXp4YC9GVO_9oA99c9yMJrIDNk293ATrylmX2gaxkPfgDH7qAMryc0CXBanR19OiosXdih-z52YmNGivFRE7qZFETfrpxGnK3xX1UnngpCdR0vKI/s72-c/WhatsApp%20Image%202026-12-14%20at%2013.30.33.jpeg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"Buenos Aires",
+"david",
+"Desarrollo Indie",
+"Estudiantes de Videojuegos",
+"Eventos Gaming"
+],
+"eventos": []
+},
 {
 "id": "3dd16999de01",
 "fuente": "pressover",
