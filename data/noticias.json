@@ -1,30 +1,89 @@
 {
-"actualizado": "2026-12-18T09:12:38.115558+00:00",
+"actualizado": "2026-12-19T08:55:24.689230+00:00",
 "fuentes": {
 "ngp": {
-"ok": false,
-"error": "HTTPError: HTTP Error 415: Unsupported Media Type",
+"ok": true,
 "feed": "https://ngpmedia.com/feed/",
 "notas": 10,
-"revisado": "2026-12-18T09:12:35.719240+00:00"
+"mas_nueva": "2026-10-20T22:25:25+00:00",
+"mas_vieja": "2026-04-06T19:55:57+00:00",
+"revisado": "2026-12-19T08:55:20.727679+00:00"
 },
 "pressover": {
-"ok": false,
-"error": "HTTPError: HTTP Error 403: Forbidden",
+"ok": true,
 "feed": "https://pressover.news/feed/",
-"notas": 25,
-"revisado": "2026-12-18T09:12:36.992515+00:00"
+"notas": 20,
+"mas_nueva": "2026-12-17T13:30:00+00:00",
+"mas_vieja": "2026-11-25T14:56:49+00:00",
+"revisado": "2026-12-19T08:55:21.571046+00:00"
 },
 "extragamers": {
 "ok": true,
 "feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
 "notas": 25,
-"mas_nueva": "2026-12-17T10:45:06+00:00",
-"mas_vieja": "2026-12-02T11:13:24+00:00",
-"revisado": "2026-12-18T09:12:38.048004+00:00"
+"mas_nueva": "2026-12-18T10:35:32+00:00",
+"mas_vieja": "2026-12-03T11:05:12+00:00",
+"revisado": "2026-12-19T08:55:22.881623+00:00"
 }
 },
 "items": [
+{
+"id": "7f556dd4fe5a",
+"fuente": "extragamers",
+"titulo": "Subsuelo: El survival horror argentino ambientado en un búnker militar sellado en 1983 ya tiene página en Steam",
+"link": "https://www.extragamers.com.ar/2026/11/subsuelo-sirth-games-survival-horror-argentino-bunker-steam.html",
+"fecha": "2026-12-18T10:35:32+00:00",
+"resumen": "Subsuelo: El survival horror argentino ambientado en un búnker militar sellado en 1983 ya tiene página en Steam El terror independiente nacional suma una propuesta tan inquietante como cargada de identidad histórica. El estudio argentino Sirth Games —proyecto llevado adelante…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRLvVNR-12G1zlnKdH_tVyybaMTCcuML328IBL4dDEPHCoFiSBSOfZ61OGSB19e5QWaZzcxCWEKkUV5RqIf4id1GBhKCa5WNgdLdBQP51YIsUFqyT5rfjhHWLVj73_SMOSO_DIvw3rth9sEmFVQWt5Zh35wPQZkK3HLGq-Zn_4ThhpRz9fNB6YXo1EqEWm/s72-c/subsuelo.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"david",
+"Desarrollador Solo",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
+{
+"id": "6922584161d2",
+"fuente": "extragamers",
+"titulo": "Mega Man: Dual Override confirma su fecha de lanzamiento para el 23 de abril de 2027 y revela sus nuevos Robots Maestros",
+"link": "https://www.extragamers.com.ar/2026/12/mega-man-dual-override-fecha-lanzamiento-23-abril-2027-capcom.html",
+"fecha": "2026-12-18T10:35:18+00:00",
+"resumen": "Mega Man: Dual Override confirma su fecha de lanzamiento para el 23 de abril de 2027 y revela sus nuevos Robots Maestros En el marco del especial por el 39.º aniversario de Mega Man , Capcom dio inicio a la cuenta regresiva rumbo a las cuatro décadas del bombardero azul con la…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggY9UGRg2jmt4Fb-xGH1bQmst1ObViTwCw6f4w-0aM1KZlw5RXGI6z8u5oVF_yhZioaz914H16FZSmlbjeqfh-ABsHdBy6Ux5ZUd-M4r1l-0cKz8n05Y9fbx6KmosZn9Wxy5mcs2FWRZsU3xAiUkXmrMe5O6tdrYZfqPH9BuwwM-SpxKRussHEgHhPQGpX/s72-c/MMDO_Art_01.png",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"capcom",
+"game",
+"gamer",
+"gamers",
+"games",
+"gaming"
+],
+"eventos": []
+},
+{
+"id": "6e09ddb87ced",
+"fuente": "pressover",
+"titulo": "El Eternauta tendrá su primer videojuego entre sospechas de corrupción por $600 millones del Gobierno porteño",
+"link": "https://pressover.news/noticias/el-eternauta-anuncia-su-primer-videojuego-entre-sospechas-de-corrupcion-por-600-millones-del-gobierno-porteno/",
+"fecha": "2026-12-17T13:30:00+00:00",
+"resumen": "Esta tarde el Gobierno de la Ciudad de Buenos Aires anunciará que destinará 600 de los 781 millones de pesos del programa BA Desarrolla Videojuegos a la adaptación a videojuego de la serie de El Eternauta. La entrada El Eternauta tendrá su primer videojuego entre sospechas de…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/El-Eternauta-6-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"BA Desarrolla Videojuegos",
+"El Eternauta",
+"featured",
+"News",
+"Videojuegos Argentinos"
+],
+"eventos": []
+},
 {
 "id": "04c8e9417941",
 "fuente": "extragamers",
