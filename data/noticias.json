@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-21T10:08:44.772453+00:00",
+"actualizado": "2026-12-22T09:52:22.625420+00:00",
 "fuentes": {
 "ngp": {
 "ok": true,
@@ -7,26 +7,101 @@
 "notas": 10,
 "mas_nueva": "2026-10-20T22:25:25+00:00",
 "mas_vieja": "2026-04-06T19:55:57+00:00",
-"revisado": "2026-12-21T10:08:43.209976+00:00"
+"revisado": "2026-12-22T09:52:18.624019+00:00"
 },
 "pressover": {
 "ok": true,
 "feed": "https://pressover.news/feed/",
 "notas": 20,
-"mas_nueva": "2026-12-18T23:00:34+00:00",
-"mas_vieja": "2026-11-26T20:30:44+00:00",
-"revisado": "2026-12-21T10:08:43.622964+00:00"
+"mas_nueva": "2026-12-21T17:50:45+00:00",
+"mas_vieja": "2026-11-27T17:47:07+00:00",
+"revisado": "2026-12-22T09:52:19.031456+00:00"
 },
 "extragamers": {
 "ok": true,
 "feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
 "notas": 25,
-"mas_nueva": "2026-12-19T10:26:24+00:00",
-"mas_vieja": "2026-12-04T10:51:10+00:00",
-"revisado": "2026-12-21T10:08:44.720383+00:00"
+"mas_nueva": "2026-12-21T11:26:41+00:00",
+"mas_vieja": "2026-12-05T11:01:11+00:00",
+"revisado": "2026-12-22T09:52:20.003766+00:00"
 }
 },
 "items": [
+{
+"id": "228d95b44c82",
+"fuente": "pressover",
+"titulo": "Grandes videojuegos argentinos de 2026",
+"link": "https://pressover.news/articulos/videojuegos-argentinos-de-2026/",
+"fecha": "2026-12-21T17:50:45+00:00",
+"resumen": "Si bien 2026 fue un año con casi 90 videojuegos argentinos publicados solo en Steam, nos la arreglamos para hacer una lista con aquellos 21 que no te podés perder. La entrada Grandes videojuegos argentinos de 2026 se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/Cuatro-mundos-del-videojuego-argentino-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Articulos",
+"articulos",
+"featured",
+"News",
+"Videojuegos Argentinos"
+],
+"eventos": []
+},
+{
+"id": "a75ea622d13f",
+"fuente": "pressover",
+"titulo": "TakeOver 2: Piñas, nostalgia y pura esencia de fichín noventoso",
+"link": "https://pressover.news/analisis/takeover-2-pinas-nostalgia-y-pura-esencia-de-fichin-noventoso/",
+"fecha": "2026-12-21T15:03:51+00:00",
+"resumen": "Piñas van, piñas vienen, la muchachada se entretiene. La entrada TakeOver 2: Piñas, nostalgia y pura esencia de fichín noventoso se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/image-5-1200.jpg",
+"autor": "Sergio Daniel Ferraro (Dj Sonic)",
+"cats": [
+"Analisis",
+"Destacadas",
+"featured",
+"News",
+"Pelikan13",
+"review"
+],
+"eventos": []
+},
+{
+"id": "2fb73ebd5493",
+"fuente": "extragamers",
+"titulo": "La Logia Lautaro: El videojuego argentino protagonizado por San Martín en 1812 ya se puede jugar gratis en navegador",
+"link": "https://www.extragamers.com.ar/2026/11/la-logia-lautaro-sebastian-cabello-aventura-grafica-san-martin-1812.html",
+"fecha": "2026-12-21T11:26:41+00:00",
+"resumen": "La Logia Lautaro: El videojuego argentino protagonizado por San Martín en 1812 ya se puede jugar gratis en navegador La historia y la identidad nacional vuelven a encontrar un espacio fascinante dentro del desarrollo independiente local. El actor de voz, músico y desarrollador…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1Cc25kGFNQtymsnw8J_uhgVnRha0e5dRLuKkkWsSVJ6j09E3LQhe58ISNI1SUg2YnoG9bfam9gfHD1Wien-O4axezBvEMqRP-vq9uD3hJxAJOx2FYbkK68e0s1y8HmOyJDCeguwMgaBsoSpMckiI0zJotqIy7EIkCJf8Z6OffQk2077Uis_dxzrHtVfSR/s72-c/og_portada.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"aventura grafica",
+"david",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
+{
+"id": "5fe92327f4c7",
+"fuente": "extragamers",
+"titulo": "Tecnología para sorprender en estas fiestas: Las mejores propuestas de Logitech, Logitech G y Ultimate Ears para regalar",
+"link": "https://www.extragamers.com.ar/2026/12/tecnologia-para-sorprender-fiestas-propuestas-logitech-logitech-g-regalar.html",
+"fecha": "2026-12-21T11:26:30+00:00",
+"resumen": "Tecnología para sorprender en estas fiestas: Las mejores propuestas de Logitech, Logitech G y Ultimate Ears para regalar Se acerca una de las épocas más esperadas del año y, con ella, el desafío de elegir el regalo ideal. Para que no te quedes sin opciones, Logitech y Logitech G…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgaHln2SSFOg3x2rHJpNPBVse96DqZUM79ZwW9t44iVJSduFL0rjXUlFWkO5Mj1OELh_qf_ihn_UMz826tAoKtMeLC4sbvcxXWJf374jnZz-7oS0nU0SO0wxkOsZlxkKBV3LqXjbiRZVPizUBNwtuC3TXFaa44DCNOZr6V0KBqL1zAlfyJyHfxAE0gQRDok/s72-c/High_Resolution_PNG-G305%20X%20Superlight%20G316%20X%2098%20G325%20ENVR%20White%20pack.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"geek",
+"logitech",
+"Logitech G",
+"Perifericos Gaming",
+"Regalos Fiestas",
+"Setup Gamer"
+],
+"eventos": []
+},
 {
 "id": "56c80a50acc9",
 "fuente": "extragamers",
