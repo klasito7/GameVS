@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-22T09:52:22.625420+00:00",
+"actualizado": "2026-12-23T09:37:10.844388+00:00",
 "fuentes": {
 "ngp": {
 "ok": true,
@@ -7,26 +7,64 @@
 "notas": 10,
 "mas_nueva": "2026-10-20T22:25:25+00:00",
 "mas_vieja": "2026-04-06T19:55:57+00:00",
-"revisado": "2026-12-22T09:52:18.624019+00:00"
+"revisado": "2026-12-23T09:37:07.531692+00:00"
 },
 "pressover": {
 "ok": true,
 "feed": "https://pressover.news/feed/",
 "notas": 20,
-"mas_nueva": "2026-12-21T17:50:45+00:00",
-"mas_vieja": "2026-11-27T17:47:07+00:00",
-"revisado": "2026-12-22T09:52:19.031456+00:00"
+"mas_nueva": "2026-12-22T17:42:14+00:00",
+"mas_vieja": "2026-11-30T14:35:39+00:00",
+"revisado": "2026-12-23T09:37:08.167958+00:00"
 },
 "extragamers": {
 "ok": true,
 "feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
 "notas": 25,
-"mas_nueva": "2026-12-21T11:26:41+00:00",
-"mas_vieja": "2026-12-05T11:01:11+00:00",
-"revisado": "2026-12-22T09:52:20.003766+00:00"
+"mas_nueva": "2026-12-22T10:49:57+00:00",
+"mas_vieja": "2026-12-07T11:03:30+00:00",
+"revisado": "2026-12-23T09:37:09.240370+00:00"
 }
 },
 "items": [
+{
+"id": "564a8914df85",
+"fuente": "pressover",
+"titulo": "Kiosco Simulator: un juego con panchos, fiado y un turno noche en el Conurbano",
+"link": "https://pressover.news/analisis/kiosco-simulator-un-juego-con-panchos-fiado-y-un-turno-noche-en-el-conurbano/",
+"fecha": "2026-12-22T17:42:14+00:00",
+"resumen": "Nacido como un trabajo práctico universitario y convertido en fenómeno viral antes de su estreno, el debut de PWH Games toma la fórmula de los simuladores de gestión y la sumerge sin pedir permiso en la mística de la madrugada bonaerense. La entrada Kiosco Simulator: un juego…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/Kiosco-porteño-al-anochecer-1200.jpg",
+"autor": "Sergio Daniel Ferraro (Dj Sonic)",
+"cats": [
+"Analisis",
+"featured",
+"Kiosco Simulator",
+"News",
+"PWH Games",
+"review"
+],
+"eventos": []
+},
+{
+"id": "0567d6045597",
+"fuente": "extragamers",
+"titulo": "Fulbito: The Beautiful Game, el fútbol arcade 7v7 argentino y gratuito con 61 poderes ya llegó a Microsoft Store",
+"link": "https://www.extragamers.com.ar/2026/11/fulbito-the-beautiful-game-rodrigo-estrella-futbol-arcade-argentino-gratis.html",
+"fecha": "2026-12-22T10:49:57+00:00",
+"resumen": "Fulbito: The Beautiful Game, el fútbol arcade 7v7 argentino y gratuito con 61 poderes ya llegó a Microsoft Store Si extrañabas los juegos de fútbol arcade directos, caóticos y llenos de personalidad donde lo único que importa es divertirse desde el primer segundo, llegó una…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiJp9_p3uBUXErWRaOxkcSNHEMEaksCTmhyphenhyphenKN3rPhQidw87p3UgYyC0r2igI4LeoxPF_CxPTIe8NgLcaiGgUFUKhB0RNrfXFuqec4ypncL-l9dpPnkdKZCUbxJwSW0iR6IJ-pzr9mLgUISfJNt9ZEfXTaN90q10GQAQ-wVlJNZeswm-uWggxVSTiiNRgHkk/s72-c/fulbito.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"david",
+"Fulbito The Beautiful Game",
+"Futbol Arcade",
+"game",
+"gamer"
+],
+"eventos": []
+},
 {
 "id": "228d95b44c82",
 "fuente": "pressover",
@@ -39,6 +77,7 @@
 "cats": [
 "Articulos",
 "articulos",
+"Destacadas",
 "featured",
 "News",
 "Videojuegos Argentinos"
@@ -56,11 +95,11 @@
 "autor": "Sergio Daniel Ferraro (Dj Sonic)",
 "cats": [
 "Analisis",
-"Destacadas",
 "featured",
 "News",
 "Pelikan13",
-"review"
+"review",
+"TakeOver 2"
 ],
 "eventos": []
 },
@@ -133,10 +172,10 @@
 "cats": [
 "Noticias",
 "BA Desarrolla Videojuegos",
+"Destacadas",
 "El Eternauta",
 "featured",
-"News",
-"Videojuegos Argentinos"
+"News"
 ],
 "eventos": [
 "eva-2027"
