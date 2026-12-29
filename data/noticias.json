@@ -1,30 +1,69 @@
 {
-"actualizado": "2026-12-28T10:54:27.212591+00:00",
+"actualizado": "2026-12-29T10:28:56.287735+00:00",
 "fuentes": {
 "ngp": {
-"ok": false,
-"error": "HTTPError: HTTP Error 415: Unsupported Media Type",
+"ok": true,
 "feed": "https://ngpmedia.com/feed/",
 "notas": 10,
-"revisado": "2026-12-28T10:54:25.277969+00:00"
+"mas_nueva": "2026-10-20T22:25:25+00:00",
+"mas_vieja": "2026-04-06T19:55:57+00:00",
+"revisado": "2026-12-29T10:28:48.245334+00:00"
 },
 "pressover": {
-"ok": false,
-"error": "HTTPError: HTTP Error 415: Unsupported Media Type",
+"ok": true,
 "feed": "https://pressover.news/feed/",
-"notas": 30,
-"revisado": "2026-12-28T10:54:26.210852+00:00"
+"notas": 20,
+"mas_nueva": "2026-12-28T17:27:16+00:00",
+"mas_vieja": "2026-11-30T22:51:36+00:00",
+"revisado": "2026-12-29T10:28:48.771771+00:00"
 },
 "extragamers": {
 "ok": true,
 "feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
 "notas": 25,
-"mas_nueva": "2026-12-22T10:49:57+00:00",
-"mas_vieja": "2026-12-07T11:03:30+00:00",
-"revisado": "2026-12-28T10:54:27.174128+00:00"
+"mas_nueva": "2026-12-28T11:14:12+00:00",
+"mas_vieja": "2026-12-07T11:03:41+00:00",
+"revisado": "2026-12-29T10:28:54.679511+00:00"
 }
 },
 "items": [
+{
+"id": "424c5a99b0df",
+"fuente": "pressover",
+"titulo": "Así fue el 2026 de Press Over: Martín Fierro, Indie Dev Argentina y crecimiento histórico",
+"link": "https://pressover.news/noticias/un-2026-sonado-para-press-over-desde-el-martin-fierro-a-indie-dev-argentina/",
+"fecha": "2026-12-28T17:27:16+00:00",
+"resumen": "Camino a los 10 años de vida, repasamos lo que fue el crecimiento de 2026 y lo que significan ustedes para nosotros. La entrada Así fue el 2026 de Press Over: Martín Fierro, Indie Dev Argentina y crecimiento histórico se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/Press-Over-2026-1200.jpg",
+"autor": "Juan Lomanto",
+"cats": [
+"Noticias",
+"featured",
+"News",
+"Press Over",
+"Videojuegos Argentinos"
+],
+"eventos": []
+},
+{
+"id": "1bd22eff07e0",
+"fuente": "extragamers",
+"titulo": "Historias de Dean Archer: Escape del Rusty Bell, el nuevo capítulo del juego detectivesco argentino ya tiene página en Steam",
+"link": "https://www.extragamers.com.ar/2026/12/historias-de-dean-archer-escape-del-rusty-bell-sneaky-peek-argentina-steam.html",
+"fecha": "2026-12-28T11:14:12+00:00",
+"resumen": "Historias de Dean Archer: Escape del Rusty Bell, el nuevo capítulo del juego detectivesco argentino ya tiene página en Steam El cine negro y el suspenso detectivesco vuelven a decir presente en la escena independiente nacional. El desarrollador argentino Nacho Grela , creador…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbDwRkstqT2-c81Tx_pWG1_C9rbXFSdP2se2ENPlnZ6zo3uV7ouWUbBI8fIkI-zzpuNVEW6aUSp20Y1-FHqvwZLkro790LioBSGf1rxa_3SUIDnKFeXvqggbfbHikuK5JW7PuvI2jiI1eRtWi64iSAUfVhGQj3I4RYw94KmYPOZ2BFAAfo0MviwGyZlKHj/s72-c/escape-the-rusty-bell.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"aventura grafica",
+"david",
+"game",
+"gamer",
+"gamers"
+],
+"eventos": []
+},
 {
 "id": "564a8914df85",
 "fuente": "pressover",
