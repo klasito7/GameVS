@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-29T10:28:56.287735+00:00",
+"actualizado": "2026-12-30T10:21:49.081975+00:00",
 "fuentes": {
 "ngp": {
 "ok": true,
@@ -7,7 +7,7 @@
 "notas": 10,
 "mas_nueva": "2026-10-20T22:25:25+00:00",
 "mas_vieja": "2026-04-06T19:55:57+00:00",
-"revisado": "2026-12-29T10:28:48.245334+00:00"
+"revisado": "2026-12-30T10:21:46.959323+00:00"
 },
 "pressover": {
 "ok": true,
@@ -15,18 +15,37 @@
 "notas": 20,
 "mas_nueva": "2026-12-28T17:27:16+00:00",
 "mas_vieja": "2026-11-30T22:51:36+00:00",
-"revisado": "2026-12-29T10:28:48.771771+00:00"
+"revisado": "2026-12-30T10:21:47.455741+00:00"
 },
 "extragamers": {
 "ok": true,
 "feed": "https://www.extragamers.com.ar/feeds/posts/default?alt=rss",
 "notas": 25,
-"mas_nueva": "2026-12-28T11:14:12+00:00",
-"mas_vieja": "2026-12-07T11:03:41+00:00",
-"revisado": "2026-12-29T10:28:54.679511+00:00"
+"mas_nueva": "2026-12-29T11:32:53+00:00",
+"mas_vieja": "2026-12-08T10:15:12+00:00",
+"revisado": "2026-12-30T10:21:49.025466+00:00"
 }
 },
 "items": [
+{
+"id": "4c1d6d1acdb0",
+"fuente": "extragamers",
+"titulo": "CABA Zero: El survival horror argentino ambientado en el Subte de Buenos Aires ya tiene página y demo en Steam",
+"link": "https://www.extragamers.com.ar/2026/12/caba-zero-lhagus-survival-horror-argentino-buenos-aires-psx-steam.html",
+"fecha": "2026-12-29T11:32:53+00:00",
+"resumen": "CABA Zero: El survival horror argentino ambientado en el Subte de Buenos Aires ya tiene página y demo en Steam La escena independiente nacional sigue demostrando que nuestros escenarios cotidianos son ideales para el terror más opresivo. El desarrollador argentino Lhagus…",
+"imagen": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKLq8p-RFYthOwy1Yta2qHj3J4NcgVYRAYxcDnhLhkphkGPsuyHiRgOmxMnnvBoUSkGJUU84v3xCfNMTj6JicELb1JArQSXry7ehyphenhyphenS-p4PQLndWpWih3Wo3Hhm-yfgGmOpO2vi7r3zhtfP-7m2ObFEeF0xKi0MOFWAeuRZzK16w1nlnysPEECsHSedOaV_/s72-c/caba-zero.jpg",
+"autor": "ExtraGamers (noreply@blogger.com)",
+"cats": [
+"argentino",
+"Buenos Aires",
+"CABA Zero",
+"david",
+"game",
+"gamer"
+],
+"eventos": []
+},
 {
 "id": "424c5a99b0df",
 "fuente": "pressover",
