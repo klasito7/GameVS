@@ -1,6 +1,32 @@
 {
- "actualizado": "2026-12-30T10:21:50.002851+00:00",
+ "actualizado": "2026-12-31T10:15:53.638474+00:00",
  "posts": [
+  {
+   "tipo": "mensual",
+   "titulo": "Juegos mensuales de PlayStation Plus para enero: Ghost of Yōtei Legends, Kena: Bridge of Spirits, Party Animals, Tails of Iron 2",
+   "link": "https://blog.latam.playstation.com/2026/12/30/juegos-mensuales-de-playstation-plus-para-enero-ghost-of-yotei-legends-kena-bridge-of-spirits-party-animals-tails-of-iron-2/",
+   "fecha": "2026-12-30T16:31:25+00:00",
+   "resumen": "Enfréntate a guerreros sobrenaturales, cultiva espíritus, vive aventuras a través de una tierra asolada por la nieve y relájate con los juegos mensuales de PlayStation Plus de enero. Ghost of Yotei Legends, Kena: Bridge of Spirits, Tails of Iron 2 y Party Animals estarán disponibles para todos los miembros de PlayStation Plus* desde el martes 5 de enero hasta el jueves 4 de febrero. Démosle un…",
+   "imagen": "https://blog.latam.playstation.com/tachyon/sites/3/2026/12/7d99c1faf06f348e1408966082c182d3e15a90a3.jpg",
+   "juegos": [
+    {
+     "nombre": "Ghost of Yōtei Legends",
+     "plataformas": "PS5"
+    },
+    {
+     "nombre": "Kena: Bridge of Spirits",
+     "plataformas": "PS5, PS4"
+    },
+    {
+     "nombre": "Party Animals",
+     "plataformas": "PS5"
+    },
+    {
+     "nombre": "Tails of Iron 2: Whiskers of Winter",
+     "plataformas": "PS5, PS4"
+    }
+   ]
+  },
   {
    "tipo": "catalogo",
    "titulo": "Astro Bot se une hoy al Catálogo de Juegos mientras damos un vistazo atrás a PlayStation Plus en 2026",
