@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Atadvs</title>
+<meta name="claude:search" content="Atadvs es un juego cooperativo 3D para el celular y la PC. Dos personas van atadas con una cadena a una bola de hierro y suben saltando desde una mesa hasta una lámpara, por bloques, latas, cucharas y objetos colgados de hilos. Se juega online con código de sala, o solo con la bola. Plataformas, equilibrio, escalada en pareja, físicas.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<style>
+:root{color-scheme:dark;--luz:#f4ebdc;--rojo:#d4212b;--osc:#1a0f0c;--vel:rgba(26,15,12,.62)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--osc);color:var(--luz);font:500 17px/1.3 "Saira Condensed","Arial Narrow",Arial,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#esc{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;overflow:hidden;transform-origin:0 0}
+canvas#vista{position:absolute;inset:0;width:100%;height:100%;display:block}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--luz);outline-offset:2px}
+[hidden]{display:none!important}
+#hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+#toque{position:absolute;inset:0;pointer-events:auto;touch-action:none}
+.b{position:absolute;pointer-events:none;border-radius:50%;display:grid;place-items:center;background:rgba(26,15,12,.38);border:2px solid rgba(244,235,220,.5);color:var(--luz)}
+.b svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b.on{background:rgba(212,33,43,.72);border-color:var(--luz)}
+#palo{position:absolute;width:124px;height:124px;border-radius:50%;border:2px solid rgba(244,235,220,.4);background:rgba(26,15,12,.25);transform:translate(-50%,-50%)}
+#palo i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:rgba(244,235,220,.65)}
+#marcador{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--vel);padding:4px 16px;text-align:center;font-weight:700;display:flex;gap:14px;align-items:baseline;white-space:nowrap}#marcador b{font-size:30px;font-weight:900;line-height:1}
+#alto{position:absolute;left:22px;top:20px;height:46%;width:6px;background:rgba(244,235,220,.3)}#alto i{position:absolute;left:-5px;width:16px;height:3px;background:rgba(244,235,220,.6)}#alto i.ok{background:var(--rojo);height:5px}#alto b{position:absolute;left:-7px;width:20px;height:20px;margin-bottom:-10px;border-radius:50%;border:3px solid var(--osc)}#alto .yo{background:#a4b383;z-index:2}#alto .ot{background:#d07a58}
+#cuenta{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-weight:900;font-size:110px;line-height:1}
+#estado{position:absolute;left:44%;bottom:16px;transform:translateX(-50%);font-weight:700;font-size:18px;white-space:nowrap}#estado.urg{background:var(--rojo);padding:4px 14px;text-shadow:none}
+.b{align-content:center;gap:1px;font-weight:700;line-height:1}.b svg{width:42%;height:auto}.msg{background:var(--rojo);padding:6px 10px;font-weight:700}.grande{font-weight:900;font-size:64px;line-height:1}.dos b{font-size:20px}
+#aviso{position:absolute;left:50%;top:25%;transform:translateX(-50%);text-align:center;font-weight:900;font-size:30px;line-height:1.1;width:80%}#aviso small{display:block;font-size:18px;font-weight:500}
+#arriba{position:absolute;right:12px;top:10px;display:flex;gap:8px;pointer-events:auto}#arriba button{width:42px;height:42px;background:var(--vel);display:grid;place-items:center}#arriba svg{width:24px;fill:none;stroke:var(--luz);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pan{position:absolute;inset:0;overflow:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#menu{background:linear-gradient(90deg,rgba(26,15,12,.94) 0 36%,rgba(26,15,12,.55) 52%,transparent 68%)}
+#menu>div{width:min(460px,58%);padding:max(14px,2.5vmin) 0 18px 24px;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:11px}
+h1{font-weight:900;font-size:52px;line-height:.9;margin:0;letter-spacing:-.5px}h2{font-weight:900;font-size:30px;margin:0;line-height:1}
+p{margin:0}.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:0 18px;font-weight:700;font-size:20px;background:rgba(244,235,220,.14);flex:1;white-space:nowrap}.btn.p{background:var(--rojo)}.btn:disabled{opacity:.5}
+.op{display:flex;flex-wrap:wrap;gap:5px}.op button{min-height:44px;padding:0 12px;background:rgba(244,235,220,.12);font-weight:700}.op button[aria-pressed=true]{background:var(--luz);color:var(--osc)}
+label,.et{display:block;font-size:16px;opacity:.85;margin-bottom:3px}
+input[type=text]{width:100%;height:44px;background:rgba(244,235,220,.12);border:0;border-bottom:2px solid var(--luz);padding:0 12px;font-weight:700;font-size:20px;user-select:text;-webkit-user-select:text;border-radius:0}
+input[type=range]{width:100%;height:36px;accent-color:var(--rojo)}
+#caja{background:rgba(26,15,12,.95)}#caja>div{max-width:640px;margin:auto;padding:16px 22px;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+#fin table{width:100%;border-collapse:collapse;font-weight:700;font-size:19px}#fin td,#fin th{padding:5px 8px;text-align:left}#fin th{font-weight:500;font-size:15px}#fin td:not(:first-child),#fin th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}#fin tr.yo{background:var(--rojo)}
+#carga{position:absolute;inset:0;background:var(--osc);display:grid;place-content:center;text-align:center;gap:10px}#carga div{width:240px;height:6px;background:#3a231c}#carga i{display:block;height:100%;width:5%;background:var(--rojo);transition:width .3s}
+claude-share{--claude-color:#f4ebdc}
+@media(max-height:380px),(max-width:380px){h1{font-size:40px}#menu>div{gap:7px}.btn{min-height:44px}}
+</style></head><body>
+<div id="esc">
+<canvas id="vista"></canvas>
+<div id="hud" hidden>
+  <div id="marcador"><b id="altura"></b><span id="reloj"></span></div><div id="alto"></div>
+  <div id="aviso"></div><div id="cuenta"></div><div id="estado"></div>
+  <div id="toque"></div><div id="palo"><i></i></div><div id="bots"></div>
+  <div id="arriba"><button id="bFull" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="bPausa" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+</div>
+<div id="menu" class="pan" hidden><div></div></div>
+<div id="caja" class="pan" hidden><div></div></div>
+<div id="carga"><h1>Atadvs</h1><p id="cargaT">Poniendo la mesa…</p><div><i id="cargaB"></i></div></div>
+</div>
+<script type="module">
+const t=document.getElementById('cargaT');
+import('./juego.js').catch(e=>{console.error(e);t.textContent='No se pudo cargar el juego: '+e.message+'. Revisá la conexión y recargá.'});
+</script>
+</body></html>
