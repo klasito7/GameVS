@@ -1,19 +1,21 @@
 {
-"actualizado": "2026-12-31T10:15:51.505037+00:00",
+"actualizado": "2027-01-01T10:44:10.204825+00:00",
 "fuentes": {
 "ngp": {
-"ok": false,
-"error": "HTTPError: HTTP Error 415: Unsupported Media Type",
+"ok": true,
 "feed": "https://ngpmedia.com/feed/",
 "notas": 10,
-"revisado": "2026-12-31T10:15:49.176614+00:00"
+"mas_nueva": "2026-10-20T22:25:25+00:00",
+"mas_vieja": "2026-04-06T19:55:57+00:00",
+"revisado": "2027-01-01T10:44:06.451726+00:00"
 },
 "pressover": {
-"ok": false,
-"error": "HTTPError: HTTP Error 415: Unsupported Media Type",
+"ok": true,
 "feed": "https://pressover.news/feed/",
-"notas": 31,
-"revisado": "2026-12-31T10:15:50.093719+00:00"
+"notas": 20,
+"mas_nueva": "2026-12-30T20:06:23+00:00",
+"mas_vieja": "2026-12-02T16:00:00+00:00",
+"revisado": "2027-01-01T10:44:06.812138+00:00"
 },
 "extragamers": {
 "ok": true,
@@ -21,10 +23,48 @@
 "notas": 25,
 "mas_nueva": "2026-12-29T11:32:53+00:00",
 "mas_vieja": "2026-12-08T10:15:12+00:00",
-"revisado": "2026-12-31T10:15:51.426784+00:00"
+"revisado": "2027-01-01T10:44:07.986325+00:00"
 }
 },
 "items": [
+{
+"id": "ebdfd54dca3a",
+"fuente": "pressover",
+"titulo": "Orpheus: To Hell and Back",
+"link": "https://pressover.news/analisis/orpheus-to-hell-and-back/",
+"fecha": "2026-12-30T20:06:23+00:00",
+"resumen": "Un mito griego, una lira y 15 MB. Un hitazo La entrada Orpheus: To Hell and Back se publicó primero en Press Over .",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/image-9-1200.jpg",
+"autor": "Mauro De Gregorio",
+"cats": [
+"Analisis",
+"Alunite Inc.",
+"Kibou Entertainment",
+"News",
+"Orpheus",
+"review"
+],
+"eventos": []
+},
+{
+"id": "668cbd839015",
+"fuente": "pressover",
+"titulo": "Hypnos",
+"link": "https://pressover.news/analisis/hypnos/",
+"fecha": "2026-12-30T14:13:08+00:00",
+"resumen": "A mi me gustan los walking simulators. De hecho, si tuviera que armar una lista de mis juegos favoritos en el plano de la narrativa, seguramente habría al menos dos exponentes del género (What Remains of Edith Finch, sobre todo por la secuencia de Lewis, y The Stanley Parable).…",
+"imagen": "https://pressover.news/wp-content/uploads/2026/12/header_2x-1200.jpg",
+"autor": "Sole Zeta",
+"cats": [
+"Analisis",
+"aventura",
+"horror",
+"Hypnos",
+"News",
+"Redlock Studio"
+],
+"eventos": []
+},
 {
 "id": "4c1d6d1acdb0",
 "fuente": "extragamers",
