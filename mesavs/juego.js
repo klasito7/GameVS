@@ -341,7 +341,7 @@ function cuadro(){
   if(AJ.cal>0||sombraN%3===0)R.shadowMap.needsUpdate=true;sombraN++;
   R.clear();R.render(E,cam);if(conBrazos){R.clearDepth();R.render(EV,camV)}
   // si el teléfono no llega, baja la resolución solo
-  fpsN++;fpsT+=dt;if(fpsT>2){const f=fpsN/fpsT;M.fps=f;fpsN=fpsT=0;if(jugando&&f<33&&pr>.6){if(++lento>1){pr=Math.max(.6,pr*.85);lento=0;medir(1)}}else lento=0}
+  fpsN++;fpsT+=dt;if(fpsT>2){const f=fpsN/fpsT;M.fps=f;fpsN=fpsT=0;if(jugando&&f<33&&pr>.6){if(++lento>1){pr=Math.max(.6,pr*.85);lento=0;medir(1);R.clear();R.render(E,cam);if(conBrazos){R.clearDepth();R.render(EV,camV)}}}else lento=0}
 }
 const M=window.mesavs={actores,get yo(){return yo},get partida(){return partida},AJ,ent,mira,fps:0,get conex(){return conex},cam,R};
 addEventListener('pagehide',()=>conex?.salir());

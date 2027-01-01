@@ -1,0 +1,33 @@
+// Arma la pista en 3D a partir del trazado: asfalto, pianitos, barandas, puentes de bloques y la largada.
+import * as T from 'three';
+import {formas,caja,relieve} from './fisica.js';
+import {lienzo} from './mundo.js';
+let mats;const ale=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(91);
+function materiales(){const as=lienzo(512,1024,(g,w,h)=>{g.fillStyle='#4a4a4c';g.fillRect(0,0,w,h);for(let i=0;i<26000;i++){const v=40+ale()*75|0;g.fillStyle=`rgba(${v},${v},${v+2},${.25+ale()*.4})`;g.fillRect(ale()*w,ale()*h,1+ale()*2.4,1+ale()*2.4)}
+    for(const x of[.3,.7]){const q=g.createLinearGradient(w*(x-.13),0,w*(x+.13),0);q.addColorStop(0,'rgba(18,18,20,0)');q.addColorStop(.5,'rgba(18,18,20,.42)');q.addColorStop(1,'rgba(18,18,20,0)');g.fillStyle=q;g.fillRect(0,0,w,h)}
+    g.strokeStyle='rgba(20,20,22,.5)';g.lineWidth=2;for(let i=0;i<7;i++){g.beginPath();let x=ale()*w,y=ale()*h;g.moveTo(x,y);for(let k=0;k<7;k++)g.lineTo(x+=(ale()-.5)*50,y+=ale()*34);g.stroke()}
+    g.fillStyle='#e9e4d8';g.fillRect(w*.035,0,w*.022,h);g.fillRect(w*.943,0,w*.022,h)},{rep:[1,1],ani:8});
+  const pi=lienzo(64,128,(g,w,h)=>{g.fillStyle='#c5161f';g.fillRect(0,0,w,h/2);g.fillStyle='#efe9dc';g.fillRect(0,h/2,w,h/2)},{rep:[1,1]}),ba=lienzo(256,64,(g,w,h)=>{g.fillStyle='#e9e3d6';g.fillRect(0,0,w,h);g.fillStyle='#b5121b';g.fillRect(0,0,w/2,h);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,h-10,w,10)},{rep:[1,1]}),pn=lienzo(256,128,(g,w,h)=>{g.fillStyle='#dfbd86';g.fillRect(0,0,w,h);for(let i=0;i<30;i++){g.strokeStyle=`rgba(140,90,40,${.1+ale()*.25})`;g.lineWidth=1+ale()*4;const y=ale()*h;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(w*.3,y+5,w*.6,y-5,w,y);g.stroke()}},{rep:[1,1]});
+  const m=o=>new T.MeshStandardMaterial(o);mats={as:m({map:as,roughness:.86}),pi:m({map:pi,roughness:.6}),ba:m({map:ba,roughness:.5,side:2}),pn:m({map:pn,roughness:.72}),la:m({color:0x3c3b3b,roughness:.9,side:2}),
+    cua:m({roughness:.7,map:lienzo(512,64,(g,w,h)=>{for(let i=0;i<16;i++)for(let j=0;j<2;j++){g.fillStyle=(i+j)%2?'#151515':'#f2ede2';g.fillRect(i*32,j*32,32,32)}})}),foc:m({color:0xd8b98a,roughness:.8}),cab:m({color:0xa3201c,roughness:.7})}}
+function geo(p,u,ix){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(ix);g.computeVertexNormals();return g}
+let puestas=[];
+export function armarPista(Tz,E){
+  if(!mats)materiales();for(const f of puestas)formas.splice(formas.indexOf(f),1);puestas=[];
+  const G=new T.Group(),S=Tz.S,N=Tz.N,W=Tz.an,pon=(g,m,s=true)=>{const o=new T.Mesh(g,m);o.castShadow=s;o.receiveShadow=true;G.add(o);return o};
+  const tira=(a,b,up,esc,si)=>{const p=[],u=[],ix=[];for(let i=0;i<=N;i++){const q=S[i%N],v=i*Tz.paso/esc;const[A,ya]=a(q),[B,yb]=b(q);p.push(q.x+q.lx*A,ya,q.z+q.lz*A,q.x+q.lx*B,yb,q.z+q.lz*B);u.push(0,v,1,v);if(i<N&&(!si||(si(q)&&si(S[(i+1)%N])))){const k=i*2;up?ix.push(k,k+2,k+1,k+1,k+2,k+3):ix.push(k,k+1,k+2,k+1,k+3,k+2)}}return geo(p,u,ix)};
+  const ba=q=>Math.max(relieve(q.x,q.z)-.02,q.y-.3);
+  const ork=tira(q=>[-W,q.y],q=>[W,q.y],true,5);pon(ork,mats.as);{const n=ork.attributes.normal;if(n.getY(0)<0){const i=ork.index.array;for(let k=0;k<i.length;k+=3)[i[k],i[k+1]]=[i[k+1],i[k]];ork.computeVertexNormals()}}
+  pon(tira(q=>[-W,q.y],q=>[-W,ba(q)],true,3),mats.la);pon(tira(q=>[W,q.y],q=>[W,ba(q)],true,3),mats.la);pon(tira(q=>[-W,ba(q)],q=>[W,ba(q)],true,3),mats.la,false);
+  for(const s of[-1,1]){const g=tira(q=>[s>0?W-.17:-W,q.y+.006],q=>[s>0?W:-W+.17,q.y+.006],true,.62,q=>q.piano);if(g.index.count){const n=g.attributes.normal;if(n.getY(g.index.array[0])<0){const i=g.index.array;for(let k=0;k<i.length;k+=3)[i[k],i[k+1]]=[i[k+1],i[k]];g.computeVertexNormals()}pon(g,mats.pi,false)}
+    const p=[],u=[],ix=[];for(let i=0;i<=N;i++){const q=S[i%N],x=q.x+q.lx*(W+.05)*s,z=q.z+q.lz*(W+.05)*s,v=i*Tz.paso/1.3;p.push(x,q.y-.05,z,x,q.y+.17,z);u.push(v,0,v,1);if(i<N&&q.baranda&&S[(i+1)%N].baranda){const k=i*2;ix.push(k,k+1,k+2,k+1,k+3,k+2)}}if(ix.length)pon(geo(p,u,ix),mats.ba)}
+  // pilares de bloques debajo de lo elevado
+  for(let i=0;i<N;i+=9){const q=S[i],s=relieve(q.x,q.z),h=q.y-.3-s;if(h<.3||q.corte)continue;if(formas.some(f=>f.y1>s+.2&&(f.t==='c'?Math.hypot(f.x-q.x,f.z-q.z)<f.r+.9:Math.abs((q.x-f.x)*f.c-(q.z-f.z)*f.s)<f.hx+.5&&Math.abs((q.x-f.x)*f.s+(q.z-f.z)*f.c)<f.hz+.5)))continue;
+    const g=new T.BoxGeometry(.75,h,W*1.75),a=Math.atan2(-q.tz,q.tx),o=pon(g,mats.pn);o.position.set(q.x,s+h/2,q.z);o.rotation.y=a;puestas.push(caja(q.x,q.z,.75,W*1.75,s,s+h,a,'madera'))}
+  // largada: cuadros, casilleros y arco de fósforos
+  const q=S[0],an=Math.atan2(-q.tz,q.tx);{const g=new T.PlaneGeometry(.42,W*2-.1);g.rotateX(-Math.PI/2);const u=g.attributes.uv;for(let i=0;i<4;i++)u.setXY(i,u.getY(i),u.getX(i));const o=pon(g,mats.cua,false);o.position.set(q.x,q.y+.008,q.z);o.rotation.y=an}
+  const bl=new T.MeshBasicMaterial({color:0xe9e4d8});for(let k=0;k<6;k++){const c=S[(N-10-k*9+N)%N],s=k%2?.5:-.5,g=new T.PlaneGeometry(.04,.62);g.rotateX(-Math.PI/2);const o=new T.Mesh(g,bl);o.position.set(c.x+c.lx*s+c.tx*.52,c.y+.008,c.z+c.lz*s+c.tz*.52);o.rotation.y=Math.atan2(-c.tz,c.tx);G.add(o)}
+  const A=new T.Group();A.position.set(q.x,q.y,q.z);A.rotation.y=an;G.add(A);const me=(g,m,x,y,z,rx=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.x=rx;o.castShadow=true;A.add(o)};for(const s of[-1,1]){me(new T.BoxGeometry(.13,2.1,.13),mats.foc,0,1,s*(W+.3));const c=new T.SphereGeometry(.13,12,10);c.scale(1,1.5,1);me(c,mats.cab,0,2.1,s*(W+.3))}
+  const ct=lienzo(1024,160,(g,w,h)=>{g.fillStyle='#b5121b';g.fillRect(0,0,w,h);g.fillStyle='#f4ebdc';g.font='900 104px "Saira Condensed",Impact,sans-serif';g.textAlign='center';g.fillText(Tz.c.n.toUpperCase(),w/2,116,w-60)}),mc=new T.MeshStandardMaterial({map:ct,roughness:.7});for(const s of[1,-1]){const g=new T.PlaneGeometry(W*2+.5,.44),o=new T.Mesh(g,mc);o.rotation.y=s*Math.PI/2;o.position.set(s*.04,1.66,0);o.castShadow=true;A.add(o)}
+  E.add(G);return G}
+export function mapa(Tz,cv,col='#f4ebdc',gr=5){const g=cv.getContext('2d'),S=Tz.S;let a=99,b=-99,c=99,d=-99;for(const q of S){a=Math.min(a,q.x);b=Math.max(b,q.x);c=Math.min(c,q.z);d=Math.max(d,q.z)}const m=gr*2+4,k=Math.min((cv.width-m*2)/(b-a),(cv.height-m*2)/(d-c)),ox=(cv.width-(b-a)*k)/2-a*k,oz=(cv.height-(d-c)*k)/2-c*k;g.clearRect(0,0,cv.width,cv.height);g.lineJoin='round';g.beginPath();S.forEach((q,i)=>g[i?'lineTo':'moveTo'](q.x*k+ox,q.z*k+oz));g.closePath();g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=gr+5;g.stroke();g.strokeStyle=col;g.lineWidth=gr;g.stroke();g.fillStyle='#d4212b';g.beginPath();g.arc(S[0].x*k+ox,S[0].z*k+oz,gr*1.1,0,7);g.fill();return{k,ox,oz}}

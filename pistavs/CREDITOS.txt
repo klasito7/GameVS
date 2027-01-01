@@ -1,0 +1,13 @@
+Pistavs - créditos y licencias
+
+Sonidos (*.wav): de TORCS, The Open Racing Car Simulator (http://torcs.sourceforge.net), (c) Eric Espié,
+Christophe Guionneau, Bernhard Wymann y otros. Licencia GPL versión 2 o posterior
+(https://www.gnu.org/licenses/old-licenses/gpl-2.0.html). Modificados el 1/1/2027: recortados, pasados a mono
+y empalmados para que repitan. Origen: motor-v10=viper_long, motor-v8=f360, motor-v6=porsche_engine,
+motor-f=renault-v10, goma=skid_tyres, rodar=road-ride, afuera=out_of_road-3, caja=axle, golpe*=crash*,
+cambio=gear_change1, petardeo=backfire.
+
+Auto (auto-malla.js): derivado de "Car Concept", de Eric Chadwick y Darmstadt Graphics Group GmbH para Khronos,
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Simplificado, sin texturas ni logos.
+
+three.js y PeerJS: licencia MIT.
