@@ -1,5 +1,5 @@
 {
-"actualizado": "2027-01-01T10:44:10.204825+00:00",
+"actualizado": "2027-01-02T09:56:25.289034+00:00",
 "fuentes": {
 "ngp": {
 "ok": true,
@@ -7,7 +7,7 @@
 "notas": 10,
 "mas_nueva": "2026-10-20T22:25:25+00:00",
 "mas_vieja": "2026-04-06T19:55:57+00:00",
-"revisado": "2027-01-01T10:44:06.451726+00:00"
+"revisado": "2027-01-02T09:56:23.451332+00:00"
 },
 "pressover": {
 "ok": true,
@@ -15,7 +15,7 @@
 "notas": 20,
 "mas_nueva": "2026-12-30T20:06:23+00:00",
 "mas_vieja": "2026-12-02T16:00:00+00:00",
-"revisado": "2027-01-01T10:44:06.812138+00:00"
+"revisado": "2027-01-02T09:56:23.835980+00:00"
 },
 "extragamers": {
 "ok": true,
@@ -23,7 +23,7 @@
 "notas": 25,
 "mas_nueva": "2026-12-29T11:32:53+00:00",
 "mas_vieja": "2026-12-08T10:15:12+00:00",
-"revisado": "2027-01-01T10:44:07.986325+00:00"
+"revisado": "2027-01-02T09:56:25.243484+00:00"
 }
 },
 "items": [
@@ -1492,25 +1492,6 @@
 "eventos": [
 "tga-2026"
 ]
-},
-{
-"id": "d920b8a53585",
-"fuente": "pressover",
-"titulo": "La Ciudad de Buenos Aires ofrece hasta $600 millones de pesos para desarrollar un videojuego",
-"link": "https://pressover.news/noticias/la-ciudad-de-buenos-aires-ofrece-hasta-600-millones-de-pesos-para-desarrollar-un-videojuego/",
-"fecha": "2026-11-17T15:06:32+00:00",
-"resumen": "BA Desarrolla Videojuegos abrió su segunda convocatoria con cuatro líneas de financiamiento para desarrolladores independientes, equipos y empresas de la Ciudad. Hay tiempo para postularse hasta el miércoles 25 de noviembre a las 16 horas. La entrada La Ciudad de Buenos Aires…",
-"imagen": "https://pressover.news/wp-content/uploads/2026/11/EVA-2026-DIA-3-055-scaled-1200.jpg",
-"autor": "Juan Lomanto",
-"cats": [
-"Noticias",
-"BA Desarrolla Videojuegos",
-"Ciudad de Buenos Aires",
-"Destacadas",
-"featured",
-"News"
-],
-"eventos": []
 },
 {
 "id": "804aa5a838eb",
